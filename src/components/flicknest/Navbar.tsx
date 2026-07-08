@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Search, Bell, User, Menu, X, Home, Film, Settings } from 'lucide-react';
+import { Search, Bell, User, Menu, X, Home, Film, UserCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAppStore, MovieView } from '@/lib/store';
 
@@ -18,7 +18,7 @@ const NAV_LINKS: NavLink[] = [
   { label: 'Home', view: 'home', icon: <Home className="h-4 w-4" /> },
   { label: 'Movies', view: 'home', icon: <Film className="h-4 w-4" /> },
   { label: 'Search', view: 'search', icon: <Search className="h-4 w-4" /> },
-  { label: 'Admin', view: 'admin', icon: <Settings className="h-4 w-4" /> },
+  { label: 'Profile', view: 'profile', icon: <UserCircle className="h-4 w-4" /> },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -151,10 +151,11 @@ export default function Navbar() {
             <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#FBBF24] shadow-[0_0_6px_rgba(251,191,36,0.7)]" />
           </Button>
 
-          {/* User Avatar */}
+          {/* User Avatar — goes to profile */}
           <Button
             variant="ghost"
             size="icon"
+            onClick={() => navigate('profile')}
             className="hidden sm:inline-flex rounded-full text-white/70 hover:text-white hover:bg-white/10"
             aria-label="User profile"
           >
@@ -241,10 +242,16 @@ export default function Navbar() {
             {/* Panel Footer */}
             <div className="px-5 py-4 border-t border-white/5">
               <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#E11D48] to-[#38BDF8]">
+                <span
+                  className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-gradient-to-br from-[#E11D48] to-[#38BDF8] transition-transform hover:scale-105"
+                  onClick={() => { setMobileOpen(false); navigate('profile'); }}
+                >
                   <User className="h-4 w-4 text-white" />
                 </span>
-                <div className="min-w-0">
+                <div
+                  className="min-w-0 cursor-pointer"
+                  onClick={() => { setMobileOpen(false); navigate('profile'); }}
+                >
                   <p className="text-sm font-medium text-white truncate">Guest User</p>
                   <p className="text-xs text-white/40 truncate">Where Stories Come Alive</p>
                 </div>

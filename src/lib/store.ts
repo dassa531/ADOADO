@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-export type MovieView = 'home' | 'movie' | 'search' | 'admin' | 'player';
+export type MovieView = 'home' | 'movie' | 'search' | 'profile' | 'player';
 
 export interface Movie {
   id: string;

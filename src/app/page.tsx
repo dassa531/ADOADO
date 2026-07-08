@@ -23,7 +23,7 @@ import {
 const Navbar = dynamic(() => import('@/components/flicknest/Navbar'), { ssr: false });
 const HeroSection = dynamic(() => import('@/components/flicknest/HeroSection'), { ssr: false });
 const SearchPanel = dynamic(() => import('@/components/flicknest/SearchPanel'), { ssr: false });
-const AdminPanel = dynamic(() => import('@/components/flicknest/AdminPanel'), { ssr: false });
+const ProfilePage = dynamic(() => import('@/components/flicknest/ProfilePage'), { ssr: false });
 const Footer = dynamic(() => import('@/components/flicknest/Footer'), { ssr: false });
 
 /* Lazy load with named export handling */
@@ -118,7 +118,7 @@ export default function FlickNestApp() {
           {currentView === 'home' && <HomePage />}
           {currentView === 'movie' && <MovieDetails />}
           {currentView === 'search' && <SearchPanel />}
-          {currentView === 'admin' && <AdminPanel />}
+          {currentView === 'profile' && <ProfilePage />}
         </div>
       </main>
 
