@@ -32,3 +32,20 @@ Stage Summary:
 - Site smoothness improved with CSS transitions, will-change properties, and cubic-bezier timing functions
 - framer-motion package uninstalled
 - Build verified: passes without errors
+---
+Task ID: 1
+Agent: Main
+Task: Upgrade MovieCard to Netflix-level design quality
+
+Work Log:
+- Read all 10 component files to assess current state
+- Added 120+ lines of Netflix-level CSS to globals.css: .netflix-card system with hover scale/translate/shadow, .card-info slide-up panel, .card-actions button row, .quality-badge, .trend-badge, .card-bottom always-visible bar, .match-pct, .genre-tags, .meta-row, card entrance animation
+- Completely rewrote MovieCard.tsx with: expand-on-hover info panel (action buttons: Play, Telegram, Favorite, Like, More Info), match percentage, quality badge with blur backdrop, meta row (year/runtime/quality), genre tags, rank number support, GPU-accelerated transitions
+- Updated MovieCarousel.tsx: wider card sizes (170px-230px responsive), added CSS isolation for proper z-index stacking, reduced border-radius on skeleton
+
+Stage Summary:
+- MovieCard now features Netflix-style hover expand with smooth 350ms cubic-bezier transitions
+- Cards scale 1.08x and lift -8px on hover with cinematic shadow
+- Info panel slides up revealing: Play button, Telegram button, Favorite, Like, More Info, match %, year, runtime, quality, genre tags
+- Always-visible bottom bar shows title + match % + year in resting state
+- Build verified successful with no errors

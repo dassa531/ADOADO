@@ -382,13 +382,231 @@
 }
 
 /* ============================== */
-/*   MOVIE CARD HOVER GLOW   */
+/*   NETFLIX-LEVEL MOVIE CARD   */
 /* ============================== */
-.movie-card-glow {
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+.netflix-card {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform, box-shadow;
+  cursor: pointer;
 }
-.movie-card-glow:hover {
-  box-shadow: 0 0 25px rgba(225, 29, 72, 0.3), 0 0 50px rgba(56, 189, 248, 0.12);
+
+.netflix-card:hover {
+  transform: scale(1.08) translateY(-8px);
+  box-shadow:
+    0 14px 44px rgba(0, 0, 0, 0.6),
+    0 0 30px rgba(225, 29, 72, 0.2),
+    0 0 60px rgba(56, 189, 248, 0.08);
+  z-index: 30;
+}
+
+.netflix-card .card-poster {
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              filter 0.35s ease;
+  will-change: transform;
+}
+
+.netflix-card:hover .card-poster {
+  transform: scale(1.12);
+}
+
+/* Info panel slides up on hover */
+.netflix-card .card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 32px 12px 12px;
+  background: linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.7) 60%,
+    transparent 100%
+  );
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  pointer-events: none;
+}
+
+.netflix-card:hover .card-info {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Action buttons row */
+.netflix-card .card-actions {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.05s;
+}
+
+.netflix-card:hover .card-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Individual action button */
+.card-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  color: white;
+  transition: all 0.2s ease;
+}
+
+.card-action-btn:hover {
+  border-color: white;
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(1.1);
+}
+
+.card-action-btn.primary-btn {
+  background: rgba(225, 29, 72, 0.9);
+  border-color: rgba(225, 29, 72, 0.9);
+}
+
+.card-action-btn.primary-btn:hover {
+  background: rgba(225, 29, 72, 1);
+  box-shadow: 0 0 12px rgba(225, 29, 72, 0.6);
+  transform: scale(1.12);
+}
+
+.card-action-btn.telegram-btn {
+  background: rgba(0, 136, 204, 0.9);
+  border-color: rgba(0, 136, 204, 0.9);
+}
+
+.card-action-btn.telegram-btn:hover {
+  background: rgba(0, 136, 204, 1);
+  box-shadow: 0 0 12px rgba(0, 136, 204, 0.6);
+  transform: scale(1.12);
+}
+
+/* Quality badge on card */
+.netflix-card .quality-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 5;
+  transition: opacity 0.25s ease;
+}
+
+.netflix-card:hover .quality-badge {
+  opacity: 0.7;
+}
+
+/* Trending / New badge */
+.netflix-card .trend-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 5;
+}
+
+/* Bottom gradient always visible (title + rating) */
+.netflix-card .card-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 40px 10px 10px;
+  background: linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.4) 50%,
+    transparent 100%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.netflix-card:hover .card-bottom {
+  opacity: 0;
+}
+
+/* Match percentage */
+.netflix-card .match-pct {
+  color: #22c55e;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+/* Genre tags in expanded info */
+.netflix-card .genre-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.netflix-card .genre-tag {
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.08);
+  line-height: 1.5;
+}
+
+/* Expanded meta info row */
+.netflix-card .meta-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 4px;
+}
+
+.netflix-card .meta-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Card border glow on hover */
+.netflix-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: border-color 0.35s ease;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.netflix-card:hover::after {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Card entrance animation */
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-entrance {
+  animation: cardEntrance 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
 }
 
 /* ============================== */

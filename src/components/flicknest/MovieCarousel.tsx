@@ -119,14 +119,14 @@ export function MovieCarousel({ title, movies, icon }: MovieCarouselProps) {
         <div
           ref={scrollRef}
           onScroll={updateScrollState}
-          className="flex gap-4 overflow-x-auto hide-scrollbar px-4 md:px-12 scroll-smooth will-change-scroll"
+          className="flex gap-3.5 sm:gap-4 overflow-x-auto hide-scrollbar px-4 md:px-12 scroll-smooth will-change-scroll"
+          style={{ isolation: 'isolate' } as React.CSSProperties}
         >
           {isVisible
             ? movies.map((movie, index) => (
                 <div
                   key={movie.id}
-                  className="flex-shrink-0 w-[160px] sm:w-[180px] md:w-[200px] animate-fade-in-up"
-                  style={{ animationDelay: `${Math.min(index * 0.03, 0.3)}s` }}
+                  className="flex-shrink-0 w-[170px] sm:w-[195px] md:w-[220px] lg:w-[230px]"
                 >
                   <MovieCard movie={movie} index={index} />
                 </div>
@@ -134,9 +134,9 @@ export function MovieCarousel({ title, movies, icon }: MovieCarouselProps) {
             : movies.map((movie) => (
                 <div
                   key={movie.id}
-                  className="flex-shrink-0 w-[160px] sm:w-[180px] md:w-[200px]"
+                  className="flex-shrink-0 w-[170px] sm:w-[195px] md:w-[220px] lg:w-[230px]"
                 >
-                  <div className="aspect-[2/3] rounded-xl bg-white/5 animate-pulse" />
+                  <div className="aspect-[2/3] rounded-lg bg-white/5 animate-pulse" />
                 </div>
               ))
           }

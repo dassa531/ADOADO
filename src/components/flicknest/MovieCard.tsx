@@ -1,95 +1,211 @@
 'use client';
 
-import { Star, Download, Heart } from 'lucide-react';
+import { Play, Heart, ThumbsUp, ChevronDown, Send } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import type { Movie } from '@/lib/store';
 
 interface MovieCardProps {
   movie: Movie;
   index?: number;
+  rank?: number;
 }
 
-export function MovieCard({ movie, index = 0 }: MovieCardProps) {
+/* Generate a fake match percentage based on rating */
+function getMatchPct(rating: number): number {
+  return Math.min(99, Math.round(rating * 10 + Math.random() * 5));
+}
+
+export function MovieCard({ movie, index = 0, rank }: MovieCardProps) {
   const { selectMovie, toggleFavorite, favorites } = useAppStore();
   const isFavorite = favorites.includes(movie.id);
+  const matchPct = getMatchPct(movie.rating);
 
   return (
     <div
-      className="group relative cursor-pointer animate-fade-in-up"
-      style={{ animationDelay: `${Math.min(index * 0.03, 0.3)}s` }}
+      className="netflix-card animate-card-entrance"
+      style={{ animationDelay: `${Math.min(index * 0.04, 0.4)}s` }}
       onClick={() => selectMovie(movie)}
     >
-      {/* Poster Container */}
-      <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-white/5 ring-1 ring-white/10 transition-all duration-500 ease-out group-hover:ring-[#E11D48]/50 group-hover:shadow-[0_0_30px_rgba(225,29,72,0.25)] group-hover:scale-[1.03]">
+      {/* ── Poster Image ── */}
+      <div className="relative aspect-[2/3] bg-[#141418]">
         <img
           src={movie.poster}
           alt={movie.title}
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+          className="card-poster h-full w-full object-cover"
           loading="lazy"
           decoding="async"
+          draggable={false}
         />
 
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
-
-        {/* Quality Badge */}
-        <div className="absolute left-2 top-2">
-          <span className="inline-flex items-center rounded-md bg-[#38BDF8]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-black backdrop-blur-sm">
+        {/* ── Quality Badge (top-left) ── */}
+        <div className="quality-badge">
+          <span
+            className="inline-block rounded px-1.5 py-px text-[9px] font-extrabold uppercase tracking-wider"
+            style={{
+              background: 'rgba(0,0,0,0.65)',
+              backdropFilter: 'blur(8px)',
+              color: '#38BDF8',
+              border: '1px solid rgba(56,189,248,0.2)',
+            }}
+          >
             {movie.quality}
           </span>
         </div>
 
-        {/* New Release Badge */}
-        {movie.newRelease && (
-          <div className="absolute left-2 top-8">
-            <span className="inline-flex items-center rounded-md bg-[#FBBF24]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-black backdrop-blur-sm">
-              New
-            </span>
-          </div>
-        )}
-
-        {/* Trending Badge */}
-        {movie.trending && (
-          <div className="absolute right-2 top-2">
-            <span className="inline-flex items-center rounded-md bg-[#E11D48]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
+        {/* ── Trending / New Badge (top-right) ── */}
+        <div className="trend-badge flex flex-col items-end gap-1">
+          {movie.trending && (
+            <span
+              className="inline-block rounded px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-white"
+              style={{
+                background: 'rgba(225,29,72,0.85)',
+                backdropFilter: 'blur(8px)',
+              }}
+            >
               Trending
             </span>
+          )}
+          {movie.newRelease && (
+            <span
+              className="inline-block rounded px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-black"
+              style={{
+                background: 'rgba(251,191,36,0.9)',
+                backdropFilter: 'blur(8px)',
+              }}
+            >
+              New
+            </span>
+          )}
+        </div>
+
+        {/* ── Rank Number (for top 10) ── */}
+        {rank !== undefined && rank < 10 && (
+          <div
+            className="absolute -left-0.5 bottom-0 z-20"
+            style={{
+              fontSize: '120px',
+              fontWeight: 900,
+              lineHeight: 0.85,
+              fontFamily: 'system-ui, sans-serif',
+              color: 'transparent',
+              WebkitTextStroke: '3px rgba(225,29,72,0.5)',
+              textShadow: '0 0 30px rgba(225,29,72,0.3)',
+              pointerEvents: 'none',
+              userSelect: 'none',
+            }}
+          >
+            {rank + 1}
           </div>
         )}
 
-        {/* Favorite Button */}
-        <button
-          className="absolute right-2 bottom-14 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-all duration-300 hover:bg-[#E11D48]/80 hover:scale-110"
-          onClick={(e) => {
-            e.stopPropagation();
-            toggleFavorite(movie.id);
-          }}
-        >
-          <Heart
-            size={14}
-            className={`transition-colors duration-200 ${isFavorite ? 'fill-red-500 text-red-500' : ''}`}
-          />
-        </button>
-
-        {/* Download Button Overlay */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-all duration-300 group-hover:opacity-100">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#E11D48]/90 shadow-[0_0_30px_rgba(225,29,72,0.5)] backdrop-blur-sm transition-all duration-300 group-hover:scale-110">
-            <Download size={24} className="text-white" />
+        {/* ── Always-visible bottom bar (title + rating) ── */}
+        <div className="card-bottom">
+          <h3 className="line-clamp-1 text-[13px] font-semibold leading-tight text-white">
+            {movie.title}
+          </h3>
+          <div className="mt-1 flex items-center gap-1.5">
+            <span className="match-pct">{matchPct}% Match</span>
+            <span
+              className="meta-dot"
+              style={{ width: 2, height: 2, display: 'inline-block', borderRadius: '50%', background: 'rgba(255,255,255,0.3)' }}
+            />
+            <span className="text-[10px] text-white/50">{movie.year}</span>
           </div>
         </div>
 
-        {/* Bottom Info */}
-        <div className="absolute bottom-0 left-0 right-0 p-3">
-          <h3 className="mb-1 line-clamp-2 text-sm font-semibold leading-tight text-white">
-            {movie.title}
-          </h3>
-          <div className="flex items-center gap-2 text-xs text-white/70">
-            <span className="flex items-center gap-1">
-              <Star size={10} className="fill-[#FBBF24] text-[#FBBF24]" />
-              {movie.rating}
-            </span>
+        {/* ── Hover Info Panel (slides up) ── */}
+        <div className="card-info">
+          {/* Action Buttons */}
+          <div className="card-actions">
+            {/* Play button */}
+            <button
+              className="card-action-btn primary-btn"
+              onClick={(e) => {
+                e.stopPropagation();
+                selectMovie(movie);
+              }}
+              aria-label="Play"
+            >
+              <Play size={14} fill="white" />
+            </button>
+
+            {/* Telegram button */}
+            <a
+              href={movie.telegramLink || '#'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card-action-btn telegram-btn"
+              onClick={(e) => e.stopPropagation()}
+              aria-label="Telegram"
+            >
+              <Send size={12} />
+            </a>
+
+            {/* Favorite */}
+            <button
+              className={`card-action-btn ${isFavorite ? 'border-red-500 bg-red-500/30' : ''}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleFavorite(movie.id);
+              }}
+              aria-label="Favorite"
+            >
+              <Heart
+                size={13}
+                className={isFavorite ? 'fill-red-500 text-red-500' : ''}
+              />
+            </button>
+
+            {/* Like */}
+            <button
+              className="card-action-btn"
+              onClick={(e) => e.stopPropagation()}
+              aria-label="Like"
+            >
+              <ThumbsUp size={13} />
+            </button>
+
+            {/* Expand / More Info */}
+            <button
+              className="card-action-btn"
+              onClick={(e) => {
+                e.stopPropagation();
+                selectMovie(movie);
+              }}
+              aria-label="More info"
+            >
+              <ChevronDown size={13} />
+            </button>
+          </div>
+
+          {/* Meta Row */}
+          <div className="meta-row">
+            <span className="match-pct">{matchPct}% Match</span>
+            <span className="meta-dot" />
             <span>{movie.year}</span>
-            <span className="truncate">{movie.genres[0]}</span>
+            <span className="meta-dot" />
+            <span>{movie.runtime}</span>
+            <span className="meta-dot" />
+            <span
+              style={{
+                padding: '0 3px',
+                borderRadius: '2px',
+                border: '1px solid rgba(255,255,255,0.25)',
+                fontSize: '9px',
+                lineHeight: '16px',
+              }}
+            >
+              {movie.quality}
+            </span>
+          </div>
+
+          {/* Genre Tags */}
+          <div className="genre-tags mt-1.5">
+            {movie.genres.slice(0, 3).map((genre) => (
+              <span key={genre} className="genre-tag">
+                {genre}
+              </span>
+            ))}
           </div>
         </div>
       </div>
