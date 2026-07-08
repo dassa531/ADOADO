@@ -51,8 +51,14 @@ export const useAppStore = create<AppState>((set) => ({
   favorites: [],
   watchlist: [],
   recentlyWatched: [],
-  setCurrentView: (view) => set({ currentView: view }),
-  selectMovie: (movie) => set({ selectedMovie: movie, currentView: movie ? 'movie' : 'home' }),
+  setCurrentView: (view) => {
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'instant' });
+    set({ currentView: view });
+  },
+  selectMovie: (movie) => {
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'instant' });
+    set({ selectedMovie: movie, currentView: movie ? 'movie' : 'home' });
+  },
   setSearchQuery: (q) => set({ searchQuery: q }),
   toggleFavorite: (id) => set((s) => ({
     favorites: s.favorites.includes(id) ? s.favorites.filter(f => f !== id) : [...s.favorites, id]

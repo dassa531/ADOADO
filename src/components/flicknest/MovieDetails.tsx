@@ -1,5 +1,5 @@
 'use client';
-import { Star, Play, Download, Heart, Bookmark, Share2, ArrowLeft, Clock, Globe, Film, Calendar, Users, ChevronRight, Send, MessageSquare } from 'lucide-react';
+import { Star, Play, Download, Heart, Bookmark, Share2, ArrowLeft, Clock, Globe, Calendar, Users, Send, MessageSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useAppStore } from '@/lib/store';
@@ -293,12 +293,7 @@ export function MovieDetails() {
         {/* ======================== RELATED MOVIES ======================== */}
         {relatedMovies.length > 0 && (
           <div className="animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-            <div className="mb-4 flex items-center gap-2 sm:mb-5">
-              <Film className="size-4 text-[#FF1493] sm:size-5" />
-              <h2 className="text-lg font-bold text-white sm:text-xl md:text-2xl">Related Movies</h2>
-              <ChevronRight className="size-4 text-gray-500" />
-            </div>
-            <MovieCarousel movies={relatedMovies} />
+            <MovieCarousel title="Related Movies" movies={relatedMovies} />
           </div>
         )}
 
@@ -362,12 +357,7 @@ export function MovieDetails() {
         {/* ======================== RECOMMENDED MOVIES ======================== */}
         {recommendedMovies.length > 0 && (
           <div className="animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
-            <div className="mb-4 flex items-center gap-2 sm:mb-5">
-              <Star className="size-4 text-[#FFA500] sm:size-5" />
-              <h2 className="text-lg font-bold text-white sm:text-xl md:text-2xl">Recommended For You</h2>
-              <ChevronRight className="size-4 text-gray-500" />
-            </div>
-            <MovieCarousel movies={recommendedMovies} />
+            <MovieCarousel title="Recommended For You" movies={recommendedMovies} />
           </div>
         )}
 
