@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Bell, User, Menu, X, Home, Film, Settings, TrendingUp } from 'lucide-react';
+import { Search, Bell, User, Menu, X, Home, Film, Settings } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAppStore, MovieView } from '@/lib/store';
 
@@ -112,7 +112,7 @@ export default function Navbar() {
       >
         {/* ---- Logo ---- */}
         <motion.div
-          className="flex items-center gap-2 select-none shrink-0"
+          className="flex items-center gap-2.5 select-none shrink-0"
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.97 }}
           onClick={() => navigate('home')}
@@ -120,7 +120,12 @@ export default function Navbar() {
           tabIndex={0}
           aria-label="Go to home"
         >
-          <TrendingUp className="h-5 w-5 sm:h-6 sm:w-6 text-[#9D4EDD]" />
+          <img
+            src="/logo.jpg"
+            alt="FlickNest"
+            className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg object-cover"
+            style={{ boxShadow: '0 0 12px rgba(157,78,221,0.4)' }}
+          />
           <span className="text-glow-purple text-lg sm:text-xl font-extrabold tracking-tight text-white">
             Flick<span className="text-[#9D4EDD]">Nest</span>
           </span>

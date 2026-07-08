@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Play, Plus, Star, Info } from 'lucide-react';
+import { Download, Plus, Star, Info, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAppStore } from '@/lib/store';
 import type { Movie } from '@/lib/store';
@@ -365,10 +365,10 @@ export default function HeroSection() {
 
             {/* Buttons */}
             <div className="flex flex-wrap items-center gap-4">
-              {/* Watch Now */}
+              {/* Download Button */}
               <Button
                 onClick={() => selectMovie(movie)}
-                className="group relative h-12 overflow-hidden rounded-full border-0 px-8 text-base font-semibold text-white transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(157,78,221,0.5),0_0_60px_rgba(0,212,255,0.2)] active:scale-[0.98]"
+                className="group relative h-12 overflow-hidden rounded-full border-0 px-7 text-base font-semibold text-white transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(157,78,221,0.5),0_0_60px_rgba(0,212,255,0.2)] active:scale-[0.98]"
                 style={{
                   background: 'linear-gradient(135deg, #9D4EDD 0%, #00D4FF 100%)',
                 }}
@@ -383,8 +383,20 @@ export default function HeroSection() {
                     }}
                   />
                 </span>
-                <Play className="mr-2 h-5 w-5 fill-white transition-transform duration-300 group-hover:scale-110" />
-                Watch Now
+                <Download className="mr-2 h-5 w-5 fill-white transition-transform duration-300 group-hover:scale-110" />
+                Download
+              </Button>
+
+              {/* Telegram Download Button */}
+              <Button
+                onClick={() => selectMovie(movie)}
+                className="group relative h-12 overflow-hidden rounded-full border-0 px-7 text-base font-semibold text-white transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(0,136,204,0.4)] active:scale-[0.98]"
+                style={{
+                  background: 'linear-gradient(135deg, #0088cc 0%, #00a8e8 100%)',
+                }}
+              >
+                <Send className="mr-2 h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
+                Telegram
               </Button>
 
               {/* Add to Watchlist */}

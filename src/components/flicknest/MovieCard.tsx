@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Star, Play, Heart } from 'lucide-react';
+import { Star, Download, Heart } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import type { Movie } from '@/lib/store';
 
@@ -18,18 +18,19 @@ export function MovieCard({ movie, index = 0 }: MovieCardProps) {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -10 }}
-      transition={{ duration: 0.35, delay: index * 0.04, ease: 'easeOut' }}
+      exit={{ opacity: 0, scale: 0.95 }}
+      transition={{ duration: 0.3, delay: index * 0.03, ease: 'easeOut' }}
       className="group relative cursor-pointer"
       onClick={() => selectMovie(movie)}
     >
       {/* Poster Container */}
-      <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-white/5 ring-1 ring-white/10 transition-all duration-300 group-hover:ring-[#9D4EDD]/50 group-hover:shadow-[0_0_30px_rgba(157,78,221,0.25)]">
+      <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-white/5 ring-1 ring-white/10 transition-all duration-500 ease-out group-hover:ring-[#9D4EDD]/50 group-hover:shadow-[0_0_30px_rgba(157,78,221,0.25)] group-hover:scale-[1.03]">
         <img
           src={movie.poster}
           alt={movie.title}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
           loading="lazy"
+          decoding="async"
         />
 
         {/* Gradient Overlay */}
@@ -51,18 +52,18 @@ export function MovieCard({ movie, index = 0 }: MovieCardProps) {
           </div>
         )}
 
-        {/* Trending Badge */}
+        {/* Trending Badge - no emoji */}
         {movie.trending && (
           <div className="absolute right-2 top-2">
             <span className="inline-flex items-center rounded-md bg-[#9D4EDD]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
-              🔥 Trending
+              Trending
             </span>
           </div>
         )}
 
         {/* Favorite Button */}
         <button
-          className="absolute right-2 bottom-14 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-all hover:bg-[#9D4EDD]/80"
+          className="absolute right-2 bottom-14 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-all duration-300 hover:bg-[#9D4EDD]/80 hover:scale-110"
           onClick={(e) => {
             e.stopPropagation();
             toggleFavorite(movie.id);
@@ -70,14 +71,14 @@ export function MovieCard({ movie, index = 0 }: MovieCardProps) {
         >
           <Heart
             size={14}
-            className={isFavorite ? 'fill-red-500 text-red-500' : ''}
+            className={`transition-colors duration-200 ${isFavorite ? 'fill-red-500 text-red-500' : ''}`}
           />
         </button>
 
-        {/* Play Button Overlay */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#9D4EDD]/90 shadow-[0_0_30px_rgba(157,78,221,0.5)] backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
-            <Play size={24} className="ml-1 text-white" fill="white" />
+        {/* Download Button Overlay */}
+        <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-all duration-300 group-hover:opacity-100">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#9D4EDD]/90 shadow-[0_0_30px_rgba(157,78,221,0.5)] backdrop-blur-sm transition-all duration-300 group-hover:scale-110">
+            <Download size={24} className="text-white" />
           </div>
         </div>
 

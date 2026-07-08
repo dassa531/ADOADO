@@ -8,7 +8,6 @@ import { MovieCarousel } from '@/components/flicknest/MovieCarousel';
 import { MovieDetails } from '@/components/flicknest/MovieDetails';
 import SearchPanel from '@/components/flicknest/SearchPanel';
 import AdminPanel from '@/components/flicknest/AdminPanel';
-import VideoPlayer from '@/components/flicknest/VideoPlayer';
 import Footer from '@/components/flicknest/Footer';
 import {
   getTrendingMovies,
@@ -17,7 +16,6 @@ import {
   getMoviesByGenre,
 } from '@/lib/mock-data';
 import {
-  TrendingUp,
   Sparkles,
   Eye,
   Sword,
@@ -108,21 +106,10 @@ export default function FlickNestApp() {
               <AdminPanel />
             </motion.div>
           )}
-          {currentView === 'player' && (
-            <motion.div
-              key="player"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-            >
-              <VideoPlayer />
-            </motion.div>
-          )}
         </AnimatePresence>
       </main>
 
-      {currentView !== 'player' && <Footer />}
+      <Footer />
     </div>
   );
 }

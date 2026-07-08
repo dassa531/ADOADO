@@ -1,6 +1,6 @@
 'use client';
 import { motion } from 'framer-motion';
-import { Play, Star, Heart, Bookmark, Share2, ArrowLeft, Clock, Globe, Film, Calendar, Users, ChevronRight } from 'lucide-react';
+import { Download, Star, Heart, Bookmark, Share2, ArrowLeft, Clock, Globe, Film, Calendar, Users, ChevronRight, Send, MessageSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useAppStore } from '@/lib/store';
@@ -215,20 +215,29 @@ export function MovieDetails() {
                   transition={{ delay: 0.45, duration: 0.5 }}
                   className="flex flex-wrap items-center gap-3 pt-1"
                 >
-                  {/* Watch Now */}
+                  {/* Download Button */}
                   <Button
-                    onClick={() => setCurrentView('player')}
-                    className="h-11 rounded-full bg-gradient-to-r from-[#9D4EDD] to-[#00D4FF] px-6 font-semibold text-white shadow-lg shadow-purple-500/25 transition-all hover:shadow-purple-500/40 hover:brightness-110"
+                    onClick={() => {}}
+                    className="h-11 rounded-full bg-gradient-to-r from-[#9D4EDD] to-[#00D4FF] px-6 font-semibold text-white shadow-lg shadow-purple-500/25 transition-all duration-300 hover:shadow-purple-500/40 hover:brightness-110 hover:scale-[1.03]"
                   >
-                    <Play className="size-4 fill-white" />
-                    Watch Now
+                    <Download className="size-4" />
+                    Download
                   </Button>
 
-                  {/* Watch Trailer */}
+                  {/* Telegram Download */}
+                  <Button
+                    onClick={() => {}}
+                    className="h-11 rounded-full px-6 font-semibold text-white shadow-lg transition-all duration-300 hover:brightness-110 hover:scale-[1.03]"
+                    style={{ background: 'linear-gradient(135deg, #0088cc 0%, #00a8e8 100%)' }}
+                  >
+                    <Send className="size-4" />
+                    Telegram
+                  </Button>
+
+                  {/* Trailer */}
                   <Button
                     className="glass h-11 rounded-full px-5 text-white transition-colors hover:bg-white/10"
                   >
-                    <Play className="size-4" />
                     Trailer
                   </Button>
 
@@ -362,7 +371,7 @@ export function MovieDetails() {
         >
           <div className="mb-5 flex items-center gap-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FF9E45]/15">
-              <span className="text-sm">💬</span>
+              <MessageSquare className="size-4 text-[#FF9E45]" />
             </div>
             <h2 className="text-xl font-bold text-white md:text-2xl">Comments</h2>
             <Badge className="ml-1 border-white/10 bg-white/5 text-xs text-gray-400">

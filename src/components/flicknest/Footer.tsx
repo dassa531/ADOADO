@@ -1,7 +1,6 @@
 'use client';
 import { motion } from 'framer-motion';
 import {
-  Film,
   Github,
   Twitter,
   Instagram,
@@ -83,10 +82,12 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* ── brand column ── */}
           <motion.div variants={itemVariants} className="sm:col-span-2 lg:col-span-1">
-            <div className="flex items-center gap-2 mb-3">
-              <Film
-                className="h-6 w-6 text-[#9D4EDD]"
-                style={{ filter: 'drop-shadow(0 0 8px rgba(157,78,221,0.6))' }}
+            <div className="flex items-center gap-2.5 mb-3">
+              <img
+                src="/logo.jpg"
+                alt="FlickNest"
+                className="h-8 w-8 rounded-lg object-cover"
+                style={{ boxShadow: '0 0 10px rgba(157,78,221,0.4)' }}
               />
               <span
                 className="text-2xl font-extrabold tracking-tight text-white"
@@ -193,7 +194,7 @@ export default function Footer() {
                   hover:bg-[#9D4EDD]/80 active:scale-95
                   transition-all duration-200"
               >
-                {subscribed ? '✓' : 'Go'}
+                {subscribed ? 'Done' : 'Go'}
               </button>
             </div>
           </motion.div>
