@@ -89,10 +89,10 @@ export function MovieCarousel({
         {canScrollLeft && (
           <button
             onClick={() => scroll('left')}
-            className="absolute left-1 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-white opacity-0 backdrop-blur-sm transition-all duration-300 hover:bg-black/90 group-hover/section:opacity-100 md:opacity-100"
+            className="absolute left-0.5 top-1/2 -translate-y-1/2 z-50 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white/80 opacity-0 backdrop-blur-md transition-all duration-300 hover:bg-black/80 hover:text-white group-hover/section:opacity-100 md:opacity-100 border border-white/10"
             aria-label="Scroll left"
           >
-            <ChevronLeft className="w-5 h-5" />
+            <ChevronLeft className="w-4 h-4" />
           </button>
         )}
 
@@ -100,24 +100,24 @@ export function MovieCarousel({
         {canScrollRight && (
           <button
             onClick={() => scroll('right')}
-            className="absolute right-1 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-white opacity-0 backdrop-blur-sm transition-all duration-300 hover:bg-black/90 group-hover/section:opacity-100 md:opacity-100"
+            className="absolute right-0.5 top-1/2 -translate-y-1/2 z-50 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white/80 opacity-0 backdrop-blur-md transition-all duration-300 hover:bg-black/80 hover:text-white group-hover/section:opacity-100 md:opacity-100 border border-white/10"
             aria-label="Scroll right"
           >
-            <ChevronRight className="w-5 h-5" />
+            <ChevronRight className="w-4 h-4" />
           </button>
         )}
 
         <div
           ref={scrollRef}
           onScroll={updateScrollState}
-          className="flex gap-3 overflow-x-auto hide-scrollbar scroll-smooth px-4 md:px-6"
+          className="flex gap-2.5 sm:gap-3 overflow-x-auto hide-scrollbar scroll-smooth px-4 md:px-6"
           style={{ isolation: 'isolate' }}
         >
           {isVisible
             ? movies.map((movie, index) => (
                 <div
                   key={movie.id}
-                  className="flex-shrink-0 w-[150px] sm:w-[180px] md:w-[200px] lg:w-[220px] xl:w-[240px]"
+                  className="flex-shrink-0 w-[130px] sm:w-[165px] md:w-[185px] lg:w-[205px] xl:w-[225px]"
                 >
                   <MovieCard
                     movie={movie}
@@ -129,9 +129,9 @@ export function MovieCarousel({
             : movies.slice(0, 10).map((movie) => (
                 <div
                   key={movie.id}
-                  className="flex-shrink-0 w-[150px] sm:w-[180px] md:w-[200px] lg:w-[220px] xl:w-[240px]"
+                  className="flex-shrink-0 w-[130px] sm:w-[165px] md:w-[185px] lg:w-[205px] xl:w-[225px]"
                 >
-                  <div className="aspect-[2/3] animate-pulse rounded-lg bg-white/5" />
+                  <div className="aspect-[2/3] animate-pulse rounded-md bg-white/[0.03]" />
                 </div>
               ))}
         </div>
