@@ -7,6 +7,7 @@ import {
   getNewReleases,
   getMostWatched,
   getMoviesByGenre,
+  getSeries,
 } from '@/lib/mock-data';
 import {
   Sparkles,
@@ -17,6 +18,7 @@ import {
   Heart,
   Ghost,
   Flame,
+  Tv,
 } from 'lucide-react';
 
 /* Lazy load all view components */
@@ -44,6 +46,8 @@ const MovieDetails = dynamic(
   }),
   { ssr: false }
 );
+
+const VideoPlayer = dynamic(() => import('@/components/flicknest/VideoPlayer'), { ssr: false });
 
 function HomePage() {
   return (
@@ -101,6 +105,12 @@ function HomePage() {
           movies={getMoviesByGenre('Horror')}
           icon={<Ghost className="h-4 w-4" />}
         />
+        <MovieCarousel
+          title="TV Series"
+          subtitle="Binge-worthy shows"
+          movies={getSeries()}
+          icon={<Tv className="h-4 w-4" />}
+        />
       </div>
     </div>
   );
@@ -111,6 +121,9 @@ export default function FlickNestApp() {
 
   return (
     <div className="flex min-h-screen flex-col bg-deep-space">
+      {/* VideoPlayer renders as fixed overlay when active */}
+      {currentView === 'player' && <VideoPlayer />}
+
       <Navbar />
 
       <main className="flex-1">

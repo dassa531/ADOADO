@@ -1,6 +1,6 @@
 'use client';
 
-import { Play, Info, Star, Send, Heart, ThumbsUp } from 'lucide-react';
+import { Play, Info, Star, Send, Heart, ThumbsUp, Tv } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import type { Movie } from '@/lib/store';
 
@@ -50,6 +50,14 @@ export function MovieCard({ movie, index = 0, rank }: MovieCardProps) {
 
         {/* Quality badge — always visible */}
         <div className="pro-quality">{movie.quality}</div>
+
+        {/* Series badge */}
+        {movie.category === 'Series' && (
+          <div className="absolute left-1.5 top-1.5 z-10 flex items-center gap-1 rounded-md bg-[#A855F7]/90 px-1.5 py-0.5 text-[8px] font-bold text-white shadow-lg backdrop-blur-sm">
+            <Tv size={8} />
+            SERIES
+          </div>
+        )}
 
         {/* Trending indicator */}
         {movie.trending && (
