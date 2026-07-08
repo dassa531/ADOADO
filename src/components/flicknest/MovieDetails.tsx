@@ -123,8 +123,8 @@ export function MovieDetails() {
 
                 {/* Rating Row — compact */}
                 <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-                  <span className="flex items-center gap-1 font-semibold text-[#FBBF24]">
-                    <Star className="size-3.5 fill-[#FBBF24] text-[#FBBF24]" />
+                  <span className="flex items-center gap-1 font-semibold text-[#FFA500]">
+                    <Star className="size-3.5 fill-[#FFA500] text-[#FFA500]" />
                     {selectedMovie.rating.toFixed(1)}
                   </span>
                   <Badge className="border-yellow-500/30 bg-yellow-500/10 px-1.5 py-0 text-[10px] font-bold text-yellow-400 sm:px-2 sm:py-0.5 sm:text-xs">
@@ -138,7 +138,7 @@ export function MovieDetails() {
                     <Clock className="size-3.5" />
                     {selectedMovie.runtime}
                   </span>
-                  <Badge className="border-[#38BDF8]/30 bg-[#38BDF8]/10 px-1.5 py-0 text-[10px] font-bold text-[#38BDF8] sm:px-2 sm:py-0.5 sm:text-xs">
+                  <Badge className="border-[#FF1493]/30 bg-[#FF1493]/10 px-1.5 py-0 text-[10px] font-bold text-[#FF1493] sm:px-2 sm:py-0.5 sm:text-xs">
                     {selectedMovie.quality}
                   </Badge>
                 </div>
@@ -168,7 +168,7 @@ export function MovieDetails() {
                   <div className="flex gap-2 sm:gap-3">
                     <Button
                       onClick={() => {}}
-                      className="h-10 flex-1 rounded-xl bg-gradient-to-r from-[#E11D48] to-[#F43F5E] px-4 text-sm font-semibold text-white shadow-lg shadow-red-500/25 transition-all duration-300 hover:shadow-red-500/40 hover:brightness-110 sm:h-11 sm:flex-none sm:rounded-full sm:px-6 sm:hover:scale-[1.03]"
+                      className="h-10 flex-1 rounded-xl bg-gradient-to-r from-[#00BFFF] to-[#33CCFF] px-4 text-sm font-semibold text-white shadow-lg shadow-cyan-500/25 transition-all duration-300 hover:shadow-cyan-500/40 hover:brightness-110 sm:h-11 sm:flex-none sm:rounded-full sm:px-6 sm:hover:scale-[1.03]"
                     >
                       <Play className="size-4 fill-white" />
                       Watch Now
@@ -189,7 +189,7 @@ export function MovieDetails() {
                     <Button
                       onClick={() => {}}
                       className="h-10 flex-1 rounded-xl border border-white/15 bg-white/[0.06] px-4 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/[0.12] sm:h-11 sm:flex-none sm:rounded-full sm:px-6 sm:hover:scale-[1.03]"
-                      style={{ background: 'linear-gradient(135deg, rgba(225,29,72,0.3) 0%, rgba(56,189,248,0.3) 100%)' }}
+                      style={{ background: 'linear-gradient(135deg, rgba(0,191,255,0.3) 0%, rgba(255,20,147,0.3) 100%)' }}
                     >
                       <Download className="size-4" />
                       Download
@@ -229,8 +229,8 @@ export function MovieDetails() {
                       <Bookmark
                         className={`size-5 transition-colors ${
                           isWatchlisted
-                            ? 'fill-[#38BDF8] text-[#38BDF8]'
-                            : 'text-white/70 hover:text-[#38BDF8]'
+                            ? 'fill-[#FF1493] text-[#FF1493]'
+                            : 'text-white/70 hover:text-[#FF1493]'
                         }`}
                       />
                     </Button>
@@ -252,7 +252,7 @@ export function MovieDetails() {
               key={label}
               className="glass group flex items-center gap-2.5 rounded-xl p-3 sm:gap-3 sm:p-4 transition-colors hover:bg-white/[0.07]"
             >
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E11D48]/15 text-[#E11D48] transition-colors group-hover:bg-[#E11D48]/25 sm:h-10 sm:w-10">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#00BFFF]/15 text-[#00BFFF] transition-colors group-hover:bg-[#00BFFF]/25 sm:h-10 sm:w-10">
                 <Icon className="size-4 sm:size-5" />
               </div>
               <div className="min-w-0">
@@ -266,7 +266,7 @@ export function MovieDetails() {
         {/* ======================== CAST SECTION ======================== */}
         <div className="animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
           <div className="mb-4 flex items-center gap-2 sm:mb-5">
-            <Users className="size-4 text-[#E11D48] sm:size-5" />
+            <Users className="size-4 text-[#00BFFF] sm:size-5" />
             <h2 className="text-lg font-bold text-white sm:text-xl md:text-2xl">Cast</h2>
           </div>
 
@@ -279,7 +279,7 @@ export function MovieDetails() {
                 <img
                   src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(actor)}`}
                   alt={actor}
-                  className="h-8 w-8 rounded-full border-2 border-[#E11D48]/30 sm:h-9 sm:w-9"
+                  className="h-8 w-8 rounded-full border-2 border-[#00BFFF]/30 sm:h-9 sm:w-9"
                   loading="lazy"
                 />
                 <span className="whitespace-nowrap text-xs font-medium text-gray-200 sm:text-sm">
@@ -294,7 +294,7 @@ export function MovieDetails() {
         {relatedMovies.length > 0 && (
           <div className="animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
             <div className="mb-4 flex items-center gap-2 sm:mb-5">
-              <Film className="size-4 text-[#38BDF8] sm:size-5" />
+              <Film className="size-4 text-[#FF1493] sm:size-5" />
               <h2 className="text-lg font-bold text-white sm:text-xl md:text-2xl">Related Movies</h2>
               <ChevronRight className="size-4 text-gray-500" />
             </div>
@@ -305,8 +305,8 @@ export function MovieDetails() {
         {/* ======================== COMMENTS SECTION ======================== */}
         <div className="animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
           <div className="mb-4 flex items-center gap-2 sm:mb-5">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FBBF24]/15 sm:h-8 sm:w-8">
-              <MessageSquare className="size-3.5 text-[#FBBF24] sm:size-4" />
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FFA500]/15 sm:h-8 sm:w-8">
+              <MessageSquare className="size-3.5 text-[#FFA500] sm:size-4" />
             </div>
             <h2 className="text-lg font-bold text-white sm:text-xl md:text-2xl">Comments</h2>
             <Badge className="ml-1 border-white/10 bg-white/5 text-[10px] text-gray-400 sm:text-xs">
@@ -352,7 +352,7 @@ export function MovieDetails() {
             />
             <Button
               size="sm"
-              className="shrink-0 rounded-full bg-gradient-to-r from-[#E11D48] to-[#38BDF8] px-3 text-[10px] font-semibold text-white sm:px-4 sm:text-xs"
+              className="shrink-0 rounded-full bg-gradient-to-r from-[#00BFFF] to-[#FF1493] px-3 text-[10px] font-semibold text-white sm:px-4 sm:text-xs"
             >
               Post
             </Button>
@@ -363,7 +363,7 @@ export function MovieDetails() {
         {recommendedMovies.length > 0 && (
           <div className="animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
             <div className="mb-4 flex items-center gap-2 sm:mb-5">
-              <Star className="size-4 text-[#FBBF24] sm:size-5" />
+              <Star className="size-4 text-[#FFA500] sm:size-5" />
               <h2 className="text-lg font-bold text-white sm:text-xl md:text-2xl">Recommended For You</h2>
               <ChevronRight className="size-4 text-gray-500" />
             </div>

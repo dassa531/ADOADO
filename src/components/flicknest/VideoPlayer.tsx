@@ -140,9 +140,9 @@ export default function VideoPlayer() {
   /* ──────────── loading screen ──────────── */
   if (isLoading) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#080808]">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D0D0D]">
         <div className="flex flex-col items-center gap-4 animate-fade-in-scale">
-          <Loader2 className="h-12 w-12 animate-spin text-[#E11D48]" />
+          <Loader2 className="h-12 w-12 animate-spin text-[#00BFFF]" />
           <p className="text-sm text-white/60 tracking-wide">Loading stream...</p>
         </div>
       </div>
@@ -153,7 +153,7 @@ export default function VideoPlayer() {
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#080808] overflow-hidden"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0D0D0D] overflow-hidden"
       onMouseMove={handleMouseMove}
       onMouseLeave={() => {
         if (isPlaying) {
@@ -219,13 +219,13 @@ export default function VideoPlayer() {
             onClick={togglePlay}
           >
             {/* glow ring */}
-            <div className="absolute inset-0 rounded-full bg-[#E11D48]/40 animate-pulse-glow scale-150" />
+            <div className="absolute inset-0 rounded-full bg-[#00BFFF]/40 animate-pulse-glow scale-150" />
             <div
               className="
                 relative z-10 flex items-center justify-center
                 h-20 w-20 rounded-full
-                bg-[#E11D48] shadow-[0_0_40px_rgba(225,29,72,0.6),0_0_80px_rgba(225,29,72,0.3)]
-                hover:shadow-[0_0_50px_rgba(225,29,72,0.8),0_0_100px_rgba(225,29,72,0.4)]
+                bg-[#00BFFF] shadow-[0_0_40px_rgba(0,191,255,0.6),0_0_80px_rgba(0,191,255,0.3)]
+                hover:shadow-[0_0_50px_rgba(0,191,255,0.8),0_0_100px_rgba(0,191,255,0.4)]
                 transition-shadow duration-300
               "
             >
@@ -262,7 +262,7 @@ export default function VideoPlayer() {
                 step={0.1}
                 value={[progress]}
                 onValueChange={handleProgressChange}
-                className="w-full [&_[data-slot=slider-track]]:h-1 [&_[data-slot=slider-range]]:bg-gradient-to-r [&_[data-slot=slider-range]]:from-[#E11D48] [&_[data-slot=slider-range]]:to-[#38BDF8] [&_[data-slot=slider-track]]:bg-white/10 [&_[data-slot=slider-thumb]]:h-3.5 [&_[data-slot=slider-thumb]]:w-3.5 [&_[data-slot=slider-thumb]]:border-[#E11D48] [&_[data-slot=slider-thumb]]:shadow-[0_0_10px_rgba(225,29,72,0.6)] [&_[data-slot=slider-thumb]]:opacity-0 group-hover:[&_[data-slot=slider-thumb]]:opacity-100 [&_[data-slot=slider-track]]:group-hover:h-1.5 [&_[data-slot=slider-track]]:transition-all [&_[data-slot=slider-range]]:group-hover:h-1.5"
+                className="w-full [&_[data-slot=slider-track]]:h-1 [&_[data-slot=slider-range]]:bg-gradient-to-r [&_[data-slot=slider-range]]:from-[#00BFFF] [&_[data-slot=slider-range]]:to-[#FF1493] [&_[data-slot=slider-track]]:bg-white/10 [&_[data-slot=slider-thumb]]:h-3.5 [&_[data-slot=slider-thumb]]:w-3.5 [&_[data-slot=slider-thumb]]:border-[#00BFFF] [&_[data-slot=slider-thumb]]:shadow-[0_0_10px_rgba(0,191,255,0.6)] [&_[data-slot=slider-thumb]]:opacity-0 group-hover:[&_[data-slot=slider-thumb]]:opacity-100 [&_[data-slot=slider-track]]:group-hover:h-1.5 [&_[data-slot=slider-track]]:transition-all [&_[data-slot=slider-range]]:group-hover:h-1.5"
               />
             </div>
 
@@ -329,7 +329,7 @@ export default function VideoPlayer() {
                     step={1}
                     value={[isMuted ? 0 : volume]}
                     onValueChange={handleVolumeChange}
-                    className="w-full [&_[data-slot=slider-track]]:h-1 [&_[data-slot=slider-range]]:bg-[#E11D48] [&_[data-slot=slider-track]]:bg-white/10 [&_[data-slot=slider-thumb]]:h-3 [&_[data-slot=slider-thumb]]:w-3 [&_[data-slot=slider-thumb]]:border-[#E11D48] [&_[data-slot=slider-thumb]]:opacity-0 group-hover/vol:[&_[data-slot=slider-thumb]]:opacity-100 [&_[data-slot=slider-track]]:group-hover/vol:h-1.5 [&_[data-slot=slider-range]]:group-hover/vol:h-1.5 [&_[data-slot=slider-track]]:transition-all"
+                    className="w-full [&_[data-slot=slider-track]]:h-1 [&_[data-slot=slider-range]]:bg-[#00BFFF] [&_[data-slot=slider-track]]:bg-white/10 [&_[data-slot=slider-thumb]]:h-3 [&_[data-slot=slider-thumb]]:w-3 [&_[data-slot=slider-thumb]]:border-[#00BFFF] [&_[data-slot=slider-thumb]]:opacity-0 group-hover/vol:[&_[data-slot=slider-thumb]]:opacity-100 [&_[data-slot=slider-track]]:group-hover/vol:h-1.5 [&_[data-slot=slider-range]]:group-hover/vol:h-1.5 [&_[data-slot=slider-track]]:transition-all"
                   />
                 </div>
 
@@ -337,7 +337,7 @@ export default function VideoPlayer() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className={`h-8 w-8 hover:bg-white/10 ${subtitlesOn ? 'text-[#38BDF8]' : 'text-white/70 hover:text-white'}`}
+                  className={`h-8 w-8 hover:bg-white/10 ${subtitlesOn ? 'text-[#FF1493]' : 'text-white/70 hover:text-white'}`}
                   onClick={() => setSubtitlesOn((v) => !v)}
                 >
                   <Subtitles className="h-4 w-4" />
@@ -356,7 +356,7 @@ export default function VideoPlayer() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className={`h-8 w-8 hover:bg-white/10 ${isTheatreMode ? 'text-[#FBBF24]' : 'text-white/70 hover:text-white'}`}
+                  className={`h-8 w-8 hover:bg-white/10 ${isTheatreMode ? 'text-[#FFA500]' : 'text-white/70 hover:text-white'}`}
                   onClick={toggleTheatreMode}
                   title="Theatre Mode"
                 >

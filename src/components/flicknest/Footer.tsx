@@ -52,13 +52,13 @@ export default function Footer() {
         className="h-px w-full"
         style={{
           background:
-            'linear-gradient(90deg, #E11D48 0%, #38BDF8 50%, #FBBF24 100%)',
+            'linear-gradient(90deg, #00BFFF 0%, #FF1493 50%, #FFA500 100%)',
         }}
       />
 
       {/* ── main content ── */}
       <div className="max-w-7xl mx-auto px-6 py-12
-        bg-[#080808]/80 backdrop-blur-xl stagger-children"
+        bg-[#0D0D0D]/80 backdrop-blur-xl stagger-children"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* ── brand column ── */}
@@ -68,20 +68,20 @@ export default function Footer() {
                 src="/logo.jpg"
                 alt="FlickNest"
                 className="h-8 w-8 rounded-lg object-cover"
-                style={{ boxShadow: '0 0 10px rgba(225,29,72,0.4)' }}
+                style={{ boxShadow: '0 0 10px rgba(0,191,255,0.4)' }}
                 loading="lazy"
               />
               <span
                 className="text-2xl font-extrabold tracking-tight text-white"
                 style={{
                   textShadow:
-                    '0 0 20px rgba(225,29,72,0.5), 0 0 40px rgba(225,29,72,0.25)',
+                    '0 0 20px rgba(0,191,255,0.5), 0 0 40px rgba(0,191,255,0.25)',
                 }}
               >
                 FlickNest
               </span>
             </div>
-            <p className="text-[#38BDF8] font-semibold text-sm mb-2">
+            <p className="text-[#FF1493] font-semibold text-sm mb-2">
               Where Stories Come Alive
             </p>
             <p className="text-white/50 text-sm leading-relaxed">
@@ -100,7 +100,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-white/50 text-sm transition-colors duration-200 hover:text-[#38BDF8]"
+                    className="text-white/50 text-sm transition-colors duration-200 hover:text-[#FF1493]"
                   >
                     {link.label}
                   </a>
@@ -119,7 +119,7 @@ export default function Footer() {
                 <li key={genre.label}>
                   <a
                     href={genre.href}
-                    className="text-white/50 text-sm transition-colors duration-200 hover:text-[#38BDF8]"
+                    className="text-white/50 text-sm transition-colors duration-200 hover:text-[#FF1493]"
                   >
                     {genre.label}
                   </a>
@@ -144,7 +144,7 @@ export default function Footer() {
                   className="flex items-center justify-center h-9 w-9 rounded-lg
                     bg-white/5 border border-white/5
                     text-white/50 transition-all duration-200
-                    hover:text-[#38BDF8] hover:border-[#38BDF8]/30 hover:bg-[#38BDF8]/10"
+                    hover:text-[#FF1493] hover:border-[#FF1493]/30 hover:bg-[#FF1493]/10"
                 >
                   <social.icon className="h-4 w-4" />
                 </a>
@@ -165,15 +165,15 @@ export default function Footer() {
                   className="w-full h-9 pl-9 pr-3 rounded-lg
                     bg-white/5 border border-white/10
                     text-sm text-white placeholder:text-white/30
-                    outline-none focus:border-[#E11D48]/50 focus:ring-1 focus:ring-[#E11D48]/30
+                    outline-none focus:border-[#00BFFF]/50 focus:ring-1 focus:ring-[#00BFFF]/30
                     transition-all duration-200"
                 />
               </div>
               <button
                 onClick={handleSubscribe}
                 className="h-9 px-4 rounded-lg text-sm font-medium
-                  bg-[#E11D48] text-white
-                  hover:bg-[#E11D48]/80 active:scale-95
+                  bg-[#00BFFF] text-white
+                  hover:bg-[#00BFFF]/80 active:scale-95
                   transition-all duration-200"
               >
                 {subscribed ? 'Done' : 'Go'}
@@ -185,7 +185,7 @@ export default function Footer() {
 
       {/* ── bottom bar ── */}
       <div
-        className="border-t border-white/5 bg-[#080808]/90 backdrop-blur-xl"
+        className="border-t border-white/5 bg-[#0D0D0D]/90 backdrop-blur-xl"
       >
         <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
           <p className="text-white/40 text-xs">
@@ -194,8 +194,8 @@ export default function Footer() {
           <p className="flex items-center gap-1.5 text-white/40 text-xs">
             Made with{' '}
             <Heart
-              className="h-3.5 w-3.5 text-[#FBBF24] fill-[#FBBF24]"
-              style={{ filter: 'drop-shadow(0 0 4px rgba(251,191,36,0.5))' }}
+              className="h-3.5 w-3.5 text-[#FFA500] fill-[#FFA500]"
+              style={{ filter: 'drop-shadow(0 0 4px rgba(255,165,0,0.5))' }}
             />{' '}
             by FlickNest
           </p>

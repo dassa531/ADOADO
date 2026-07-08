@@ -73,7 +73,7 @@ export default function Navbar() {
           px-4 sm:px-6 lg:px-8
           transition-all duration-500 ease-out
           ${scrolled
-            ? 'glass-strong shadow-[0_4px_30px_rgba(225,29,72,0.15)]'
+            ? 'glass-strong shadow-[0_4px_30px_rgba(0,191,255,0.15)]'
             : 'glass'
           }
         `}
@@ -90,11 +90,11 @@ export default function Navbar() {
             src="/logo.jpg"
             alt="FlickNest"
             className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg object-cover"
-            style={{ boxShadow: '0 0 12px rgba(225,29,72,0.4)' }}
+            style={{ boxShadow: '0 0 12px rgba(0,191,255,0.4)' }}
             loading="lazy"
           />
-          <span className="text-glow-crimson text-lg sm:text-xl font-extrabold tracking-tight text-white">
-            Flick<span className="text-[#E11D48]">Nest</span>
+          <span className="text-glow-cyan text-lg sm:text-xl font-extrabold tracking-tight text-white">
+            Flick<span className="text-[#00BFFF]">Nest</span>
           </span>
         </div>
 
@@ -109,7 +109,7 @@ export default function Navbar() {
                 relative px-4 py-2 rounded-lg text-sm font-medium
                 transition-colors duration-200
                 ${isActive(link.view)
-                  ? 'text-[#38BDF8]'
+                  ? 'text-[#FF1493]'
                   : 'text-white/70 hover:text-white hover:bg-white/5'
                 }
               `}
@@ -148,7 +148,7 @@ export default function Navbar() {
           >
             <Bell className="h-4 w-4" />
             {/* Notification dot */}
-            <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#FBBF24] shadow-[0_0_6px_rgba(251,191,36,0.7)]" />
+            <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#FFA500] shadow-[0_0_6px_rgba(255,165,0,0.7)]" />
           </Button>
 
           {/* User Avatar — goes to profile */}
@@ -159,7 +159,7 @@ export default function Navbar() {
             className="hidden sm:inline-flex rounded-full text-white/70 hover:text-white hover:bg-white/10"
             aria-label="User profile"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#E11D48] to-[#38BDF8] text-white text-xs font-bold">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#00BFFF] to-[#FF1493] text-white text-xs font-bold">
               <User className="h-4 w-4" />
             </span>
           </Button>
@@ -220,7 +220,7 @@ export default function Navbar() {
                     flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium
                     transition-colors duration-200 text-left w-full
                     ${isActive(link.view)
-                      ? 'text-[#38BDF8] bg-[#38BDF8]/10'
+                      ? 'text-[#FF1493] bg-[#FF1493]/10'
                       : 'text-white/70 hover:text-white hover:bg-white/5'
                     }
                   `}
@@ -231,8 +231,8 @@ export default function Navbar() {
                   {/* Active indicator */}
                   {isActive(link.view) && (
                     <span
-                      className="ml-auto h-1.5 w-1.5 rounded-full bg-[#38BDF8]"
-                      style={{ boxShadow: '0 0 6px rgba(56,189,248,0.7)' }}
+                      className="ml-auto h-1.5 w-1.5 rounded-full bg-[#FF1493]"
+                      style={{ boxShadow: '0 0 6px rgba(255,20,147,0.7)' }}
                     />
                   )}
                 </button>
@@ -243,7 +243,7 @@ export default function Navbar() {
             <div className="px-5 py-4 border-t border-white/5">
               <div className="flex items-center gap-3">
                 <span
-                  className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-gradient-to-br from-[#E11D48] to-[#38BDF8] transition-transform hover:scale-105"
+                  className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-gradient-to-br from-[#00BFFF] to-[#FF1493] transition-transform hover:scale-105"
                   onClick={() => { setMobileOpen(false); navigate('profile'); }}
                 >
                   <User className="h-4 w-4 text-white" />

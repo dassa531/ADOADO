@@ -72,7 +72,7 @@ function MovieRow({
 
       <div className="min-w-0 flex-1">
         <h4
-          className="truncate text-sm font-semibold text-white cursor-pointer transition-colors hover:text-[#E11D48]"
+          className="truncate text-sm font-semibold text-white cursor-pointer transition-colors hover:text-[#FF1493]"
           onClick={() => selectMovie(movie)}
         >
           {movie.title}
@@ -206,7 +206,7 @@ export default function ProfilePage() {
       : '—';
 
   return (
-    <div className="min-h-screen bg-[#080808] px-4 pb-20 pt-6 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#0D0D0D] px-4 pb-20 pt-6 sm:px-6 lg:px-8">
       {/* ── Header ── */}
       <div className="mb-8 flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -233,10 +233,10 @@ export default function ProfilePage() {
           <div
             className="absolute inset-0"
             style={{
-              background: 'linear-gradient(135deg, rgba(225,29,72,0.3) 0%, rgba(56,189,248,0.2) 50%, rgba(251,191,36,0.2) 100%)',
+              background: 'linear-gradient(135deg, rgba(0,191,255,0.3) 0%, rgba(255,20,147,0.2) 50%, rgba(255,165,0,0.2) 100%)',
             }}
           />
-          <div className="absolute inset-0 bg-[#080808]/40" />
+          <div className="absolute inset-0 bg-[#0D0D0D]/40" />
         </div>
 
         {/* Avatar + Info */}
@@ -244,12 +244,12 @@ export default function ProfilePage() {
           <div className="flex flex-col sm:flex-row sm:items-end gap-4 -mt-10 sm:-mt-12">
             {/* Avatar */}
             <div className="relative">
-              <div className="flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-2xl border-4 border-[#080808] bg-gradient-to-br from-[#E11D48] via-[#a1153a] to-[#38BDF8] shadow-lg shadow-[#E11D48]/20">
+              <div className="flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-2xl border-4 border-[#0D0D0D] bg-gradient-to-br from-[#00BFFF] via-[#006699] to-[#FF1493] shadow-lg shadow-[#00BFFF]/20">
                 <span className="text-2xl sm:text-3xl font-black text-white">
                   {userName.charAt(0).toUpperCase()}
                 </span>
               </div>
-              <button className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-[#E11D48] text-white shadow-md transition-transform hover:scale-110">
+              <button className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-[#00BFFF] text-white shadow-md transition-transform hover:scale-110">
                 <Edit3 size={11} />
               </button>
             </div>
@@ -263,11 +263,11 @@ export default function ProfilePage() {
                   onChange={(e) => setUserName(e.target.value)}
                   onBlur={() => setEditingName(false)}
                   onKeyDown={(e) => e.key === 'Enter' && setEditingName(false)}
-                  className="bg-transparent text-lg sm:text-xl font-bold text-white outline-none border-b-2 border-[#E11D48] pb-0.5 w-full max-w-[240px]"
+                  className="bg-transparent text-lg sm:text-xl font-bold text-white outline-none border-b-2 border-[#00BFFF] pb-0.5 w-full max-w-[240px]"
                 />
               ) : (
                 <h2
-                  className="text-lg sm:text-xl font-bold text-white cursor-pointer hover:text-[#E11D48] transition-colors"
+                  className="text-lg sm:text-xl font-bold text-white cursor-pointer hover:text-[#FF1493] transition-colors"
                   onClick={() => setEditingName(true)}
                 >
                   {userName}
@@ -306,7 +306,7 @@ export default function ProfilePage() {
             className={`
               relative flex items-center gap-2 whitespace-nowrap rounded-lg px-4 py-2.5 text-xs font-semibold transition-all duration-200
               ${activeTab === tab.key
-                ? 'bg-[#E11D48] text-white shadow-md shadow-[#E11D48]/25'
+                ? 'bg-[#00BFFF] text-white shadow-md shadow-[#00BFFF]/25'
                 : 'text-white/50 hover:text-white/80 hover:bg-white/[0.04]'
               }
             `}
@@ -415,7 +415,7 @@ export default function ProfilePage() {
                 icon={<Eye size={18} />}
                 label="Total Watched"
                 value={totalWatched}
-                color="#E11D48"
+                color="#00BFFF"
                 sub="Movies completed"
               />
               <StatBox
@@ -429,14 +429,14 @@ export default function ProfilePage() {
                 icon={<Star size={18} />}
                 label="Avg Rating"
                 value={avgRating}
-                color="#FBBF24"
+                color="#FFA500"
                 sub="Of watched movies"
               />
               <StatBox
                 icon={<Film size={18} />}
                 label="In Watchlist"
                 value={watchlist.length}
-                color="#38BDF8"
+                color="#FF1493"
                 sub="Queued to watch"
               />
             </div>
@@ -466,8 +466,8 @@ export default function ProfilePage() {
                             style={{
                               width: `${pct}%`,
                               background: i % 2 === 0
-                                ? 'linear-gradient(to right, #E11D48, #F43F5E)'
-                                : 'linear-gradient(to right, #38BDF8, #7DD3FC)',
+                                ? 'linear-gradient(to right, #00BFFF, #33CCFF)'
+                                : 'linear-gradient(to right, #FF1493, #FF69B4)',
                               opacity: 0.8,
                             }}
                           />
@@ -507,7 +507,7 @@ function EmptyState({
       <Button
         variant="ghost"
         onClick={() => setCurrentView('home')}
-        className="mt-4 text-xs text-[#E11D48] hover:text-[#E11D48] hover:bg-[#E11D48]/10"
+        className="mt-4 text-xs text-[#00BFFF] hover:text-[#00BFFF] hover:bg-[#00BFFF]/10"
       >
         Browse Movies
       </Button>

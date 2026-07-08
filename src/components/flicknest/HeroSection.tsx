@@ -204,7 +204,7 @@ export default function HeroSection() {
         <div
           className="absolute -right-32 -top-32 h-64 w-64 rounded-full"
           style={{
-            background: 'radial-gradient(circle, rgba(225,29,72,0.15) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(0,191,255,0.15) 0%, transparent 70%)',
             animation: 'cornerGlowTopRight 6s ease-in-out infinite',
           }}
         />
@@ -212,7 +212,7 @@ export default function HeroSection() {
         <div
           className="absolute -bottom-24 -left-24 h-48 w-48 rounded-full"
           style={{
-            background: 'radial-gradient(circle, rgba(56,189,248,0.1) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(255,20,147,0.1) 0%, transparent 70%)',
             animation: 'cornerGlowBottomLeft 5s ease-in-out infinite',
           }}
         />
@@ -229,14 +229,14 @@ export default function HeroSection() {
             key={`badge-${movie.id}-${animKey}`}
             className="animate-badge-pop-in"
           >
-            <span className="neon-glow-crimson animate-pulse-glow mb-5 inline-flex items-center gap-2 rounded-full border border-[rgba(225,29,72,0.4)] bg-[rgba(225,29,72,0.15)] px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-[#38BDF8]">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
+            <span className="neon-glow-cyan animate-pulse-glow mb-5 inline-flex items-center gap-2 rounded-full border border-[rgba(0,191,255,0.4)] bg-[rgba(0,191,255,0.15)] px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-[#FF1493]">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#FF1493]" />
               {movie.newRelease ? 'New Release' : 'Trending Now'}
             </span>
           </div>
 
           {/* Title */}
-          <h1 className="text-glow-crimson mb-4 text-5xl font-bold leading-tight tracking-tight text-white md:text-6xl lg:text-7xl">
+          <h1 className="text-glow-cyan mb-4 text-5xl font-bold leading-tight tracking-tight text-white md:text-6xl lg:text-7xl">
             {movie.title}
           </h1>
 
@@ -248,7 +248,7 @@ export default function HeroSection() {
             <span className="text-[rgba(255,255,255,0.2)]">|</span>
             <span>{movie.genres.join(', ')}</span>
             <span className="text-[rgba(255,255,255,0.2)]">|</span>
-            <span className="rounded bg-[rgba(56,189,248,0.15)] px-2 py-0.5 text-xs font-semibold text-[#38BDF8]">
+            <span className="rounded bg-[rgba(255,20,147,0.15)] px-2 py-0.5 text-xs font-semibold text-[#FF1493]">
               {movie.quality}
             </span>
           </div>
@@ -263,9 +263,9 @@ export default function HeroSection() {
             {/* Watch Now Button */}
             <Button
               onClick={() => selectMovie(movie)}
-              className="group relative h-12 overflow-hidden rounded-full border-0 px-7 text-base font-semibold text-white transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(225,29,72,0.5),0_0_60px_rgba(56,189,248,0.2)] active:scale-[0.98]"
+              className="group relative h-12 overflow-hidden rounded-full border-0 px-7 text-base font-semibold text-white transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(0,191,255,0.5),0_0_60px_rgba(255,20,147,0.2)] active:scale-[0.98]"
               style={{
-                background: 'linear-gradient(135deg, #E11D48 0%, #F43F5E 100%)',
+                background: 'linear-gradient(135deg, #00BFFF 0%, #33CCFF 100%)',
               }}
             >
               {/* Shimmer overlay */}
@@ -285,9 +285,9 @@ export default function HeroSection() {
             {/* Browser Download Button */}
             <Button
               onClick={() => selectMovie(movie)}
-              className="group relative h-12 overflow-hidden rounded-full border-0 px-7 text-base font-semibold text-white transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(251,191,36,0.4)] active:scale-[0.98]"
+              className="group relative h-12 overflow-hidden rounded-full border-0 px-7 text-base font-semibold text-white transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(255,165,0,0.4)] active:scale-[0.98]"
               style={{
-                background: 'linear-gradient(135deg, #E11D48 0%, #38BDF8 100%)',
+                background: 'linear-gradient(135deg, #00BFFF 0%, #FF1493 100%)',
               }}
             >
               <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
@@ -345,12 +345,12 @@ export default function HeroSection() {
             className="glass relative flex items-center gap-3 rounded-xl px-5 py-3"
             style={{
               boxShadow:
-                '0 0 20px rgba(251,191,36,0.15), 0 4px 30px rgba(0,0,0,0.4)',
+                '0 0 20px rgba(255,165,0,0.15), 0 4px 30px rgba(0,0,0,0.4)',
             }}
           >
             {/* Star icon */}
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[rgba(251,191,36,0.15)]">
-              <Star className="h-5 w-5 fill-[#FBBF24] text-[#FBBF24]" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[rgba(255,165,0,0.15)]">
+              <Star className="h-5 w-5 fill-[#FFA500] text-[#FFA500]" />
             </div>
             <div className="flex flex-col">
               <span className="text-xs font-medium tracking-wider text-[rgba(255,255,255,0.45)]">
@@ -372,7 +372,7 @@ export default function HeroSection() {
               className={`h-full ${progressPaused ? 'animate-progress-paused' : 'animate-progress-fill'}`}
               style={{
                 background:
-                  'linear-gradient(90deg, #E11D48, #38BDF8, #E11D48)',
+                  'linear-gradient(90deg, #00BFFF, #FF1493, #00BFFF)',
                 backgroundSize: '200% 100%',
               }}
             />
@@ -387,7 +387,7 @@ export default function HeroSection() {
             key={index}
             onClick={() => goToSlide(index)}
             aria-label={`Go to slide ${index + 1}`}
-            className="group relative flex items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-[#E11D48] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808] rounded-full"
+            className="group relative flex items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-[#00BFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D] rounded-full"
           >
             <span
               className={`block rounded-full dot-indicator ${
@@ -403,7 +403,7 @@ export default function HeroSection() {
         className="pointer-events-none absolute inset-0 z-[4]"
         style={{
           background:
-            'radial-gradient(ellipse at center, transparent 50%, rgba(8,8,8,0.5) 100%)',
+            'radial-gradient(ellipse at center, transparent 50%, rgba(13,13,13,0.5) 100%)',
         }}
       />
     </section>

@@ -90,7 +90,7 @@ export function MovieCard({ movie, index = 0, rank }: MovieCardProps) {
               onClick={(e) => { e.stopPropagation(); toggleFavorite(movie.id); }}
               className={`pro-icon-btn pro-fav ${isFav ? 'pro-fav-active' : ''}`}
             >
-              <Heart size={13} fill={isFav ? '#E11D48' : 'none'} />
+              <Heart size={13} fill={isFav ? '#FF1493' : 'none'} />
             </button>
             <button
               onClick={(e) => { e.stopPropagation(); selectMovie(movie); }}
