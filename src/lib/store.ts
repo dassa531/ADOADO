@@ -17,6 +17,8 @@ export interface Movie {
   language: string;
   country: string;
   watchLink: string;
+  downloadLink: string;
+  telegramLink: string;
   trailerLink: string;
   imdbRating: number;
   quality: string;

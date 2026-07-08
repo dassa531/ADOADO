@@ -1,6 +1,5 @@
 'use client';
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   Play,
   Pause,
@@ -36,7 +35,7 @@ function formatTime(seconds: number): string {
 
 /* ─── component ─── */
 export default function VideoPlayer() {
-  const { selectedMovie, setCurrentView, selectMovie } = useAppStore();
+  const { selectedMovie, selectMovie } = useAppStore();
 
   /* state */
   const [isLoading, setIsLoading] = useState(true);
@@ -47,6 +46,7 @@ export default function VideoPlayer() {
   const [showControls, setShowControls] = useState(true);
   const [isTheatreMode, setIsTheatreMode] = useState(false);
   const [subtitlesOn, setSubtitlesOn] = useState(false);
+  const [controlsVisible, setControlsVisible] = useState(true);
 
   const hideTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -66,7 +66,6 @@ export default function VideoPlayer() {
           setIsPlaying(false);
           return 100;
         }
-        // increment ~0.055% per tick  → ~30 min real-time for a 2h28m movie
         return Math.min(p + 0.055, 100);
       });
     }, 1000);
@@ -76,9 +75,13 @@ export default function VideoPlayer() {
   /* ── auto-hide controls ── */
   const resetHideTimer = useCallback(() => {
     setShowControls(true);
+    setControlsVisible(true);
     if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
     hideTimerRef.current = setTimeout(() => {
-      if (isPlaying) setShowControls(false);
+      if (isPlaying) {
+        setShowControls(false);
+        setControlsVisible(false);
+      }
     }, 3000);
   }, [isPlaying]);
 
@@ -138,14 +141,10 @@ export default function VideoPlayer() {
   if (isLoading) {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#080808]">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="flex flex-col items-center gap-4"
-        >
-          <Loader2 className="h-12 w-12 animate-spin text-[#9D4EDD]" />
-          <p className="text-sm text-white/60 tracking-wide">Loading stream…</p>
-        </motion.div>
+        <div className="flex flex-col items-center gap-4 animate-fade-in-scale">
+          <Loader2 className="h-12 w-12 animate-spin text-[#E11D48]" />
+          <p className="text-sm text-white/60 tracking-wide">Loading stream...</p>
+        </div>
       </div>
     );
   }
@@ -157,7 +156,10 @@ export default function VideoPlayer() {
       className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#080808] overflow-hidden"
       onMouseMove={handleMouseMove}
       onMouseLeave={() => {
-        if (isPlaying) setShowControls(false);
+        if (isPlaying) {
+          setShowControls(false);
+          setControlsVisible(false);
+        }
       }}
     >
       {/* blurred backdrop */}
@@ -169,38 +171,31 @@ export default function VideoPlayer() {
       )}
 
       {/* top overlay – title + back */}
-      <AnimatePresence>
-        {showControls && (
-          <motion.div
-            initial={{ y: -20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -20, opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="absolute top-0 left-0 right-0 z-20 flex items-center gap-4 bg-gradient-to-b from-black/80 via-black/40 to-transparent px-6 py-5"
+      {controlsVisible && (
+        <div
+          className="absolute top-0 left-0 right-0 z-20 flex items-center gap-4 bg-gradient-to-b from-black/80 via-black/40 to-transparent px-6 py-5 animate-top-bar-in"
+        >
+          <Button
+            variant="ghost"
+            size="icon"
+            className="text-white/80 hover:text-white hover:bg-white/10"
+            onClick={handleBack}
           >
-            <Button
-              variant="ghost"
-              size="icon"
-              className="text-white/80 hover:text-white hover:bg-white/10"
-              onClick={handleBack}
-            >
-              <ArrowLeft className="h-5 w-5" />
-            </Button>
-            <div className="flex flex-col">
-              <h1 className="text-lg font-bold text-white leading-tight">
-                {selectedMovie?.title ?? 'Untitled Movie'}
-              </h1>
-              <p className="text-xs text-white/50 mt-0.5">
-                {selectedMovie?.year} · {selectedMovie?.quality}
-              </p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <ArrowLeft className="h-5 w-5" />
+          </Button>
+          <div className="flex flex-col">
+            <h1 className="text-lg font-bold text-white leading-tight">
+              {selectedMovie?.title ?? 'Untitled Movie'}
+            </h1>
+            <p className="text-xs text-white/50 mt-0.5">
+              {selectedMovie?.year} · {selectedMovie?.quality}
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* ── player area ── */}
-      <motion.div
-        layout
+      <div
         className={`
           relative flex items-center justify-center overflow-hidden
           ${isTheatreMode ? 'w-full h-full rounded-none' : 'w-full max-w-5xl aspect-video rounded-xl'}
@@ -218,36 +213,29 @@ export default function VideoPlayer() {
         </div>
 
         {/* center play overlay (when paused) */}
-        <AnimatePresence>
-          {!isPlaying && (
-            <motion.div
-              key="play-overlay"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 1.1 }}
-              transition={{ duration: 0.3 }}
-              className="relative z-10 flex flex-col items-center gap-3 cursor-pointer select-none"
-              onClick={togglePlay}
+        {!isPlaying && (
+          <div
+            className="relative z-10 flex flex-col items-center gap-3 cursor-pointer select-none animate-play-overlay-in"
+            onClick={togglePlay}
+          >
+            {/* glow ring */}
+            <div className="absolute inset-0 rounded-full bg-[#E11D48]/40 animate-pulse-glow scale-150" />
+            <div
+              className="
+                relative z-10 flex items-center justify-center
+                h-20 w-20 rounded-full
+                bg-[#E11D48] shadow-[0_0_40px_rgba(225,29,72,0.6),0_0_80px_rgba(225,29,72,0.3)]
+                hover:shadow-[0_0_50px_rgba(225,29,72,0.8),0_0_100px_rgba(225,29,72,0.4)]
+                transition-shadow duration-300
+              "
             >
-              {/* glow ring */}
-              <div className="absolute inset-0 rounded-full bg-[#9D4EDD]/40 animate-pulse-glow scale-150" />
-              <div
-                className="
-                  relative z-10 flex items-center justify-center
-                  h-20 w-20 rounded-full
-                  bg-[#9D4EDD] shadow-[0_0_40px_rgba(157,78,221,0.6),0_0_80px_rgba(157,78,221,0.3)]
-                  hover:shadow-[0_0_50px_rgba(157,78,221,0.8),0_0_100px_rgba(157,78,221,0.4)]
-                  transition-shadow duration-300
-                "
-              >
-                <Play className="h-9 w-9 text-white ml-1" fill="white" />
-              </div>
-              <span className="text-sm text-white/60 font-medium tracking-wide">
-                Click to Play
-              </span>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              <Play className="h-9 w-9 text-white ml-1" fill="white" />
+            </div>
+            <span className="text-sm text-white/60 font-medium tracking-wide">
+              Click to Play
+            </span>
+          </div>
+        )}
 
         {/* subtitles indicator */}
         {subtitlesOn && isPlaying && (
@@ -259,162 +247,155 @@ export default function VideoPlayer() {
         )}
 
         {/* ── control bar ── */}
-        <AnimatePresence>
-          {showControls && (
-            <motion.div
-              key="controls"
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 20, opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              className="absolute bottom-0 left-0 right-0 z-20
-                bg-black/60 backdrop-blur-xl border-t border-white/5
-                px-4 pt-3 pb-2
-                rounded-t-xl"
-            >
-              {/* progress bar */}
-              <div className="relative w-full group mb-2">
-                <Slider
-                  min={0}
-                  max={100}
-                  step={0.1}
-                  value={[progress]}
-                  onValueChange={handleProgressChange}
-                  className="w-full [&_[data-slot=slider-track]]:h-1 [&_[data-slot=slider-range]]:bg-gradient-to-r [&_[data-slot=slider-range]]:from-[#9D4EDD] [&_[data-slot=slider-range]]:to-[#00D4FF] [&_[data-slot=slider-track]]:bg-white/10 [&_[data-slot=slider-thumb]]:h-3.5 [&_[data-slot=slider-thumb]]:w-3.5 [&_[data-slot=slider-thumb]]:border-[#9D4EDD] [&_[data-slot=slider-thumb]]:shadow-[0_0_10px_rgba(157,78,221,0.6)] [&_[data-slot=slider-thumb]]:opacity-0 group-hover:[&_[data-slot=slider-thumb]]:opacity-100 [&_[data-slot=slider-track]]:group-hover:h-1.5 [&_[data-slot=slider-track]]:transition-all [&_[data-slot=slider-range]]:group-hover:h-1.5"
-                />
+        {controlsVisible && (
+          <div
+            className="absolute bottom-0 left-0 right-0 z-20
+              bg-black/60 backdrop-blur-xl border-t border-white/5
+              px-4 pt-3 pb-2
+              rounded-t-xl animate-controls-in"
+          >
+            {/* progress bar */}
+            <div className="relative w-full group mb-2">
+              <Slider
+                min={0}
+                max={100}
+                step={0.1}
+                value={[progress]}
+                onValueChange={handleProgressChange}
+                className="w-full [&_[data-slot=slider-track]]:h-1 [&_[data-slot=slider-range]]:bg-gradient-to-r [&_[data-slot=slider-range]]:from-[#E11D48] [&_[data-slot=slider-range]]:to-[#38BDF8] [&_[data-slot=slider-track]]:bg-white/10 [&_[data-slot=slider-thumb]]:h-3.5 [&_[data-slot=slider-thumb]]:w-3.5 [&_[data-slot=slider-thumb]]:border-[#E11D48] [&_[data-slot=slider-thumb]]:shadow-[0_0_10px_rgba(225,29,72,0.6)] [&_[data-slot=slider-thumb]]:opacity-0 group-hover:[&_[data-slot=slider-thumb]]:opacity-100 [&_[data-slot=slider-track]]:group-hover:h-1.5 [&_[data-slot=slider-track]]:transition-all [&_[data-slot=slider-range]]:group-hover:h-1.5"
+              />
+            </div>
+
+            {/* time + controls row */}
+            <div className="flex items-center justify-between gap-3">
+              {/* left: time */}
+              <span className="text-xs text-white/60 font-mono tabular-nums min-w-[100px]">
+                {formatTime(currentSeconds)} / {formatTime(TOTAL_SECONDS)}
+              </span>
+
+              {/* center: playback controls */}
+              <div className="flex items-center gap-1">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-8 w-8 text-white/70 hover:text-white hover:bg-white/10"
+                  onClick={skipBack}
+                >
+                  <SkipBack className="h-4 w-4" />
+                </Button>
+
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-10 w-10 rounded-full text-white hover:bg-white/10"
+                  onClick={togglePlay}
+                >
+                  {isPlaying ? (
+                    <Pause className="h-5 w-5" fill="white" />
+                  ) : (
+                    <Play className="h-5 w-5 ml-0.5" fill="white" />
+                  )}
+                </Button>
+
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-8 w-8 text-white/70 hover:text-white hover:bg-white/10"
+                  onClick={skipForward}
+                >
+                  <SkipForward className="h-4 w-4" />
+                </Button>
               </div>
 
-              {/* time + controls row */}
-              <div className="flex items-center justify-between gap-3">
-                {/* left: time */}
-                <span className="text-xs text-white/60 font-mono tabular-nums min-w-[100px]">
-                  {formatTime(currentSeconds)} / {formatTime(TOTAL_SECONDS)}
-                </span>
-
-                {/* center: playback controls */}
-                <div className="flex items-center gap-1">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-8 w-8 text-white/70 hover:text-white hover:bg-white/10"
-                    onClick={skipBack}
-                  >
-                    <SkipBack className="h-4 w-4" />
-                  </Button>
-
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-10 w-10 rounded-full text-white hover:bg-white/10"
-                    onClick={togglePlay}
-                  >
-                    {isPlaying ? (
-                      <Pause className="h-5 w-5" fill="white" />
-                    ) : (
-                      <Play className="h-5 w-5 ml-0.5" fill="white" />
-                    )}
-                  </Button>
-
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-8 w-8 text-white/70 hover:text-white hover:bg-white/10"
-                    onClick={skipForward}
-                  >
-                    <SkipForward className="h-4 w-4" />
-                  </Button>
+              {/* right: volume + extras */}
+              <div className="flex items-center gap-1">
+                {/* volume */}
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-8 w-8 text-white/70 hover:text-white hover:bg-white/10"
+                  onClick={toggleMute}
+                >
+                  {isMuted || volume === 0 ? (
+                    <VolumeX className="h-4 w-4" />
+                  ) : (
+                    <Volume2 className="h-4 w-4" />
+                  )}
+                </Button>
+                <div className="hidden sm:block w-20 group/vol">
+                  <Slider
+                    min={0}
+                    max={100}
+                    step={1}
+                    value={[isMuted ? 0 : volume]}
+                    onValueChange={handleVolumeChange}
+                    className="w-full [&_[data-slot=slider-track]]:h-1 [&_[data-slot=slider-range]]:bg-[#E11D48] [&_[data-slot=slider-track]]:bg-white/10 [&_[data-slot=slider-thumb]]:h-3 [&_[data-slot=slider-thumb]]:w-3 [&_[data-slot=slider-thumb]]:border-[#E11D48] [&_[data-slot=slider-thumb]]:opacity-0 group-hover/vol:[&_[data-slot=slider-thumb]]:opacity-100 [&_[data-slot=slider-track]]:group-hover/vol:h-1.5 [&_[data-slot=slider-range]]:group-hover/vol:h-1.5 [&_[data-slot=slider-track]]:transition-all"
+                  />
                 </div>
 
-                {/* right: volume + extras */}
-                <div className="flex items-center gap-1">
-                  {/* volume */}
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-8 w-8 text-white/70 hover:text-white hover:bg-white/10"
-                    onClick={toggleMute}
-                  >
-                    {isMuted || volume === 0 ? (
-                      <VolumeX className="h-4 w-4" />
-                    ) : (
-                      <Volume2 className="h-4 w-4" />
-                    )}
-                  </Button>
-                  <div className="hidden sm:block w-20 group/vol">
-                    <Slider
-                      min={0}
-                      max={100}
-                      step={1}
-                      value={[isMuted ? 0 : volume]}
-                      onValueChange={handleVolumeChange}
-                      className="w-full [&_[data-slot=slider-track]]:h-1 [&_[data-slot=slider-range]]:bg-[#9D4EDD] [&_[data-slot=slider-track]]:bg-white/10 [&_[data-slot=slider-thumb]]:h-3 [&_[data-slot=slider-thumb]]:w-3 [&_[data-slot=slider-thumb]]:border-[#9D4EDD] [&_[data-slot=slider-thumb]]:opacity-0 group-hover/vol:[&_[data-slot=slider-thumb]]:opacity-100 [&_[data-slot=slider-track]]:group-hover/vol:h-1.5 [&_[data-slot=slider-range]]:group-hover/vol:h-1.5 [&_[data-slot=slider-track]]:transition-all"
-                    />
-                  </div>
+                {/* subtitles */}
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className={`h-8 w-8 hover:bg-white/10 ${subtitlesOn ? 'text-[#38BDF8]' : 'text-white/70 hover:text-white'}`}
+                  onClick={() => setSubtitlesOn((v) => !v)}
+                >
+                  <Subtitles className="h-4 w-4" />
+                </Button>
 
-                  {/* subtitles */}
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className={`h-8 w-8 hover:bg-white/10 ${subtitlesOn ? 'text-[#00D4FF]' : 'text-white/70 hover:text-white'}`}
-                    onClick={() => setSubtitlesOn((v) => !v)}
-                  >
-                    <Subtitles className="h-4 w-4" />
-                  </Button>
+                {/* settings */}
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-8 w-8 text-white/70 hover:text-white hover:bg-white/10"
+                >
+                  <Settings className="h-4 w-4" />
+                </Button>
 
-                  {/* settings */}
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-8 w-8 text-white/70 hover:text-white hover:bg-white/10"
-                  >
-                    <Settings className="h-4 w-4" />
-                  </Button>
+                {/* theatre mode */}
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className={`h-8 w-8 hover:bg-white/10 ${isTheatreMode ? 'text-[#FBBF24]' : 'text-white/70 hover:text-white'}`}
+                  onClick={toggleTheatreMode}
+                  title="Theatre Mode"
+                >
+                  <Monitor className="h-4 w-4" />
+                </Button>
 
-                  {/* theatre mode */}
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className={`h-8 w-8 hover:bg-white/10 ${isTheatreMode ? 'text-[#FF9E45]' : 'text-white/70 hover:text-white'}`}
-                    onClick={toggleTheatreMode}
-                    title="Theatre Mode"
-                  >
-                    <Monitor className="h-4 w-4" />
-                  </Button>
+                {/* pip */}
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-8 w-8 text-white/70 hover:text-white hover:bg-white/10"
+                >
+                  <PictureInPicture2 className="h-4 w-4" />
+                </Button>
 
-                  {/* pip */}
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-8 w-8 text-white/70 hover:text-white hover:bg-white/10"
-                  >
-                    <PictureInPicture2 className="h-4 w-4" />
-                  </Button>
-
-                  {/* fullscreen */}
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-8 w-8 text-white/70 hover:text-white hover:bg-white/10"
-                    onClick={() => {
-                      if (!document.fullscreenElement) {
-                        containerRef.current?.requestFullscreen?.();
-                      } else {
-                        document.exitFullscreen?.();
-                      }
-                    }}
-                  >
-                    {document.fullscreenElement ? (
-                      <Minimize className="h-4 w-4" />
-                    ) : (
-                      <Maximize className="h-4 w-4" />
-                    )}
-                  </Button>
-                </div>
+                {/* fullscreen */}
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-8 w-8 text-white/70 hover:text-white hover:bg-white/10"
+                  onClick={() => {
+                    if (!document.fullscreenElement) {
+                      containerRef.current?.requestFullscreen?.();
+                    } else {
+                      document.exitFullscreen?.();
+                    }
+                  }}
+                >
+                  {document.fullscreenElement ? (
+                    <Minimize className="h-4 w-4" />
+                  ) : (
+                    <Maximize className="h-4 w-4" />
+                  )}
+                </Button>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
+            </div>
+          </div>
+        )}
+      </div>
 
       {/* global key handler for space / esc */}
       <KeyboardHandler

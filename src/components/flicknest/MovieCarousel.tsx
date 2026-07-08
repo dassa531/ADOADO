@@ -1,7 +1,6 @@
 'use client';
 
 import { useRef, useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { MovieCard } from './MovieCard';
 import type { Movie } from '@/lib/store';
@@ -59,13 +58,13 @@ export function MovieCarousel({ title, movies, icon }: MovieCarouselProps) {
       {/* Title Row */}
       <div className="flex items-center justify-between px-4 md:px-12 mb-4">
         <div className="flex items-center gap-2.5">
-          {icon && <span className="text-electric-blue">{icon}</span>}
+          {icon && <span className="text-sky-accent">{icon}</span>}
           <h2 className="text-xl md:text-2xl font-bold text-white">
             {title}
           </h2>
         </div>
         <button
-          className="text-electric-blue text-sm font-semibold hover:underline underline-offset-4 transition-opacity duration-200 hover:opacity-80"
+          className="text-sky-accent text-sm font-semibold hover:underline underline-offset-4 transition-opacity duration-200 hover:opacity-80"
           onClick={() => {
             /* navigate to full listing */
           }}
@@ -81,7 +80,7 @@ export function MovieCarousel({ title, movies, icon }: MovieCarouselProps) {
           className="pointer-events-none absolute left-0 top-0 bottom-0 w-12 md:w-20 z-10 opacity-0 group-hover/section:opacity-100 transition-opacity duration-500"
           style={{
             background:
-              'linear-gradient(to right, #080808 0%, rgba(18, 11, 32, 0.8) 40%, transparent 100%)',
+              'linear-gradient(to right, #080808 0%, rgba(14,14,20,0.8) 40%, transparent 100%)',
           }}
         />
 
@@ -90,7 +89,7 @@ export function MovieCarousel({ title, movies, icon }: MovieCarouselProps) {
           className="pointer-events-none absolute right-0 top-0 bottom-0 w-12 md:w-20 z-10 opacity-0 group-hover/section:opacity-100 transition-opacity duration-500"
           style={{
             background:
-              'linear-gradient(to left, #080808 0%, rgba(18, 11, 32, 0.8) 40%, transparent 100%)',
+              'linear-gradient(to left, #080808 0%, rgba(14,14,20,0.8) 40%, transparent 100%)',
           }}
         />
 
@@ -98,7 +97,7 @@ export function MovieCarousel({ title, movies, icon }: MovieCarouselProps) {
         {canScrollLeft && (
           <button
             onClick={() => scroll('left')}
-            className="absolute left-1 md:left-3 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-10 h-10 rounded-full glass opacity-0 group-hover/section:opacity-100 transition-all duration-300 hover:neon-glow-purple hover:scale-110"
+            className="absolute left-1 md:left-3 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-10 h-10 rounded-full glass opacity-0 group-hover/section:opacity-100 transition-all duration-300 hover:neon-glow-crimson hover:scale-110"
             aria-label="Scroll left"
           >
             <ChevronLeft className="w-5 h-5 text-white" />
@@ -109,7 +108,7 @@ export function MovieCarousel({ title, movies, icon }: MovieCarouselProps) {
         {canScrollRight && (
           <button
             onClick={() => scroll('right')}
-            className="absolute right-1 md:right-3 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-10 h-10 rounded-full glass opacity-0 group-hover/section:opacity-100 transition-all duration-300 hover:neon-glow-purple hover:scale-110"
+            className="absolute right-1 md:right-3 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-10 h-10 rounded-full glass opacity-0 group-hover/section:opacity-100 transition-all duration-300 hover:neon-glow-crimson hover:scale-110"
             aria-label="Scroll right"
           >
             <ChevronRight className="w-5 h-5 text-white" />
@@ -124,19 +123,13 @@ export function MovieCarousel({ title, movies, icon }: MovieCarouselProps) {
         >
           {isVisible
             ? movies.map((movie, index) => (
-                <motion.div
+                <div
                   key={movie.id}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.35,
-                    delay: Math.min(index * 0.03, 0.3),
-                    ease: 'easeOut',
-                  }}
-                  className="flex-shrink-0 w-[160px] sm:w-[180px] md:w-[200px]"
+                  className="flex-shrink-0 w-[160px] sm:w-[180px] md:w-[200px] animate-fade-in-up"
+                  style={{ animationDelay: `${Math.min(index * 0.03, 0.3)}s` }}
                 >
                   <MovieCard movie={movie} index={index} />
-                </motion.div>
+                </div>
               ))
             : movies.map((movie) => (
                 <div

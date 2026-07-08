@@ -1,14 +1,7 @@
 'use client';
 
-import { AnimatePresence, motion } from 'framer-motion';
+import dynamic from 'next/dynamic';
 import { useAppStore } from '@/lib/store';
-import Navbar from '@/components/flicknest/Navbar';
-import HeroSection from '@/components/flicknest/HeroSection';
-import { MovieCarousel } from '@/components/flicknest/MovieCarousel';
-import { MovieDetails } from '@/components/flicknest/MovieDetails';
-import SearchPanel from '@/components/flicknest/SearchPanel';
-import AdminPanel from '@/components/flicknest/AdminPanel';
-import Footer from '@/components/flicknest/Footer';
 import {
   getTrendingMovies,
   getNewReleases,
@@ -26,16 +19,35 @@ import {
   Flame,
 } from 'lucide-react';
 
-const pageTransition = {
-  initial: { opacity: 0, y: 8 },
-  animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -8 },
-  transition: { duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] },
-};
+/* Lazy load all view components */
+const Navbar = dynamic(() => import('@/components/flicknest/Navbar'), { ssr: false });
+const HeroSection = dynamic(() => import('@/components/flicknest/HeroSection'), { ssr: false });
+const SearchPanel = dynamic(() => import('@/components/flicknest/SearchPanel'), { ssr: false });
+const AdminPanel = dynamic(() => import('@/components/flicknest/AdminPanel'), { ssr: false });
+const Footer = dynamic(() => import('@/components/flicknest/Footer'), { ssr: false });
+
+/* Lazy load with named export handling */
+const MovieCarousel = dynamic(
+  () => import('@/components/flicknest/MovieCarousel').then((mod) => {
+    const Comp = mod.MovieCarousel;
+    Comp.displayName = 'MovieCarousel';
+    return { default: Comp };
+  }),
+  { ssr: false }
+);
+
+const MovieDetails = dynamic(
+  () => import('@/components/flicknest/MovieDetails').then((mod) => {
+    const Comp = mod.MovieDetails;
+    Comp.displayName = 'MovieDetails';
+    return { default: Comp };
+  }),
+  { ssr: false }
+);
 
 function HomePage() {
   return (
-    <motion.div {...pageTransition} className="min-h-screen">
+    <div className="min-h-screen animate-view-enter">
       <HeroSection />
 
       {/* Genre Carousels */}
@@ -81,7 +93,7 @@ function HomePage() {
           icon={<Ghost className="h-6 w-6" />}
         />
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -93,20 +105,12 @@ export default function FlickNestApp() {
       <Navbar />
 
       <main className="flex-1">
-        <AnimatePresence mode="wait">
-          {currentView === 'home' && <HomePage key="home" />}
-          {currentView === 'movie' && <MovieDetails key="movie" />}
-          {currentView === 'search' && (
-            <motion.div {...pageTransition} key="search">
-              <SearchPanel />
-            </motion.div>
-          )}
-          {currentView === 'admin' && (
-            <motion.div {...pageTransition} key="admin">
-              <AdminPanel />
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <div key={currentView} className="animate-view-enter">
+          {currentView === 'home' && <HomePage />}
+          {currentView === 'movie' && <MovieDetails />}
+          {currentView === 'search' && <SearchPanel />}
+          {currentView === 'admin' && <AdminPanel />}
+        </div>
       </main>
 
       <Footer />

@@ -1,21 +1,34 @@
 ---
 Task ID: 1
-Agent: Main Agent
-Task: Build FlickNest Premium AI Movie Streaming Platform
+Agent: Super Z (main)
+Task: FlickNest modifications - remove Framer Motion, change colors, remove emojis, add 3 buttons, lazy loading, smooth site
 
 Work Log:
-- Initialized fullstack dev environment
-- Created custom FlickNest dark theme in globals.css with neon purple, electric blue, sunset orange colors
-- Created glassmorphism, neon glow, gradient overlay CSS utilities
-- Set up Zustand store for SPA routing (home/movie/search/admin/player views)
-- Created 24 richly detailed mock movies with 7 helper functions
-- Built 8 premium components: Navbar, HeroSection, MovieCard, MovieCarousel, MovieDetails, SearchPanel, AdminPanel, VideoPlayer, Footer
-- Wired everything in page.tsx as a single-page app with AnimatePresence transitions
-- Fixed all lint errors and import mismatches
-- Verified all views work via Agent Browser: Homepage with hero + 8 carousels, Movie Details, Search with filters, Admin Dashboard, Video Player
+- Read all 11 component files to understand current state
+- Rewrote globals.css with new color palette (Crimson #E11D48, Sky Blue #38BDF8, Gold #FBBF24) replacing old neon purple/electric blue/sunset orange
+- Added comprehensive CSS animation keyframes to replace all Framer Motion animations (fadeInUp, fadeIn, fadeInScale, slideInRight, slideInTop, heroContentIn, backdropIn, ratingSlideIn, badgePopIn, progressFill, barGrow, widthGrow, etc.)
+- Updated page.tsx: removed all framer-motion imports, added next/dynamic lazy loading for all 7 components
+- Updated Navbar.tsx: replaced framer-motion slide-in/AnimatePresence with CSS animate-slide-in-top and animate-slide-in-right classes
+- Updated HeroSection.tsx: replaced all framer-motion AnimatePresence/parallax with CSS keyframe animations and state-driven transitions, added 3 buttons (Watch Now, Download, Telegram)
+- Updated MovieCard.tsx: replaced motion.div with CSS animate-fade-in-up, updated all color references
+- Updated MovieCarousel.tsx: replaced motion.div stagger with CSS animation-delay, kept IntersectionObserver lazy loading
+- Updated MovieDetails.tsx: replaced all framer-motion with CSS animation classes with staggered delays, added 3 buttons (Watch Now, Download, Telegram)
+- Updated SearchPanel.tsx: replaced AnimatePresence/suggestions with CSS animate-dropdown-in and conditional rendering
+- Updated AdminPanel.tsx: replaced staggerChildren variants with CSS stagger-children class, replaced bar animations with CSS animate-bar-grow/animate-width-grow
+- Updated Footer.tsx: replaced whileInView variants with CSS stagger-children class
+- Updated VideoPlayer.tsx: replaced all AnimatePresence with CSS conditional rendering and animation classes
+- Updated store.ts: added downloadLink and telegramLink fields to Movie interface
+- Updated mock-data.ts: added downloadLink and telegramLink to all 24 movies
+- Uninstalled framer-motion package (removed 13 packages)
+- Verified no remaining framer-motion imports, no old color references, no emoji characters
+- Build passed successfully
 
 Stage Summary:
-- Production-ready FlickNest streaming platform with 5 views
-- All brand colors, glassmorphism, neon effects, and cinematic animations implemented
-- 24 mock movies across 14 genres with full metadata
-- Zero lint errors, all views verified working in browser
+- All Framer Motion usage completely removed and replaced with pure CSS animations
+- New color palette: Crimson (#E11D48), Sky Blue (#38BDF8), Gold (#FBBF24)
+- All emojis removed from UI
+- 3 buttons added: Watch Now + Browser Download + Telegram (in HeroSection and MovieDetails)
+- Lazy loading implemented via next/dynamic for components and loading="lazy" for images
+- Site smoothness improved with CSS transitions, will-change properties, and cubic-bezier timing functions
+- framer-motion package uninstalled
+- Build verified: passes without errors

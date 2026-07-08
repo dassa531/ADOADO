@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { Star, Download, Heart } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import type { Movie } from '@/lib/store';
@@ -15,16 +14,13 @@ export function MovieCard({ movie, index = 0 }: MovieCardProps) {
   const isFavorite = favorites.includes(movie.id);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.3, delay: index * 0.03, ease: 'easeOut' }}
-      className="group relative cursor-pointer"
+    <div
+      className="group relative cursor-pointer animate-fade-in-up"
+      style={{ animationDelay: `${Math.min(index * 0.03, 0.3)}s` }}
       onClick={() => selectMovie(movie)}
     >
       {/* Poster Container */}
-      <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-white/5 ring-1 ring-white/10 transition-all duration-500 ease-out group-hover:ring-[#9D4EDD]/50 group-hover:shadow-[0_0_30px_rgba(157,78,221,0.25)] group-hover:scale-[1.03]">
+      <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-white/5 ring-1 ring-white/10 transition-all duration-500 ease-out group-hover:ring-[#E11D48]/50 group-hover:shadow-[0_0_30px_rgba(225,29,72,0.25)] group-hover:scale-[1.03]">
         <img
           src={movie.poster}
           alt={movie.title}
@@ -38,7 +34,7 @@ export function MovieCard({ movie, index = 0 }: MovieCardProps) {
 
         {/* Quality Badge */}
         <div className="absolute left-2 top-2">
-          <span className="inline-flex items-center rounded-md bg-[#00D4FF]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-black backdrop-blur-sm">
+          <span className="inline-flex items-center rounded-md bg-[#38BDF8]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-black backdrop-blur-sm">
             {movie.quality}
           </span>
         </div>
@@ -46,16 +42,16 @@ export function MovieCard({ movie, index = 0 }: MovieCardProps) {
         {/* New Release Badge */}
         {movie.newRelease && (
           <div className="absolute left-2 top-8">
-            <span className="inline-flex items-center rounded-md bg-[#FF9E45]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-black backdrop-blur-sm">
+            <span className="inline-flex items-center rounded-md bg-[#FBBF24]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-black backdrop-blur-sm">
               New
             </span>
           </div>
         )}
 
-        {/* Trending Badge - no emoji */}
+        {/* Trending Badge */}
         {movie.trending && (
           <div className="absolute right-2 top-2">
-            <span className="inline-flex items-center rounded-md bg-[#9D4EDD]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
+            <span className="inline-flex items-center rounded-md bg-[#E11D48]/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
               Trending
             </span>
           </div>
@@ -63,7 +59,7 @@ export function MovieCard({ movie, index = 0 }: MovieCardProps) {
 
         {/* Favorite Button */}
         <button
-          className="absolute right-2 bottom-14 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-all duration-300 hover:bg-[#9D4EDD]/80 hover:scale-110"
+          className="absolute right-2 bottom-14 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-all duration-300 hover:bg-[#E11D48]/80 hover:scale-110"
           onClick={(e) => {
             e.stopPropagation();
             toggleFavorite(movie.id);
@@ -77,7 +73,7 @@ export function MovieCard({ movie, index = 0 }: MovieCardProps) {
 
         {/* Download Button Overlay */}
         <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-all duration-300 group-hover:opacity-100">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#9D4EDD]/90 shadow-[0_0_30px_rgba(157,78,221,0.5)] backdrop-blur-sm transition-all duration-300 group-hover:scale-110">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#E11D48]/90 shadow-[0_0_30px_rgba(225,29,72,0.5)] backdrop-blur-sm transition-all duration-300 group-hover:scale-110">
             <Download size={24} className="text-white" />
           </div>
         </div>
@@ -89,7 +85,7 @@ export function MovieCard({ movie, index = 0 }: MovieCardProps) {
           </h3>
           <div className="flex items-center gap-2 text-xs text-white/70">
             <span className="flex items-center gap-1">
-              <Star size={10} className="fill-[#FF9E45] text-[#FF9E45]" />
+              <Star size={10} className="fill-[#FBBF24] text-[#FBBF24]" />
               {movie.rating}
             </span>
             <span>{movie.year}</span>
@@ -97,6 +93,6 @@ export function MovieCard({ movie, index = 0 }: MovieCardProps) {
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
