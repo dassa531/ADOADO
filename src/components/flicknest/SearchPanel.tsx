@@ -373,9 +373,9 @@ export default function SearchPanel() {
 
       {/* Results Grid */}
       {results.length > 0 ? (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-5 lg:grid-cols-4 xl:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4 xl:grid-cols-5">
           {results.map((movie, i) => (
-            <MovieCard key={movie.id} movie={movie} index={i} />
+            <MovieCard key={movie.id} movie={movie} index={i} variant="grid" />
           ))}
         </div>
       ) : (

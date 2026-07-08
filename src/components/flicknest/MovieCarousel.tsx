@@ -7,13 +7,23 @@ import type { Movie } from '@/lib/store';
 
 interface MovieCarouselProps {
   title: string;
+  subtitle?: string;
   movies: Movie[];
   icon?: React.ReactNode;
+  variant?: 'grid' | 'poster';
+  showRank?: boolean;
 }
 
-const SCROLL_AMOUNT = 800;
+const SCROLL_AMOUNT = 600;
 
-export function MovieCarousel({ title, movies, icon }: MovieCarouselProps) {
+export function MovieCarousel({
+  title,
+  subtitle,
+  movies,
+  icon,
+  variant = 'grid',
+  showRank = false,
+}: MovieCarouselProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -53,94 +63,118 @@ export function MovieCarousel({ title, movies, icon }: MovieCarouselProps) {
 
   if (!movies || movies.length === 0) return null;
 
+  const isGrid = variant === 'grid';
+
   return (
-    <section ref={sectionRef} className="relative group/section py-4 md:py-6">
-      {/* Title Row */}
-      <div className="flex items-center justify-between px-4 md:px-12 mb-4">
-        <div className="flex items-center gap-2.5">
-          {icon && <span className="text-sky-accent">{icon}</span>}
-          <h2 className="text-xl md:text-2xl font-bold text-white">
+    <section ref={sectionRef} className="relative py-4 md:py-6">
+      {/* ── Section Title ── */}
+      <div className="flex items-center justify-between px-4 md:px-6 mb-3 md:mb-4">
+        <div className="flex items-center gap-3">
+          {/* Red pill title (like StreamBox reference) */}
+          <span className="section-pill">
+            {icon}
             {title}
-          </h2>
+          </span>
+          {subtitle && (
+            <span className="hidden text-sm text-white/40 sm:inline">{subtitle}</span>
+          )}
         </div>
-        <button
-          className="text-sky-accent text-sm font-semibold hover:underline underline-offset-4 transition-opacity duration-200 hover:opacity-80"
-          onClick={() => {
-            /* navigate to full listing */
-          }}
-        >
-          See All
-        </button>
+
+        {isGrid && (
+          <button
+            className="text-sm font-semibold text-[#E11D48] transition-opacity hover:opacity-70"
+            onClick={() => {}}
+          >
+            See All
+          </button>
+        )}
       </div>
 
-      {/* Carousel Container */}
+      {/* ── Scrollable Container ── */}
       <div className="relative">
-        {/* Left Fade Mask */}
-        <div
-          className="pointer-events-none absolute left-0 top-0 bottom-0 w-12 md:w-20 z-10 opacity-0 group-hover/section:opacity-100 transition-opacity duration-500"
-          style={{
-            background:
-              'linear-gradient(to right, #080808 0%, rgba(14,14,20,0.8) 40%, transparent 100%)',
-          }}
-        />
-
-        {/* Right Fade Mask */}
-        <div
-          className="pointer-events-none absolute right-0 top-0 bottom-0 w-12 md:w-20 z-10 opacity-0 group-hover/section:opacity-100 transition-opacity duration-500"
-          style={{
-            background:
-              'linear-gradient(to left, #080808 0%, rgba(14,14,20,0.8) 40%, transparent 100%)',
-          }}
-        />
-
         {/* Left Arrow */}
-        {canScrollLeft && (
+        {isGrid && canScrollLeft && (
           <button
             onClick={() => scroll('left')}
-            className="absolute left-1 md:left-3 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-10 h-10 rounded-full glass opacity-0 group-hover/section:opacity-100 transition-all duration-300 hover:neon-glow-crimson hover:scale-110"
+            className="absolute left-1 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-white opacity-0 backdrop-blur-sm transition-all hover:bg-black/90 group-hover/section:opacity-100 md:opacity-100"
             aria-label="Scroll left"
           >
-            <ChevronLeft className="w-5 h-5 text-white" />
+            <ChevronLeft className="w-5 h-5" />
           </button>
         )}
 
         {/* Right Arrow */}
-        {canScrollRight && (
+        {isGrid && canScrollRight && (
           <button
             onClick={() => scroll('right')}
-            className="absolute right-1 md:right-3 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-10 h-10 rounded-full glass opacity-0 group-hover/section:opacity-100 transition-all duration-300 hover:neon-glow-crimson hover:scale-110"
+            className="absolute right-1 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-white opacity-0 backdrop-blur-sm transition-all hover:bg-black/90 group-hover/section:opacity-100 md:opacity-100"
             aria-label="Scroll right"
           >
-            <ChevronRight className="w-5 h-5 text-white" />
+            <ChevronRight className="w-5 h-5" />
           </button>
         )}
 
-        {/* Scrollable Track */}
-        <div
-          ref={scrollRef}
-          onScroll={updateScrollState}
-          className="flex gap-3.5 sm:gap-4 overflow-x-auto hide-scrollbar px-4 md:px-12 scroll-smooth will-change-scroll"
-          style={{ isolation: 'isolate' } as React.CSSProperties}
-        >
-          {isVisible
-            ? movies.map((movie, index) => (
-                <div
-                  key={movie.id}
-                  className="flex-shrink-0 w-[170px] sm:w-[195px] md:w-[220px] lg:w-[230px]"
-                >
-                  <MovieCard movie={movie} index={index} />
-                </div>
-              ))
-            : movies.map((movie) => (
-                <div
-                  key={movie.id}
-                  className="flex-shrink-0 w-[170px] sm:w-[195px] md:w-[220px] lg:w-[230px]"
-                >
-                  <div className="aspect-[2/3] rounded-lg bg-white/5 animate-pulse" />
-                </div>
-              ))
-          }
-        </div>
+        {/* ── Grid Layout (PC) / Horizontal Scroll (mobile for grid, always for poster) ── */}
+        {isGrid ? (
+          /* Grid: responsive columns on PC, horizontal scroll on mobile */
+          <div className="px-4 md:px-6">
+            {isVisible ? (
+              <div
+                ref={scrollRef}
+                onScroll={updateScrollState}
+                className="flex gap-3 overflow-x-auto hide-scrollbar scroll-smooth md:grid md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 md:gap-4 md:overflow-x-visible"
+              >
+                {movies.map((movie, index) => (
+                  <MovieCard
+                    key={movie.id}
+                    movie={movie}
+                    index={index}
+                    rank={showRank ? index : undefined}
+                    variant="grid"
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-3 gap-3 md:grid-cols-4 lg:grid-cols-5 md:gap-4">
+                {movies.slice(0, 10).map((movie) => (
+                  <div key={movie.id} className="aspect-[3/4] sm:aspect-[2/3] animate-pulse rounded-lg bg-white/5" />
+                ))}
+              </div>
+            )}
+          </div>
+        ) : (
+          /* Poster variant: horizontal scroll with Watch/Info buttons */
+          <div
+            ref={scrollRef}
+            onScroll={updateScrollState}
+            className="flex gap-3 overflow-x-auto hide-scrollbar px-4 md:px-6 scroll-smooth"
+          >
+            {isVisible
+              ? movies.map((movie, index) => (
+                  <div
+                    key={movie.id}
+                    className="w-[140px] flex-shrink-0 sm:w-[160px] md:w-[175px]"
+                  >
+                    <MovieCard movie={movie} index={index} variant="poster" />
+                  </div>
+                ))
+              : movies.slice(0, 8).map((movie) => (
+                  <div
+                    key={movie.id}
+                    className="w-[140px] flex-shrink-0 sm:w-[160px] md:w-[175px]"
+                  >
+                    <div className="aspect-[2/3] animate-pulse rounded-lg bg-white/5" />
+                    <div className="mt-2 h-3 w-3/4 animate-pulse rounded bg-white/5" />
+                    <div className="mt-1.5 h-2.5 w-1/3 animate-pulse rounded bg-white/5" />
+                    <div className="mt-2 flex gap-2">
+                      <div className="h-8 flex-1 animate-pulse rounded-md bg-white/5" />
+                      <div className="h-8 w-8 animate-pulse rounded-md bg-white/5" />
+                      <div className="h-8 w-8 animate-pulse rounded-md bg-white/5" />
+                    </div>
+                  </div>
+                ))}
+          </div>
+        )}
       </div>
     </section>
   );

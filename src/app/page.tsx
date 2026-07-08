@@ -51,46 +51,57 @@ function HomePage() {
       <HeroSection />
 
       {/* Genre Carousels */}
-      <div className="relative z-10 -mt-16 space-y-2 pb-12">
+      <div className="relative z-10 -mt-16 space-y-4 pb-12">
+        <MovieCarousel
+          title="Top 10"
+          subtitle="Watch everyone's favorite movies"
+          movies={getMostWatched().slice(0, 10)}
+          icon={<Flame className="h-4 w-4" />}
+          showRank
+        />
         <MovieCarousel
           title="Trending Now"
+          subtitle="What people are watching"
           movies={getTrendingMovies()}
-          icon={<Flame className="h-6 w-6" />}
+          icon={<Eye className="h-4 w-4" />}
+          variant="poster"
         />
         <MovieCarousel
           title="New Releases"
+          subtitle="Fresh content just added"
           movies={getNewReleases()}
-          icon={<Sparkles className="h-6 w-6" />}
+          icon={<Sparkles className="h-4 w-4" />}
         />
         <MovieCarousel
-          title="Most Watched"
-          movies={getMostWatched()}
-          icon={<Eye className="h-6 w-6" />}
-        />
-        <MovieCarousel
-          title="Action Movies"
+          title="Action"
+          subtitle="Adrenaline-pumping hits"
           movies={getMoviesByGenre('Action')}
-          icon={<Sword className="h-6 w-6" />}
+          icon={<Sword className="h-4 w-4" />}
         />
         <MovieCarousel
-          title="Sci-Fi Movies"
+          title="Sci-Fi"
+          subtitle="Explore the future"
           movies={getMoviesByGenre('Sci-Fi')}
-          icon={<Rocket className="h-6 w-6" />}
+          icon={<Rocket className="h-4 w-4" />}
         />
         <MovieCarousel
           title="Drama"
+          subtitle="Stories that move you"
           movies={getMoviesByGenre('Drama').slice(0, 15)}
-          icon={<Drama className="h-6 w-6" />}
+          icon={<Drama className="h-4 w-4" />}
         />
         <MovieCarousel
           title="Romance"
+          subtitle="Love stories & more"
           movies={getMoviesByGenre('Romance')}
-          icon={<Heart className="h-6 w-6" />}
+          icon={<Heart className="h-4 w-4" />}
+          variant="poster"
         />
         <MovieCarousel
           title="Horror"
+          subtitle="Fear at its finest"
           movies={getMoviesByGenre('Horror')}
-          icon={<Ghost className="h-6 w-6" />}
+          icon={<Ghost className="h-4 w-4" />}
         />
       </div>
     </div>
