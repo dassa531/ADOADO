@@ -1,6 +1,6 @@
 'use client';
 
-import { Play, Info, Star, Send } from 'lucide-react';
+import { Play, Info, Star, Send, Heart, Plus, ThumbsUp } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import type { Movie } from '@/lib/store';
 
@@ -8,163 +8,139 @@ interface MovieCardProps {
   movie: Movie;
   index?: number;
   rank?: number;
-  variant?: 'grid' | 'poster';
 }
 
-export function MovieCard({ movie, index = 0, rank, variant = 'grid' }: MovieCardProps) {
-  const { selectMovie } = useAppStore();
-
-  if (variant === 'poster') {
-    return <PosterCard movie={movie} index={index} />;
-  }
-
-  return <GridCard movie={movie} index={index} rank={rank} />;
-}
-
-/* ─── Grid Card (Image 15 style: landscape, overlay info, badges) ─── */
-function GridCard({ movie, index, rank }: { movie: Movie; index: number; rank?: number }) {
-  const { selectMovie } = useAppStore();
+export function MovieCard({ movie, index = 0, rank }: MovieCardProps) {
+  const { selectMovie, toggleFavorite, toggleWatchlist } = useAppStore();
+  const isFav = useAppStore((s) => s.favorites.includes(movie.id));
+  const matchPct = Math.floor(Math.random() * 15) + 85; // 85-99%
 
   return (
     <div
-      className="animate-card-entrance cursor-pointer group"
+      className="netflix-card animate-card-entrance"
       style={{ animationDelay: `${Math.min(index * 0.04, 0.3)}s` }}
-      onClick={() => selectMovie(movie)}
     >
-      <div className="relative overflow-hidden rounded-lg border border-white/15 bg-[#1a1a1a] transition-all duration-300 hover:border-white/30 hover:shadow-lg hover:shadow-black/40">
-        {/* Poster Image */}
-        <div className="relative aspect-[3/4] sm:aspect-[2/3]">
-          <img
-            src={movie.poster}
-            alt={movie.title}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-          />
+      {/* Poster Image */}
+      <div className="netflix-card-poster">
+        <img
+          src={movie.poster}
+          alt={movie.title}
+          className="netflix-card-img"
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+        />
 
-          {/* Bottom gradient overlay */}
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
+        {/* Hover overlay gradient */}
+        <div className="netflix-card-overlay" />
 
-          {/* ── Top 10 Red Circle ── */}
-          {rank !== undefined && rank < 10 && (
-            <div className="absolute left-2 top-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-[#E11D48] text-xs font-extrabold text-white shadow-md">
+        {/* ── Quality Badge ── */}
+        <div className="quality-badge">
+          {movie.quality}
+        </div>
+
+        {/* ── Trending Badge ── */}
+        {movie.trending && (
+          <div className="trend-badge">
+            <ThumbsUp size={8} fill="currentColor" />
+            Trending
+          </div>
+        )}
+
+        {/* ── Top 10 Rank ── */}
+        {rank !== undefined && rank < 10 && (
+          <div className="absolute -left-3 top-1/2 -translate-y-1/2 z-20 flex items-center">
+            <span
+              className="text-5xl sm:text-6xl font-black leading-none"
+              style={{
+                color: 'transparent',
+                WebkitTextStroke: '2px rgba(225, 29, 72, 0.8)',
+                textShadow: '0 0 20px rgba(225, 29, 72, 0.3)',
+                fontFamily: 'var(--font-geist-sans)',
+              }}
+            >
               {rank + 1}
-            </div>
-          )}
+            </span>
+          </div>
+        )}
 
-          {/* ── Quality Badge (top-left, only if no rank) ── */}
-          {rank === undefined && (
-            <div className="absolute left-2 top-2 z-10">
-              <span className="rounded bg-[#E11D48] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white">
-                {movie.quality}
-              </span>
-            </div>
-          )}
+        {/* ── Slide-up Info Panel ── */}
+        <div className="card-info">
+          {/* Title */}
+          <h3 className="netflix-card-title">{movie.title}</h3>
 
-          {/* ── TV / MOVIE Badge (top-right) ── */}
-          <div className="absolute right-2 top-2 z-10">
-            <span className="rounded bg-[#E11D48] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white">
-              {movie.category === 'Movie' ? 'Movie' : 'TV'}
+          {/* Meta row */}
+          <div className="meta-row">
+            <span className="match-pct">{matchPct}% Match</span>
+            <span className="text-white/50">{movie.year}</span>
+            <span className="text-white/50">{movie.runtime}</span>
+            <span className="flex items-center gap-0.5 text-[#FBBF24]">
+              <Star size={10} fill="#FBBF24" />
+              {movie.rating.toFixed(1)}
             </span>
           </div>
 
-          {/* ── Trending badge ── */}
-          {movie.trending && (
-            <div className="absolute right-2 top-9 z-10">
-              <span className="rounded bg-[#FBBF24] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-black">
-                Trending
-              </span>
-            </div>
-          )}
+          {/* Action buttons */}
+          <div className="card-actions">
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                selectMovie(movie);
+              }}
+              className="action-btn action-btn-play"
+              title="Watch Now"
+            >
+              <Play size={14} fill="white" />
+            </button>
+            <a
+              href={movie.telegramLink || '#'}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="action-btn action-btn-telegram"
+              title="Telegram"
+            >
+              <Send size={14} />
+            </a>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleFavorite(movie.id);
+              }}
+              className={`action-btn action-btn-fav ${isFav ? 'is-fav' : ''}`}
+              title="Favorite"
+            >
+              <Heart size={14} fill={isFav ? '#E11D48' : 'none'} />
+            </button>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleWatchlist(movie.id);
+              }}
+              className="action-btn action-btn-watchlist"
+              title="Watchlist"
+            >
+              <Plus size={14} />
+            </button>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                selectMovie(movie);
+              }}
+              className="action-btn action-btn-info"
+              title="More Info"
+            >
+              <Info size={14} />
+            </button>
+          </div>
 
-          {/* ── Bottom Info (always visible) ── */}
-          <div className="absolute inset-x-0 bottom-0 z-10 p-2.5">
-            <h3 className="line-clamp-1 text-[12px] font-bold leading-tight text-white">
-              {movie.title}
-            </h3>
-            <div className="mt-1 flex items-center gap-2 text-[10px]">
-              <span className="text-white/60">{movie.year}</span>
-              <span className="flex items-center gap-0.5 text-[#FBBF24]">
-                <Star size={9} fill="#FBBF24" />
-                {movie.rating.toFixed(1)}
-              </span>
-            </div>
+          {/* Genre tags */}
+          <div className="genre-tags">
+            {movie.genres.slice(0, 3).map((g) => (
+              <span key={g} className="genre-tag">{g}</span>
+            ))}
           </div>
         </div>
-      </div>
-    </div>
-  );
-}
-
-/* ─── Poster Card (Image 14 style: portrait poster + title + Watch/Info buttons below) ─── */
-function PosterCard({ movie, index }: { movie: Movie; index: number }) {
-  const { selectMovie } = useAppStore();
-
-  return (
-    <div
-      className="animate-card-entrance cursor-pointer"
-      style={{ animationDelay: `${Math.min(index * 0.04, 0.3)}s` }}
-      onClick={() => selectMovie(movie)}
-    >
-      {/* Poster */}
-      <div className="relative overflow-hidden rounded-lg border border-white/10 bg-[#1a1a1a] transition-all duration-300 hover:border-white/25">
-        <div className="relative aspect-[2/3]">
-          <img
-            src={movie.poster}
-            alt={movie.title}
-            className="h-full w-full object-cover"
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-          />
-          {/* Quality badge */}
-          <div className="absolute right-2 top-2 z-10">
-            <span className="rounded bg-[#E11D48] px-1.5 py-0.5 text-[9px] font-bold uppercase text-white">
-              {movie.quality}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Title + Year below poster */}
-      <div className="mt-2 px-0.5">
-        <h3 className="line-clamp-1 text-[13px] font-bold leading-tight text-white">
-          {movie.title}
-        </h3>
-        <p className="mt-0.5 text-[11px] text-white/50">{movie.year}</p>
-      </div>
-
-      {/* Watch + Info + Telegram Buttons */}
-      <div className="mt-2 flex gap-2">
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            selectMovie(movie);
-          }}
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-md bg-[#E11D48] py-2 text-[12px] font-bold text-white transition-colors hover:bg-[#c4103a] active:scale-[0.97]"
-        >
-          <Play size={12} fill="white" />
-          Watch
-        </button>
-        <a
-          href={movie.telegramLink || '#'}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
-          className="flex items-center justify-center rounded-md bg-[#0088cc] px-3 py-2 transition-colors hover:bg-[#0077b5] active:scale-[0.97]"
-        >
-          <Send size={13} className="text-white" />
-        </a>
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            selectMovie(movie);
-          }}
-          className="flex items-center justify-center rounded-md bg-[#2a2a2a] px-3 py-2 transition-colors hover:bg-[#3a3a3a] active:scale-[0.97]"
-        >
-          <Info size={13} className="text-white" />
-        </button>
       </div>
     </div>
   );

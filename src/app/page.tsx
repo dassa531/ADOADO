@@ -64,7 +64,6 @@ function HomePage() {
           subtitle="What people are watching"
           movies={getTrendingMovies()}
           icon={<Eye className="h-4 w-4" />}
-          variant="poster"
         />
         <MovieCarousel
           title="New Releases"
@@ -95,7 +94,6 @@ function HomePage() {
           subtitle="Love stories & more"
           movies={getMoviesByGenre('Romance')}
           icon={<Heart className="h-4 w-4" />}
-          variant="poster"
         />
         <MovieCarousel
           title="Horror"

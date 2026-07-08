@@ -71,3 +71,23 @@ Stage Summary:
 - 7 production-ready API routes created and verified
 - All endpoints return { success: true, data: ... } format with proper error codes
 - Pagination, filtering, sorting, search suggestions all working
+---
+Task ID: 1
+Agent: Main
+Task: Revert movie cards from reference screenshot style back to Netflix-level hover expand design
+
+Work Log:
+- Read current MovieCard.tsx (had GridCard/PosterCard reference screenshot variants)
+- Read current MovieCarousel.tsx (had grid/poster variant support)
+- Read globals.css (had STREAMBOX-STYLE card section)
+- Rewrote MovieCard.tsx with single Netflix-style card: hover scale(1.35) + translateY(-12px), slide-up info panel, circular action buttons (Play/Telegram/Favorite/Watchlist/Info), match percentage, quality badge, trending badge, genre tags, Top 10 outlined rank numbers
+- Rewrote MovieCarousel.tsx: removed variant prop, unified horizontal scroll layout with responsive card widths (150px-240px), kept showRank for Top 10
+- Updated page.tsx: removed variant="poster" from Trending Now and Romance carousels
+- Replaced STREAMBOX-STYLE CSS section with full NETFLIX-LEVEL MOVIE CARD CSS: .netflix-card hover expand, .netflix-card-poster, .netflix-card-img, .netflix-card-overlay, .quality-badge, .trend-badge, .card-info slide-up, .meta-row, .action-btn circular buttons (play/telegram/fav/watchlist/info), .genre-tags, mobile responsive overrides
+- Build passed successfully
+
+Stage Summary:
+- Movie cards restored to premium Netflix hover expand style
+- All 8 carousels now use unified horizontal scroll + Netflix card
+- Full mobile+PC responsive with reduced scale on mobile
+- Rose/Sky/Amber color palette maintained
