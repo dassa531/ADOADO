@@ -38,10 +38,6 @@ const mockComments = [
   },
 ];
 
-/* Section reveal animation class helper */
-const sectionAnim = (index: number) =>
-  `animate-fade-in-up` as const;
-
 export function MovieDetails() {
   const { selectedMovie, setCurrentView, toggleFavorite, toggleWatchlist, favorites, watchlist } = useAppStore();
 
@@ -78,9 +74,9 @@ export function MovieDetails() {
   return (
     <div className="h-full overflow-y-auto animate-view-enter">
       {/* ======================== HERO SECTION ======================== */}
-      <div className="relative min-h-[70vh] w-full">
-        {/* Backdrop Image */}
-        <div className="absolute inset-0">
+      <div className="relative w-full" style={{ minHeight: 'auto' }}>
+        {/* Backdrop Image — shorter on mobile */}
+        <div className="absolute inset-0 h-[320px] sm:h-[400px] md:min-h-[70vh] md:h-auto">
           <img
             src={selectedMovie.backdrop}
             alt={selectedMovie.title}
@@ -94,160 +90,151 @@ export function MovieDetails() {
         <div className="gradient-horizontal absolute inset-0 z-10" />
 
         {/* Back Button */}
-        <div
-          className="absolute left-4 top-4 z-30 md:left-8 md:top-6 animate-fade-in-up"
-          style={{ animationDelay: '0.2s' }}
-        >
+        <div className="absolute left-3 top-3 z-30 sm:left-4 sm:top-4 md:left-8 md:top-6">
           <Button
             onClick={() => setCurrentView('home')}
-            className="glass group flex h-10 w-10 items-center justify-center rounded-full p-0 text-white hover:bg-white/10"
+            className="glass group flex h-9 w-9 items-center justify-center rounded-full p-0 text-white hover:bg-white/10 sm:h-10 sm:w-10"
           >
-            <ArrowLeft className="size-5 transition-transform group-hover:-translate-x-0.5" />
+            <ArrowLeft className="size-4 sm:size-5 transition-transform group-hover:-translate-x-0.5" />
           </Button>
         </div>
 
         {/* Hero Content */}
-        <div className="absolute inset-0 z-20 flex items-end px-4 pb-10 md:px-8 md:pb-14">
+        <div className="relative z-20 px-4 pb-6 pt-16 sm:px-6 sm:pb-10 sm:pt-20 md:absolute md:inset-0 md:flex md:items-end md:px-8 md:pb-14">
           <div className="mx-auto w-full max-w-7xl">
-            {/* Mobile: poster above text */}
-            <div className="flex flex-col gap-6 md:flex-row md:items-end md:gap-8">
-              {/* Poster */}
+            <div className="flex flex-col gap-4 sm:gap-5 md:flex-row md:items-end md:gap-8">
+
+              {/* Poster — compact on mobile */}
               <img
                 src={selectedMovie.poster}
                 alt={selectedMovie.title}
-                className="w-48 self-start rounded-xl border-2 border-white/10 shadow-2xl md:w-64 animate-fade-in-scale"
+                className="hidden sm:block w-40 self-start rounded-xl border-2 border-white/10 shadow-2xl md:w-64 animate-fade-in-scale"
                 style={{ animationDelay: '0.15s' }}
                 loading="lazy"
               />
 
               {/* Text Content */}
-              <div className="flex flex-1 flex-col gap-4">
-                {/* Title */}
-                <h1 className="text-3xl font-bold text-white text-glow-crimson md:text-5xl lg:text-6xl animate-fade-in-up" style={{ animationDelay: '0.25s' }}>
+              <div className="flex flex-1 flex-col gap-2.5 sm:gap-3">
+
+                {/* Title — smaller on mobile */}
+                <h1 className="text-xl font-bold leading-tight text-white sm:text-2xl md:text-5xl lg:text-6xl animate-fade-in-up" style={{ animationDelay: '0.25s' }}>
                   {selectedMovie.title}
                 </h1>
 
-                {/* Rating Row */}
-                <div className="flex flex-wrap items-center gap-3 text-sm animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-                  {/* Star + Rating */}
+                {/* Rating Row — compact */}
+                <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
                   <span className="flex items-center gap-1 font-semibold text-[#FBBF24]">
-                    <Star className="size-4 fill-[#FBBF24] text-[#FBBF24]" />
+                    <Star className="size-3.5 fill-[#FBBF24] text-[#FBBF24]" />
                     {selectedMovie.rating.toFixed(1)}
                   </span>
-
-                  {/* IMDb Badge */}
-                  <Badge className="border-yellow-500/30 bg-yellow-500/10 text-xs font-bold text-yellow-400">
+                  <Badge className="border-yellow-500/30 bg-yellow-500/10 px-1.5 py-0 text-[10px] font-bold text-yellow-400 sm:px-2 sm:py-0.5 sm:text-xs">
                     IMDb {selectedMovie.imdbRating.toFixed(1)}
                   </Badge>
-
-                  {/* Year */}
                   <span className="flex items-center gap-1 text-gray-400">
-                    <Calendar className="size-3.5" />
+                    <Calendar className="size-3" />
                     {selectedMovie.year}
                   </span>
-
-                  {/* Runtime */}
-                  <span className="flex items-center gap-1 text-gray-400">
+                  <span className="hidden sm:flex items-center gap-1 text-gray-400">
                     <Clock className="size-3.5" />
                     {selectedMovie.runtime}
                   </span>
-
-                  {/* Quality */}
-                  <Badge className="border-[#38BDF8]/30 bg-[#38BDF8]/10 text-xs font-bold text-[#38BDF8]">
+                  <Badge className="border-[#38BDF8]/30 bg-[#38BDF8]/10 px-1.5 py-0 text-[10px] font-bold text-[#38BDF8] sm:px-2 sm:py-0.5 sm:text-xs">
                     {selectedMovie.quality}
                   </Badge>
                 </div>
 
                 {/* Genre Badges */}
-                <div className="flex flex-wrap gap-2 animate-fade-in" style={{ animationDelay: '0.35s' }}>
+                <div className="flex flex-wrap gap-1.5 sm:gap-2 animate-fade-in" style={{ animationDelay: '0.35s' }}>
                   {selectedMovie.genres.map((genre) => (
                     <Badge
                       key={genre}
-                      className="glass cursor-pointer text-xs text-gray-200 transition-colors hover:bg-white/10"
+                      className="glass cursor-pointer text-[10px] text-gray-200 sm:text-xs transition-colors hover:bg-white/10"
                     >
                       {genre}
                     </Badge>
                   ))}
                 </div>
 
-                {/* Description */}
-                <p className="max-w-2xl text-sm leading-relaxed text-gray-300 line-clamp-4 md:text-base animate-fade-in" style={{ animationDelay: '0.4s' }}>
+                {/* Description — shorter on mobile */}
+                <p className="max-w-2xl text-xs leading-relaxed text-gray-300 line-clamp-3 sm:text-sm sm:line-clamp-4 md:text-base animate-fade-in" style={{ animationDelay: '0.4s' }}>
                   {selectedMovie.description}
                 </p>
 
-                {/* Action Buttons - 3 buttons: Watch Now, Download, Telegram */}
-                <div className="flex flex-wrap items-center gap-3 pt-1 animate-fade-in-up" style={{ animationDelay: '0.45s' }}>
-                  {/* Watch Now Button */}
-                  <Button
-                    onClick={() => {}}
-                    className="h-11 rounded-full bg-gradient-to-r from-[#E11D48] to-[#F43F5E] px-6 font-semibold text-white shadow-lg shadow-red-500/25 transition-all duration-300 hover:shadow-red-500/40 hover:brightness-110 hover:scale-[1.03]"
-                  >
-                    <Play className="size-4 fill-white" />
-                    Watch Now
-                  </Button>
+                {/* ===== ACTION BUTTONS ===== */}
+                {/* Mobile Layout: 2 primary buttons full-width, 2 secondary icon-only, 3 action circles */}
+                <div className="flex flex-col gap-2 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5 animate-fade-in-up" style={{ animationDelay: '0.45s' }}>
 
-                  {/* Browser Download */}
-                  <Button
-                    onClick={() => {}}
-                    className="h-11 rounded-full px-6 font-semibold text-white shadow-lg transition-all duration-300 hover:shadow-[0_0_24px_rgba(251,191,36,0.3)] hover:brightness-110 hover:scale-[1.03]"
-                    style={{ background: 'linear-gradient(135deg, #E11D48 0%, #38BDF8 100%)' }}
-                  >
-                    <Download className="size-4" />
-                    Download
-                  </Button>
+                  {/* Row 1: Watch Now + Telegram (side by side on mobile) */}
+                  <div className="flex gap-2 sm:gap-3">
+                    <Button
+                      onClick={() => {}}
+                      className="h-10 flex-1 rounded-xl bg-gradient-to-r from-[#E11D48] to-[#F43F5E] px-4 text-sm font-semibold text-white shadow-lg shadow-red-500/25 transition-all duration-300 hover:shadow-red-500/40 hover:brightness-110 sm:h-11 sm:flex-none sm:rounded-full sm:px-6 sm:hover:scale-[1.03]"
+                    >
+                      <Play className="size-4 fill-white" />
+                      Watch Now
+                    </Button>
 
-                  {/* Telegram Download */}
-                  <Button
-                    onClick={() => {}}
-                    className="h-11 rounded-full px-6 font-semibold text-white shadow-lg transition-all duration-300 hover:shadow-[0_0_24px_rgba(0,136,204,0.3)] hover:brightness-110 hover:scale-[1.03]"
-                    style={{ background: 'linear-gradient(135deg, #0088cc 0%, #00a8e8 100%)' }}
-                  >
-                    <Send className="size-4" />
-                    Telegram
-                  </Button>
+                    <Button
+                      onClick={() => {}}
+                      className="h-10 flex-1 rounded-xl px-4 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:brightness-110 sm:h-11 sm:flex-none sm:rounded-full sm:px-6 sm:hover:scale-[1.03]"
+                      style={{ background: 'linear-gradient(135deg, #0088cc 0%, #00a8e8 100%)' }}
+                    >
+                      <Send className="size-4" />
+                      Telegram
+                    </Button>
+                  </div>
 
-                  {/* Trailer */}
-                  <Button
-                    className="glass h-11 rounded-full px-5 text-white transition-colors hover:bg-white/10"
-                  >
-                    Trailer
-                  </Button>
+                  {/* Row 2: Download + Trailer (side by side on mobile) */}
+                  <div className="flex gap-2 sm:gap-3">
+                    <Button
+                      onClick={() => {}}
+                      className="h-10 flex-1 rounded-xl border border-white/15 bg-white/[0.06] px-4 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/[0.12] sm:h-11 sm:flex-none sm:rounded-full sm:px-6 sm:hover:scale-[1.03]"
+                      style={{ background: 'linear-gradient(135deg, rgba(225,29,72,0.3) 0%, rgba(56,189,248,0.3) 100%)' }}
+                    >
+                      <Download className="size-4" />
+                      Download
+                    </Button>
 
-                  {/* Share */}
-                  <Button
-                    onClick={handleShare}
-                    className="glass flex h-11 w-11 items-center justify-center rounded-full p-0 text-white transition-colors hover:bg-white/10"
-                  >
-                    <Share2 className="size-4" />
-                  </Button>
+                    <Button
+                      className="h-10 flex-1 rounded-xl border border-white/15 bg-white/[0.06] px-4 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/12 sm:h-11 sm:flex-none sm:rounded-full sm:px-5 sm:hover:scale-[1.03]"
+                    >
+                      Trailer
+                    </Button>
+                  </div>
 
-                  {/* Favorite */}
-                  <Button
-                    onClick={() => toggleFavorite(selectedMovie.id)}
-                    className="flex h-11 w-11 items-center justify-center rounded-full p-0 transition-all hover:scale-110"
-                  >
-                    <Heart
-                      className={`size-5 transition-colors ${
-                        isFavorite
-                          ? 'fill-red-500 text-red-500'
-                          : 'text-white/70 hover:text-red-400'
-                      }`}
-                    />
-                  </Button>
-
-                  {/* Watchlist */}
-                  <Button
-                    onClick={() => toggleWatchlist(selectedMovie.id)}
-                    className="flex h-11 w-11 items-center justify-center rounded-full p-0 transition-all hover:scale-110"
-                  >
-                    <Bookmark
-                      className={`size-5 transition-colors ${
-                        isWatchlisted
-                          ? 'fill-[#38BDF8] text-[#38BDF8]'
-                          : 'text-white/70 hover:text-[#38BDF8]'
-                      }`}
-                    />
-                  </Button>
+                  {/* Row 3: Share + Favorite + Watchlist (icon circles) */}
+                  <div className="flex items-center gap-2 sm:gap-3">
+                    <Button
+                      onClick={handleShare}
+                      className="glass flex h-10 w-10 items-center justify-center rounded-full p-0 text-white/70 transition-colors hover:bg-white/10 hover:text-white sm:h-11 sm:w-11"
+                    >
+                      <Share2 className="size-4" />
+                    </Button>
+                    <Button
+                      onClick={() => toggleFavorite(selectedMovie.id)}
+                      className="flex h-10 w-10 items-center justify-center rounded-full p-0 transition-all hover:scale-110 sm:h-11 sm:w-11"
+                    >
+                      <Heart
+                        className={`size-5 transition-colors ${
+                          isFavorite
+                            ? 'fill-red-500 text-red-500'
+                            : 'text-white/70 hover:text-red-400'
+                        }`}
+                      />
+                    </Button>
+                    <Button
+                      onClick={() => toggleWatchlist(selectedMovie.id)}
+                      className="flex h-10 w-10 items-center justify-center rounded-full p-0 transition-all hover:scale-110 sm:h-11 sm:w-11"
+                    >
+                      <Bookmark
+                        className={`size-5 transition-colors ${
+                          isWatchlisted
+                            ? 'fill-[#38BDF8] text-[#38BDF8]'
+                            : 'text-white/70 hover:text-[#38BDF8]'
+                        }`}
+                      />
+                    </Button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -256,21 +243,21 @@ export function MovieDetails() {
       </div>
 
       {/* ======================== CONTENT WRAPPER ======================== */}
-      <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 md:px-8 md:py-16">
+      <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:space-y-12 sm:px-6 sm:py-12 md:px-8 md:py-16">
 
         {/* ======================== MOVIE INFO GRID ======================== */}
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
           {infoCards.map(({ icon: Icon, label, value }) => (
             <div
               key={label}
-              className="glass group flex items-center gap-3 rounded-xl p-4 transition-colors hover:bg-white/[0.07]"
+              className="glass group flex items-center gap-2.5 rounded-xl p-3 sm:gap-3 sm:p-4 transition-colors hover:bg-white/[0.07]"
             >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E11D48]/15 text-[#E11D48] transition-colors group-hover:bg-[#E11D48]/25">
-                <Icon className="size-5" />
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E11D48]/15 text-[#E11D48] transition-colors group-hover:bg-[#E11D48]/25 sm:h-10 sm:w-10">
+                <Icon className="size-4 sm:size-5" />
               </div>
               <div className="min-w-0">
-                <p className="text-xs text-muted-foreground">{label}</p>
-                <p className="truncate text-sm font-semibold text-white">{value}</p>
+                <p className="text-[10px] text-muted-foreground sm:text-xs">{label}</p>
+                <p className="truncate text-xs font-semibold text-white sm:text-sm">{value}</p>
               </div>
             </div>
           ))}
@@ -278,24 +265,24 @@ export function MovieDetails() {
 
         {/* ======================== CAST SECTION ======================== */}
         <div className="animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-          <div className="mb-5 flex items-center gap-2">
-            <Users className="size-5 text-[#E11D48]" />
-            <h2 className="text-xl font-bold text-white md:text-2xl">Cast</h2>
+          <div className="mb-4 flex items-center gap-2 sm:mb-5">
+            <Users className="size-4 text-[#E11D48] sm:size-5" />
+            <h2 className="text-lg font-bold text-white sm:text-xl md:text-2xl">Cast</h2>
           </div>
 
-          <div className="hide-scrollbar flex gap-3 overflow-x-auto pb-2">
+          <div className="hide-scrollbar flex gap-2.5 overflow-x-auto pb-2 sm:gap-3">
             {selectedMovie.actors.map((actor) => (
               <div
                 key={actor}
-                className="glass flex shrink-0 items-center gap-3 rounded-full pl-1 pr-5 py-1 transition-colors hover:bg-white/[0.07]"
+                className="glass flex shrink-0 items-center gap-2.5 rounded-full pl-1 pr-4 py-1 transition-colors hover:bg-white/[0.07] sm:gap-3 sm:pr-5"
               >
                 <img
                   src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(actor)}`}
                   alt={actor}
-                  className="h-9 w-9 rounded-full border-2 border-[#E11D48]/30"
+                  className="h-8 w-8 rounded-full border-2 border-[#E11D48]/30 sm:h-9 sm:w-9"
                   loading="lazy"
                 />
-                <span className="whitespace-nowrap text-sm font-medium text-gray-200">
+                <span className="whitespace-nowrap text-xs font-medium text-gray-200 sm:text-sm">
                   {actor}
                 </span>
               </div>
@@ -306,9 +293,9 @@ export function MovieDetails() {
         {/* ======================== RELATED MOVIES ======================== */}
         {relatedMovies.length > 0 && (
           <div className="animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-            <div className="mb-5 flex items-center gap-2">
-              <Film className="size-5 text-[#38BDF8]" />
-              <h2 className="text-xl font-bold text-white md:text-2xl">Related Movies</h2>
+            <div className="mb-4 flex items-center gap-2 sm:mb-5">
+              <Film className="size-4 text-[#38BDF8] sm:size-5" />
+              <h2 className="text-lg font-bold text-white sm:text-xl md:text-2xl">Related Movies</h2>
               <ChevronRight className="size-4 text-gray-500" />
             </div>
             <MovieCarousel movies={relatedMovies} />
@@ -317,55 +304,55 @@ export function MovieDetails() {
 
         {/* ======================== COMMENTS SECTION ======================== */}
         <div className="animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-          <div className="mb-5 flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FBBF24]/15">
-              <MessageSquare className="size-4 text-[#FBBF24]" />
+          <div className="mb-4 flex items-center gap-2 sm:mb-5">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FBBF24]/15 sm:h-8 sm:w-8">
+              <MessageSquare className="size-3.5 text-[#FBBF24] sm:size-4" />
             </div>
-            <h2 className="text-xl font-bold text-white md:text-2xl">Comments</h2>
-            <Badge className="ml-1 border-white/10 bg-white/5 text-xs text-gray-400">
+            <h2 className="text-lg font-bold text-white sm:text-xl md:text-2xl">Comments</h2>
+            <Badge className="ml-1 border-white/10 bg-white/5 text-[10px] text-gray-400 sm:text-xs">
               {mockComments.length}
             </Badge>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             {mockComments.map((comment) => (
               <div
                 key={comment.id}
-                className="glass rounded-xl p-4 transition-colors hover:bg-white/[0.07]"
+                className="glass rounded-xl p-3 sm:p-4 transition-colors hover:bg-white/[0.07]"
               >
-                <div className="mb-2 flex items-center gap-3">
+                <div className="mb-2 flex items-center gap-2.5 sm:gap-3">
                   <img
                     src={comment.avatar}
                     alt={comment.name}
-                    className="h-8 w-8 rounded-full border border-white/10"
+                    className="h-7 w-7 rounded-full border border-white/10 sm:h-8 sm:w-8"
                     loading="lazy"
                   />
                   <div className="flex flex-col">
-                    <span className="text-sm font-semibold text-white">{comment.name}</span>
-                    <span className="text-xs text-muted-foreground">{comment.time}</span>
+                    <span className="text-xs font-semibold text-white sm:text-sm">{comment.name}</span>
+                    <span className="text-[10px] text-muted-foreground sm:text-xs">{comment.time}</span>
                   </div>
                 </div>
-                <p className="pl-11 text-sm leading-relaxed text-gray-300">{comment.text}</p>
+                <p className="pl-9 text-xs leading-relaxed text-gray-300 sm:pl-11 sm:text-sm">{comment.text}</p>
               </div>
             ))}
           </div>
 
           {/* Add Comment Input */}
-          <div className="glass mt-4 flex items-center gap-3 rounded-xl p-3">
+          <div className="glass mt-3 flex items-center gap-2.5 rounded-xl p-2.5 sm:mt-4 sm:gap-3 sm:p-3">
             <img
               src="https://api.dicebear.com/7.x/avataaars/svg?seed=You"
               alt="You"
-              className="h-8 w-8 shrink-0 rounded-full border border-white/10"
+              className="h-7 w-7 shrink-0 rounded-full border border-white/10 sm:h-8 sm:w-8"
               loading="lazy"
             />
             <input
               type="text"
               placeholder="Add a comment..."
-              className="flex-1 bg-transparent text-sm text-white placeholder:text-gray-500 outline-none"
+              className="flex-1 bg-transparent text-xs text-white placeholder:text-gray-500 outline-none sm:text-sm"
             />
             <Button
               size="sm"
-              className="shrink-0 rounded-full bg-gradient-to-r from-[#E11D48] to-[#38BDF8] px-4 text-xs font-semibold text-white"
+              className="shrink-0 rounded-full bg-gradient-to-r from-[#E11D48] to-[#38BDF8] px-3 text-[10px] font-semibold text-white sm:px-4 sm:text-xs"
             >
               Post
             </Button>
@@ -375,9 +362,9 @@ export function MovieDetails() {
         {/* ======================== RECOMMENDED MOVIES ======================== */}
         {recommendedMovies.length > 0 && (
           <div className="animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
-            <div className="mb-5 flex items-center gap-2">
-              <Star className="size-5 text-[#FBBF24]" />
-              <h2 className="text-xl font-bold text-white md:text-2xl">Recommended For You</h2>
+            <div className="mb-4 flex items-center gap-2 sm:mb-5">
+              <Star className="size-4 text-[#FBBF24] sm:size-5" />
+              <h2 className="text-lg font-bold text-white sm:text-xl md:text-2xl">Recommended For You</h2>
               <ChevronRight className="size-4 text-gray-500" />
             </div>
             <MovieCarousel movies={recommendedMovies} />
@@ -385,7 +372,7 @@ export function MovieDetails() {
         )}
 
         {/* Bottom Spacing */}
-        <div className="h-8" />
+        <div className="h-6 sm:h-8" />
       </div>
     </div>
   );
