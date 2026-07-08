@@ -52,7 +52,7 @@ export default function Footer() {
         className="h-px w-full"
         style={{
           background:
-            'linear-gradient(90deg, #00BFFF 0%, #FF1493 50%, #FFA500 100%)',
+            'linear-gradient(90deg, #A855F7 0%, #FF1493 50%, #FFA500 100%)',
         }}
       />
 
@@ -68,14 +68,14 @@ export default function Footer() {
                 src="/logo.jpg"
                 alt="FlickNest"
                 className="h-8 w-8 rounded-lg object-cover"
-                style={{ boxShadow: '0 0 10px rgba(0,191,255,0.4)' }}
+                style={{ boxShadow: '0 0 10px rgba(168,85,247,0.4)' }}
                 loading="lazy"
               />
               <span
                 className="text-2xl font-extrabold tracking-tight text-white"
                 style={{
                   textShadow:
-                    '0 0 20px rgba(0,191,255,0.5), 0 0 40px rgba(0,191,255,0.25)',
+                    '0 0 20px rgba(168,85,247,0.5), 0 0 40px rgba(168,85,247,0.25)',
                 }}
               >
                 FlickNest
@@ -165,15 +165,15 @@ export default function Footer() {
                   className="w-full h-9 pl-9 pr-3 rounded-lg
                     bg-white/5 border border-white/10
                     text-sm text-white placeholder:text-white/30
-                    outline-none focus:border-[#00BFFF]/50 focus:ring-1 focus:ring-[#00BFFF]/30
+                    outline-none focus:border-[#A855F7]/50 focus:ring-1 focus:ring-[#A855F7]/30
                     transition-all duration-200"
                 />
               </div>
               <button
                 onClick={handleSubscribe}
                 className="h-9 px-4 rounded-lg text-sm font-medium
-                  bg-[#00BFFF] text-white
-                  hover:bg-[#00BFFF]/80 active:scale-95
+                  bg-[#A855F7] text-white
+                  hover:bg-[#A855F7]/80 active:scale-95
                   transition-all duration-200"
               >
                 {subscribed ? 'Done' : 'Go'}

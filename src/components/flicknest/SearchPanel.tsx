@@ -119,7 +119,7 @@ export default function SearchPanel() {
           <X size={18} />
           <span>Back</span>
         </button>
-        <h1 className="bg-gradient-to-r from-[#00BFFF] to-[#FF1493] bg-clip-text text-lg font-bold text-transparent">
+        <h1 className="bg-gradient-to-r from-[#A855F7] to-[#FF1493] bg-clip-text text-lg font-bold text-transparent">
           Search Movies
         </h1>
         <div className="w-16" />
@@ -149,7 +149,7 @@ export default function SearchPanel() {
               }
             }}
             placeholder="Search movies, actors, directors..."
-            className="h-14 w-full rounded-full border border-white/10 bg-white/[0.07] pl-14 pr-14 text-base text-white placeholder-white/40 shadow-[0_0_40px_rgba(0,191,255,0.08)] backdrop-blur-xl transition-all duration-300 focus:border-[#00BFFF]/50 focus:shadow-[0_0_60px_rgba(0,191,255,0.15)] focus:outline-none"
+            className="h-14 w-full rounded-full border border-white/10 bg-white/[0.07] pl-14 pr-14 text-base text-white placeholder-white/40 shadow-[0_0_40px_rgba(168,85,247,0.08)] backdrop-blur-xl transition-all duration-300 focus:border-[#A855F7]/50 focus:shadow-[0_0_60px_rgba(168,85,247,0.15)] focus:outline-none"
           />
           {query && (
             <button
@@ -203,14 +203,14 @@ export default function SearchPanel() {
           onClick={() => setShowFilters(!showFilters)}
           className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all duration-300 ${
             showFilters || hasActiveFilters
-              ? 'bg-[#00BFFF]/20 text-[#00BFFF] shadow-[0_0_20px_rgba(0,191,255,0.15)]'
+              ? 'bg-[#A855F7]/20 text-[#A855F7] shadow-[0_0_20px_rgba(168,85,247,0.15)]'
               : 'bg-white/[0.05] text-white/60 hover:bg-white/[0.08] hover:text-white'
           }`}
         >
           <SlidersHorizontal size={14} />
           Filters
           {hasActiveFilters && (
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#00BFFF] text-[10px] font-bold text-white">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#A855F7] text-[10px] font-bold text-white">
               {[selectedGenre !== 'All', selectedYear !== 'All', selectedRating !== 'All'].filter(Boolean).length}
             </span>
           )}
@@ -246,7 +246,7 @@ export default function SearchPanel() {
                     onClick={() => setSelectedGenre(genre)}
                     className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 ${
                       selectedGenre === genre
-                        ? 'bg-[#00BFFF] text-white shadow-[0_0_16px_rgba(0,191,255,0.4)]'
+                        ? 'bg-[#A855F7] text-white shadow-[0_0_16px_rgba(168,85,247,0.4)]'
                         : 'bg-white/[0.06] text-white/60 hover:bg-white/[0.1] hover:text-white'
                     }`}
                   >
@@ -269,7 +269,7 @@ export default function SearchPanel() {
                     onClick={() => setSelectedYear(year)}
                     className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 ${
                       selectedYear === year
-                        ? 'bg-[#00BFFF] text-white shadow-[0_0_16px_rgba(0,191,255,0.4)]'
+                        ? 'bg-[#A855F7] text-white shadow-[0_0_16px_rgba(168,85,247,0.4)]'
                         : 'bg-white/[0.06] text-white/60 hover:bg-white/[0.1] hover:text-white'
                     }`}
                   >
@@ -292,7 +292,7 @@ export default function SearchPanel() {
                     onClick={() => setSelectedRating(rating)}
                     className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 ${
                       selectedRating === rating
-                        ? 'bg-[#00BFFF] text-white shadow-[0_0_16px_rgba(0,191,255,0.4)]'
+                        ? 'bg-[#A855F7] text-white shadow-[0_0_16px_rgba(168,85,247,0.4)]'
                         : 'bg-white/[0.06] text-white/60 hover:bg-white/[0.1] hover:text-white'
                     }`}
                   >
@@ -316,7 +316,7 @@ export default function SearchPanel() {
               }}
               className={`rounded-full px-3 py-1 text-xs font-medium transition-all duration-200 ${
                 selectedGenre === genre
-                  ? 'bg-[#00BFFF] text-white shadow-[0_0_16px_rgba(0,191,255,0.3)]'
+                  ? 'bg-[#A855F7] text-white shadow-[0_0_16px_rgba(168,85,247,0.3)]'
                   : 'bg-white/[0.04] text-white/50 hover:bg-white/[0.08] hover:text-white/80'
               }`}
             >
@@ -343,7 +343,7 @@ export default function SearchPanel() {
             {selectedGenre !== 'All' && (
               <Badge
                 variant="outline"
-                className="cursor-pointer border-[#00BFFF]/30 bg-[#00BFFF]/10 text-[#00BFFF] hover:bg-[#00BFFF]/20"
+                className="cursor-pointer border-[#A855F7]/30 bg-[#A855F7]/10 text-[#A855F7] hover:bg-[#A855F7]/20"
                 onClick={() => setSelectedGenre('All')}
               >
                 {selectedGenre} <X size={10} className="ml-1" />
@@ -352,7 +352,7 @@ export default function SearchPanel() {
             {selectedYear !== 'All' && (
               <Badge
                 variant="outline"
-                className="cursor-pointer border-[#00BFFF]/30 bg-[#00BFFF]/10 text-[#00BFFF] hover:bg-[#00BFFF]/20"
+                className="cursor-pointer border-[#A855F7]/30 bg-[#A855F7]/10 text-[#A855F7] hover:bg-[#A855F7]/20"
                 onClick={() => setSelectedYear('All')}
               >
                 {selectedYear} <X size={10} className="ml-1" />
@@ -361,7 +361,7 @@ export default function SearchPanel() {
             {selectedRating !== 'All' && (
               <Badge
                 variant="outline"
-                className="cursor-pointer border-[#00BFFF]/30 bg-[#00BFFF]/10 text-[#00BFFF] hover:bg-[#00BFFF]/20"
+                className="cursor-pointer border-[#A855F7]/30 bg-[#A855F7]/10 text-[#A855F7] hover:bg-[#A855F7]/20"
                 onClick={() => setSelectedRating('All')}
               >
                 {selectedRating}+ <X size={10} className="ml-1" />
@@ -389,7 +389,7 @@ export default function SearchPanel() {
           </p>
           <button
             onClick={handleClear}
-            className="mt-4 rounded-full bg-[#00BFFF]/20 px-5 py-2 text-sm font-medium text-[#00BFFF] transition-colors hover:bg-[#00BFFF]/30"
+            className="mt-4 rounded-full bg-[#A855F7]/20 px-5 py-2 text-sm font-medium text-[#A855F7] transition-colors hover:bg-[#A855F7]/30"
           >
             Clear all filters
           </button>

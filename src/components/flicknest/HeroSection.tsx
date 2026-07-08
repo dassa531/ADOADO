@@ -204,7 +204,7 @@ export default function HeroSection() {
         <div
           className="absolute -right-32 -top-32 h-64 w-64 rounded-full"
           style={{
-            background: 'radial-gradient(circle, rgba(0,191,255,0.15) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(168,85,247,0.15) 0%, transparent 70%)',
             animation: 'cornerGlowTopRight 6s ease-in-out infinite',
           }}
         />
@@ -229,14 +229,14 @@ export default function HeroSection() {
             key={`badge-${movie.id}-${animKey}`}
             className="animate-badge-pop-in"
           >
-            <span className="neon-glow-cyan animate-pulse-glow mb-5 inline-flex items-center gap-2 rounded-full border border-[rgba(0,191,255,0.4)] bg-[rgba(0,191,255,0.15)] px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-[#FF1493]">
+            <span className="neon-glow-purple animate-pulse-glow mb-5 inline-flex items-center gap-2 rounded-full border border-[rgba(168,85,247,0.4)] bg-[rgba(168,85,247,0.15)] px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-[#FF1493]">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#FF1493]" />
               {movie.newRelease ? 'New Release' : 'Trending Now'}
             </span>
           </div>
 
           {/* Title */}
-          <h1 className="text-glow-cyan mb-4 text-5xl font-bold leading-tight tracking-tight text-white md:text-6xl lg:text-7xl">
+          <h1 className="text-glow-purple mb-4 text-5xl font-bold leading-tight tracking-tight text-white md:text-6xl lg:text-7xl">
             {movie.title}
           </h1>
 
@@ -263,9 +263,9 @@ export default function HeroSection() {
             {/* Watch Now Button */}
             <Button
               onClick={() => selectMovie(movie)}
-              className="group relative h-12 overflow-hidden rounded-full border-0 px-7 text-base font-semibold text-white transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(0,191,255,0.5),0_0_60px_rgba(255,20,147,0.2)] active:scale-[0.98]"
+              className="group relative h-12 overflow-hidden rounded-full border-0 px-7 text-base font-semibold text-white transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(168,85,247,0.5),0_0_60px_rgba(255,20,147,0.2)] active:scale-[0.98]"
               style={{
-                background: 'linear-gradient(135deg, #00BFFF 0%, #33CCFF 100%)',
+                background: 'linear-gradient(135deg, #A855F7 0%, #C084FC 100%)',
               }}
             >
               {/* Shimmer overlay */}
@@ -287,7 +287,7 @@ export default function HeroSection() {
               onClick={() => selectMovie(movie)}
               className="group relative h-12 overflow-hidden rounded-full border-0 px-7 text-base font-semibold text-white transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(255,165,0,0.4)] active:scale-[0.98]"
               style={{
-                background: 'linear-gradient(135deg, #00BFFF 0%, #FF1493 100%)',
+                background: 'linear-gradient(135deg, #A855F7 0%, #FF1493 100%)',
               }}
             >
               <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
@@ -372,7 +372,7 @@ export default function HeroSection() {
               className={`h-full ${progressPaused ? 'animate-progress-paused' : 'animate-progress-fill'}`}
               style={{
                 background:
-                  'linear-gradient(90deg, #00BFFF, #FF1493, #00BFFF)',
+                  'linear-gradient(90deg, #A855F7, #FF1493, #A855F7)',
                 backgroundSize: '200% 100%',
               }}
             />
@@ -387,7 +387,7 @@ export default function HeroSection() {
             key={index}
             onClick={() => goToSlide(index)}
             aria-label={`Go to slide ${index + 1}`}
-            className="group relative flex items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-[#00BFFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D] rounded-full"
+            className="group relative flex items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-[#A855F7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D0D0D] rounded-full"
           >
             <span
               className={`block rounded-full dot-indicator ${

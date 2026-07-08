@@ -168,7 +168,7 @@ export function MovieDetails() {
                   <div className="flex gap-2 sm:gap-3">
                     <Button
                       onClick={() => {}}
-                      className="h-10 flex-1 rounded-xl bg-gradient-to-r from-[#00BFFF] to-[#33CCFF] px-4 text-sm font-semibold text-white shadow-lg shadow-cyan-500/25 transition-all duration-300 hover:shadow-cyan-500/40 hover:brightness-110 sm:h-11 sm:flex-none sm:rounded-full sm:px-6 sm:hover:scale-[1.03]"
+                      className="h-10 flex-1 rounded-xl bg-gradient-to-r from-[#A855F7] to-[#C084FC] px-4 text-sm font-semibold text-white shadow-lg shadow-purple-500/25 transition-all duration-300 hover:shadow-purple-500/40 hover:brightness-110 sm:h-11 sm:flex-none sm:rounded-full sm:px-6 sm:hover:scale-[1.03]"
                     >
                       <Play className="size-4 fill-white" />
                       Watch Now
@@ -189,7 +189,7 @@ export function MovieDetails() {
                     <Button
                       onClick={() => {}}
                       className="h-10 flex-1 rounded-xl border border-white/15 bg-white/[0.06] px-4 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/[0.12] sm:h-11 sm:flex-none sm:rounded-full sm:px-6 sm:hover:scale-[1.03]"
-                      style={{ background: 'linear-gradient(135deg, rgba(0,191,255,0.3) 0%, rgba(255,20,147,0.3) 100%)' }}
+                      style={{ background: 'linear-gradient(135deg, rgba(168,85,247,0.3) 0%, rgba(255,20,147,0.3) 100%)' }}
                     >
                       <Download className="size-4" />
                       Download
@@ -252,7 +252,7 @@ export function MovieDetails() {
               key={label}
               className="glass group flex items-center gap-2.5 rounded-xl p-3 sm:gap-3 sm:p-4 transition-colors hover:bg-white/[0.07]"
             >
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#00BFFF]/15 text-[#00BFFF] transition-colors group-hover:bg-[#00BFFF]/25 sm:h-10 sm:w-10">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#A855F7]/15 text-[#A855F7] transition-colors group-hover:bg-[#A855F7]/25 sm:h-10 sm:w-10">
                 <Icon className="size-4 sm:size-5" />
               </div>
               <div className="min-w-0">
@@ -266,7 +266,7 @@ export function MovieDetails() {
         {/* ======================== CAST SECTION ======================== */}
         <div className="animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
           <div className="mb-4 flex items-center gap-2 sm:mb-5">
-            <Users className="size-4 text-[#00BFFF] sm:size-5" />
+            <Users className="size-4 text-[#A855F7] sm:size-5" />
             <h2 className="text-lg font-bold text-white sm:text-xl md:text-2xl">Cast</h2>
           </div>
 
@@ -279,7 +279,7 @@ export function MovieDetails() {
                 <img
                   src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(actor)}`}
                   alt={actor}
-                  className="h-8 w-8 rounded-full border-2 border-[#00BFFF]/30 sm:h-9 sm:w-9"
+                  className="h-8 w-8 rounded-full border-2 border-[#A855F7]/30 sm:h-9 sm:w-9"
                   loading="lazy"
                 />
                 <span className="whitespace-nowrap text-xs font-medium text-gray-200 sm:text-sm">
@@ -352,7 +352,7 @@ export function MovieDetails() {
             />
             <Button
               size="sm"
-              className="shrink-0 rounded-full bg-gradient-to-r from-[#00BFFF] to-[#FF1493] px-3 text-[10px] font-semibold text-white sm:px-4 sm:text-xs"
+              className="shrink-0 rounded-full bg-gradient-to-r from-[#A855F7] to-[#FF1493] px-3 text-[10px] font-semibold text-white sm:px-4 sm:text-xs"
             >
               Post
             </Button>

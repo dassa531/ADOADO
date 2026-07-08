@@ -233,7 +233,7 @@ export default function ProfilePage() {
           <div
             className="absolute inset-0"
             style={{
-              background: 'linear-gradient(135deg, rgba(0,191,255,0.3) 0%, rgba(255,20,147,0.2) 50%, rgba(255,165,0,0.2) 100%)',
+              background: 'linear-gradient(135deg, rgba(168,85,247,0.3) 0%, rgba(255,20,147,0.2) 50%, rgba(255,165,0,0.2) 100%)',
             }}
           />
           <div className="absolute inset-0 bg-[#0D0D0D]/40" />
@@ -244,12 +244,12 @@ export default function ProfilePage() {
           <div className="flex flex-col sm:flex-row sm:items-end gap-4 -mt-10 sm:-mt-12">
             {/* Avatar */}
             <div className="relative">
-              <div className="flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-2xl border-4 border-[#0D0D0D] bg-gradient-to-br from-[#00BFFF] via-[#006699] to-[#FF1493] shadow-lg shadow-[#00BFFF]/20">
+              <div className="flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-2xl border-4 border-[#0D0D0D] bg-gradient-to-br from-[#A855F7] via-[#7C3AED] to-[#FF1493] shadow-lg shadow-[#A855F7]/20">
                 <span className="text-2xl sm:text-3xl font-black text-white">
                   {userName.charAt(0).toUpperCase()}
                 </span>
               </div>
-              <button className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-[#00BFFF] text-white shadow-md transition-transform hover:scale-110">
+              <button className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-[#A855F7] text-white shadow-md transition-transform hover:scale-110">
                 <Edit3 size={11} />
               </button>
             </div>
@@ -263,7 +263,7 @@ export default function ProfilePage() {
                   onChange={(e) => setUserName(e.target.value)}
                   onBlur={() => setEditingName(false)}
                   onKeyDown={(e) => e.key === 'Enter' && setEditingName(false)}
-                  className="bg-transparent text-lg sm:text-xl font-bold text-white outline-none border-b-2 border-[#00BFFF] pb-0.5 w-full max-w-[240px]"
+                  className="bg-transparent text-lg sm:text-xl font-bold text-white outline-none border-b-2 border-[#A855F7] pb-0.5 w-full max-w-[240px]"
                 />
               ) : (
                 <h2
@@ -306,7 +306,7 @@ export default function ProfilePage() {
             className={`
               relative flex items-center gap-2 whitespace-nowrap rounded-lg px-4 py-2.5 text-xs font-semibold transition-all duration-200
               ${activeTab === tab.key
-                ? 'bg-[#00BFFF] text-white shadow-md shadow-[#00BFFF]/25'
+                ? 'bg-[#A855F7] text-white shadow-md shadow-[#A855F7]/25'
                 : 'text-white/50 hover:text-white/80 hover:bg-white/[0.04]'
               }
             `}
@@ -415,7 +415,7 @@ export default function ProfilePage() {
                 icon={<Eye size={18} />}
                 label="Total Watched"
                 value={totalWatched}
-                color="#00BFFF"
+                color="#A855F7"
                 sub="Movies completed"
               />
               <StatBox
@@ -466,7 +466,7 @@ export default function ProfilePage() {
                             style={{
                               width: `${pct}%`,
                               background: i % 2 === 0
-                                ? 'linear-gradient(to right, #00BFFF, #33CCFF)'
+                                ? 'linear-gradient(to right, #A855F7, #C084FC)'
                                 : 'linear-gradient(to right, #FF1493, #FF69B4)',
                               opacity: 0.8,
                             }}
@@ -507,7 +507,7 @@ function EmptyState({
       <Button
         variant="ghost"
         onClick={() => setCurrentView('home')}
-        className="mt-4 text-xs text-[#00BFFF] hover:text-[#00BFFF] hover:bg-[#00BFFF]/10"
+        className="mt-4 text-xs text-[#A855F7] hover:text-[#A855F7] hover:bg-[#A855F7]/10"
       >
         Browse Movies
       </Button>

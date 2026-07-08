@@ -76,7 +76,7 @@ export function MovieCarousel({
         </div>
 
         <button
-          className="text-sm font-semibold text-[#00BFFF] transition-opacity hover:opacity-70"
+          className="text-sm font-semibold text-[#A855F7] transition-opacity hover:opacity-70"
           onClick={() => {}}
         >
           See All

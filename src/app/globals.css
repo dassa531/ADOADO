@@ -41,7 +41,7 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --color-cyan: #00BFFF;
+  --color-purple: #A855F7;
   --color-orange: #FFA500;
   --color-magenta: #FF1493;
   --color-deep-space: #0D0D0D;
@@ -59,7 +59,7 @@
   --card-foreground: #f0f0f0;
   --popover: #0e0e14;
   --popover-foreground: #f0f0f0;
-  --primary: #00BFFF;
+  --primary: #A855F7;
   --primary-foreground: #ffffff;
   --secondary: #1a1a2e;
   --secondary-foreground: #f0f0f0;
@@ -70,20 +70,20 @@
   --destructive: #ff4444;
   --border: rgba(255, 255, 255, 0.08);
   --input: rgba(255, 255, 255, 0.1);
-  --ring: #00BFFF;
-  --chart-1: #00BFFF;
+  --ring: #A855F7;
+  --chart-1: #A855F7;
   --chart-2: #FF1493;
   --chart-3: #FFA500;
   --chart-4: #FF69B4;
   --chart-5: #34d399;
   --sidebar: #0e0e14;
   --sidebar-foreground: #f0f0f0;
-  --sidebar-primary: #00BFFF;
+  --sidebar-primary: #A855F7;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: rgba(0, 191, 255, 0.15);
+  --sidebar-accent: rgba(168, 85, 247, 0.15);
   --sidebar-accent-foreground: #f0f0f0;
   --sidebar-border: rgba(255, 255, 255, 0.06);
-  --sidebar-ring: #00BFFF;
+  --sidebar-ring: #A855F7;
 }
 
 @layer base {
@@ -110,11 +110,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(0, 191, 255, 0.3);
+  background: rgba(168, 85, 247, 0.3);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 191, 255, 0.5);
+  background: rgba(168, 85, 247, 0.5);
 }
 
 /* ============================== */
@@ -333,8 +333,8 @@
 /* ============================== */
 /*   NEON GLOW UTILITIES (new colors)   */
 /* ============================== */
-.neon-glow-cyan {
-  box-shadow: 0 0 15px rgba(0, 191, 255, 0.4), 0 0 30px rgba(0, 191, 255, 0.2);
+.neon-glow-purple {
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.4), 0 0 30px rgba(168, 85, 247, 0.2);
 }
 .neon-glow-magenta {
   box-shadow: 0 0 15px rgba(255, 20, 147, 0.4), 0 0 30px rgba(255, 20, 147, 0.2);
@@ -399,7 +399,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #00BFFF;
+  background: #A855F7;
   color: #0D0D0D;
   font-size: 13px;
   font-weight: 700;
@@ -573,7 +573,7 @@
   font-weight: 900;
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 2.5px rgba(0, 191, 255, 0.7);
+  -webkit-text-stroke: 2.5px rgba(168, 85, 247, 0.7);
   pointer-events: none;
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
@@ -715,8 +715,8 @@
 /* ============================== */
 /*   TEXT GLOW   */
 /* ============================== */
-.text-glow-cyan {
-  text-shadow: 0 0 20px rgba(0, 191, 255, 0.5), 0 0 40px rgba(0, 191, 255, 0.25);
+.text-glow-purple {
+  text-shadow: 0 0 20px rgba(168, 85, 247, 0.5), 0 0 40px rgba(168, 85, 247, 0.25);
 }
 .text-glow-magenta {
   text-shadow: 0 0 20px rgba(255, 20, 147, 0.5), 0 0 40px rgba(255, 20, 147, 0.25);
@@ -731,7 +731,7 @@
 }
 
 .animate-gradient-border {
-  background: linear-gradient(var(--angle, 0deg), #00BFFF, #FF1493, #FFA500, #00BFFF);
+  background: linear-gradient(var(--angle, 0deg), #A855F7, #FF1493, #FFA500, #A855F7);
   animation: gradient-rotate 4s linear infinite;
 }
 
@@ -739,8 +739,8 @@
 /*   PULSE GLOW ANIMATION   */
 /* ============================== */
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 15px rgba(0, 191, 255, 0.3); }
-  50% { box-shadow: 0 0 30px rgba(0, 191, 255, 0.6), 0 0 60px rgba(255, 20, 147, 0.2); }
+  0%, 100% { box-shadow: 0 0 15px rgba(168, 85, 247, 0.3); }
+  50% { box-shadow: 0 0 30px rgba(168, 85, 247, 0.6), 0 0 60px rgba(255, 20, 147, 0.2); }
 }
 .animate-pulse-glow {
   animation: pulse-glow 3s ease-in-out infinite;
@@ -775,23 +775,23 @@
 /* ============================== */
 @keyframes accentLineLeft {
   0%, 100% {
-    background: linear-gradient(180deg, transparent 0%, rgba(0,191,255,0.0) 20%, rgba(0,191,255,0.6) 50%, rgba(255,20,147,0.6) 80%, transparent 100%);
+    background: linear-gradient(180deg, transparent 0%, rgba(168,85,247,0.0) 20%, rgba(168,85,247,0.6) 50%, rgba(255,20,147,0.6) 80%, transparent 100%);
   }
   50% {
-    background: linear-gradient(180deg, transparent 0%, rgba(255,20,147,0.6) 20%, rgba(0,191,255,0.6) 50%, rgba(255,20,147,0.0) 80%, transparent 100%);
+    background: linear-gradient(180deg, transparent 0%, rgba(255,20,147,0.6) 20%, rgba(168,85,247,0.6) 50%, rgba(255,20,147,0.0) 80%, transparent 100%);
   }
 }
 @keyframes accentLineRight {
   0%, 100% {
-    background: linear-gradient(180deg, transparent 0%, rgba(255,20,147,0.0) 30%, rgba(255,20,147,0.5) 60%, rgba(0,191,255,0.5) 85%, transparent 100%);
+    background: linear-gradient(180deg, transparent 0%, rgba(255,20,147,0.0) 30%, rgba(255,20,147,0.5) 60%, rgba(168,85,247,0.5) 85%, transparent 100%);
   }
   50% {
-    background: linear-gradient(180deg, transparent 0%, rgba(0,191,255,0.5) 30%, rgba(255,20,147,0.5) 60%, rgba(255,20,147,0.0) 85%, transparent 100%);
+    background: linear-gradient(180deg, transparent 0%, rgba(168,85,247,0.5) 30%, rgba(255,20,147,0.5) 60%, rgba(255,20,147,0.0) 85%, transparent 100%);
   }
 }
 @keyframes accentLineBottom {
   0%, 100% {
-    background: linear-gradient(90deg, transparent 0%, rgba(0,191,255,0.4) 25%, rgba(255,20,147,0.4) 50%, rgba(0,191,255,0.4) 75%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(168,85,247,0.4) 25%, rgba(255,20,147,0.4) 50%, rgba(168,85,247,0.4) 75%, transparent 100%);
   }
   50% {
     background: linear-gradient(90deg, transparent 0%, rgba(255,20,147,0.4) 25%, rgba(255,165,0,0.3) 50%, rgba(255,20,147,0.4) 75%, transparent 100%);
@@ -799,10 +799,10 @@
 }
 @keyframes accentLineTop {
   0%, 100% {
-    background: linear-gradient(90deg, rgba(0,191,255,0.3) 0%, transparent 30%, transparent 70%, rgba(255,20,147,0.3) 100%);
+    background: linear-gradient(90deg, rgba(168,85,247,0.3) 0%, transparent 30%, transparent 70%, rgba(255,20,147,0.3) 100%);
   }
   50% {
-    background: linear-gradient(90deg, transparent 0%, rgba(255,20,147,0.3) 30%, rgba(0,191,255,0.3) 70%, transparent 100%);
+    background: linear-gradient(90deg, transparent 0%, rgba(255,20,147,0.3) 30%, rgba(168,85,247,0.3) 70%, transparent 100%);
   }
 }
 @keyframes cornerGlowTopRight {
@@ -946,8 +946,8 @@
 .dot-indicator.active {
   width: 32px;
   height: 4px;
-  background-color: #00BFFF;
-  box-shadow: 0 0 10px rgba(0, 191, 255, 0.6);
+  background-color: #A855F7;
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
 }
 .dot-indicator.inactive {
   width: 4px;
