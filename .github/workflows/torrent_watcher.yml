@@ -1,0 +1,142 @@
+name: Torrent RSS Watcher
+
+on:
+  schedule:
+    - cron: '0 * * * *' # Run every hour
+  workflow_dispatch: # Enable manual run from GitHub UI
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GH_PAT || github.token }} # Use personal access token if present to allow pushes
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install FFmpeg (static + HarfBuzz), aria2 & Sinhala Font
+        run: |
+          # ── Step 1: johnvansickle static build — libass compiled WITH HarfBuzz → Sinhala pillam render correctly
+          # Using /releases/ direct URL (avoids /latest/ redirect → 415 error)
+          echo "📥 Trying johnvansickle static FFmpeg (HarfBuzz support)..."
+          JVS_URL="https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz"
+          curl -fsSL --retry 3 --retry-delay 5 "$JVS_URL" -o /tmp/ffmpeg-jvs.tar.xz 2>/dev/null
+          JVS_OK=$?
+
+          if [ $JVS_OK -eq 0 ]; then
+            echo "✅ johnvansickle download succeeded. Extracting..."
+            mkdir -p /tmp/ffmpeg-jvs
+            tar -xJf /tmp/ffmpeg-jvs.tar.xz -C /tmp/ffmpeg-jvs --strip-components=1 2>/dev/null || \
+            tar -xJf /tmp/ffmpeg-jvs.tar.xz -C /tmp/ffmpeg-jvs
+            JVS_BIN=$(find /tmp/ffmpeg-jvs -name 'ffmpeg' -type f | head -1)
+            if [ -n "$JVS_BIN" ]; then
+              sudo cp "$JVS_BIN" /usr/local/bin/ffmpeg
+              JVSP_BIN=$(find /tmp/ffmpeg-jvs -name 'ffprobe' -type f | head -1)
+              [ -n "$JVSP_BIN" ] && sudo cp "$JVSP_BIN" /usr/local/bin/ffprobe
+              sudo chmod +x /usr/local/bin/ffmpeg /usr/local/bin/ffprobe 2>/dev/null || true
+              sudo apt-get update -qq && sudo apt-get install -y aria2 fontconfig
+              echo "✅ Using johnvansickle FFmpeg (HarfBuzz Sinhala support)"
+            else
+              JVS_OK=1  # force fallback
+            fi
+          fi
+
+          if [ $JVS_OK -ne 0 ]; then
+            echo "⚠️ johnvansickle failed. Falling back to BtbN via GitHub API..."
+            FFMPEG_URL=$(curl -fsSL \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/BtbN/FFmpeg-Builds/releases/latest" \
+              | python3 -c "
+            import sys, json
+            data = json.load(sys.stdin)
+            assets = data.get('assets', [])
+            for a in assets:
+                if 'ffmpeg-master-latest-linux64-gpl.tar.xz' in a['name'] and 'sha256' not in a['name']:
+                    print(a['browser_download_url'])
+                    break
+            ")
+
+            if [ -n "$FFMPEG_URL" ]; then
+              curl -fsSL "$FFMPEG_URL" -o /tmp/ffmpeg.tar.xz
+              tar -xJf /tmp/ffmpeg.tar.xz -C /tmp
+              FFMPEG_DIR=$(find /tmp -maxdepth 1 -type d -name 'ffmpeg-master-latest-linux64-gpl' | head -1)
+              if [ -n "$FFMPEG_DIR" ]; then
+                sudo cp "$FFMPEG_DIR/bin/ffmpeg" /usr/local/bin/ffmpeg
+                sudo cp "$FFMPEG_DIR/bin/ffprobe" /usr/local/bin/ffprobe
+                sudo chmod +x /usr/local/bin/ffmpeg /usr/local/bin/ffprobe
+                sudo apt-get update -qq && sudo apt-get install -y aria2 fontconfig
+                echo "⚠️ Using BtbN FFmpeg (Sinhala pillam may not render perfectly)"
+              else
+                echo "⚠️ BtbN extraction failed. Using apt-get FFmpeg."
+                sudo apt-get update -qq && sudo apt-get install -y ffmpeg aria2 fontconfig
+              fi
+            else
+              echo "⚠️ BtbN API failed. Using apt-get FFmpeg."
+              sudo apt-get update -qq && sudo apt-get install -y ffmpeg aria2 fontconfig
+            fi
+          fi
+
+          echo "✅ FFmpeg version: $(ffmpeg -version | head -1)"
+
+          # ── Step 2: Download Noto Sans Sinhala fonts for proper pillam rendering
+          sudo mkdir -p /usr/share/fonts/truetype/noto-sinhala
+          sudo curl -fsSL -o /usr/share/fonts/truetype/noto-sinhala/NotoSansSinhala-Regular.ttf \
+            "https://github.com/googlefonts/noto-fonts/raw/main/hinted/ttf/NotoSansSinhala/NotoSansSinhala-Regular.ttf"
+          sudo curl -fsSL -o /usr/share/fonts/truetype/noto-sinhala/NotoSansSinhala-Bold.ttf \
+            "https://github.com/googlefonts/noto-fonts/raw/main/hinted/ttf/NotoSansSinhala/NotoSansSinhala-Bold.ttf"
+          sudo fc-cache -f
+          echo "✅ Fonts installed:"
+          fc-list | grep -i sinhala || true
+
+      - name: Cache pip dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Cache Whisper AI Model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: whisper-base-model-v1
+          restore-keys: |
+            whisper-base-model-
+
+      - name: Install Python Dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Watcher Script
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          CHAT_ID: "-1003627956547"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HOME: /home/runner/.cache/huggingface
+        run: |
+          python torrent_watcher.py
+
+      - name: Commit and Push Processed Database
+        run: |
+          git config --global user.name "Flicknest Auto Watcher"
+          git config --global user.email "bot@flicknest.me"
+          git add processed.txt
+          if git diff --staged --quiet; then
+            echo "No new movies processed. Nothing to commit."
+          else
+            git commit -m "chore: update processed.txt [skip ci]"
+            git push origin main
+          fi

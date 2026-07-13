@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.pyc
+*.log
+bot_session.session
+bot_session.session-journal
+english.srt
+sinhala.srt
+flicknest_*
+*.mp4
+*.mkv
+scratch/
+*.db
+*.db-journal

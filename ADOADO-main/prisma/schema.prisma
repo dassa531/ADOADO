@@ -1,0 +1,97 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Post {
+  id        String   @id @default(cuid())
+  title     String
+  content   String?
+  published Boolean  @default(false)
+  authorId  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Movie {
+  id           String   @id @default(cuid())
+  title        String
+  description  String
+  poster       String
+  backdrop     String
+  genres       String   // Comma-separated list (e.g. "Action,Sci-Fi")
+  actors       String   // Comma-separated list (e.g. "Actor A,Actor B")
+  director     String
+  year         Int
+  runtime      String
+  rating       Float
+  language     String
+  country      String
+  watchLink    String   // Pixeldrain direct stream link
+  downloadLink String   // Pixeldrain direct download link
+  telegramLink String   // Telegram file message link
+  trailerLink  String   @default("#")
+  imdbRating   Float
+  quality      String
+  category     String   @default("Movie")
+  views        Int      @default(0)
+  trending     Boolean  @default(false)
+  newRelease   Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  movieId   String
+  userEmail String
+  userName  String
+  avatar    String
+  text      String
+  createdAt DateTime @default(now())
+}
+
+model Watchlist {
+  id        String   @id @default(cuid())
+  userEmail String
+  movieId   String
+  createdAt DateTime @default(now())
+
+  @@unique([userEmail, movieId])
+}
+
+model Favorite {
+  id        String   @id @default(cuid())
+  userEmail String
+  movieId   String
+  createdAt DateTime @default(now())
+
+  @@unique([userEmail, movieId])
+}
+
+model History {
+  id        String   @id @default(cuid())
+  userEmail String
+  movieId   String
+  watchedAt DateTime @default(now())
+
+  @@unique([userEmail, movieId])
+}
