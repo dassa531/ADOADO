@@ -1,6 +1,8 @@
 'use client';
 
-import dynamic from 'next/dynamic';
+export const dynamic = 'force-dynamic';
+
+import nextDynamic from 'next/dynamic';
 import { useEffect, useMemo } from 'react';
 import { useAppStore } from '@/lib/store';
 import { supabase } from '@/lib/supabase';
@@ -18,14 +20,14 @@ import {
 } from 'lucide-react';
 
 /* Lazy load all view components */
-const Navbar = dynamic(() => import('@/components/flicknest/Navbar'), { ssr: false });
-const HeroSection = dynamic(() => import('@/components/flicknest/HeroSection'), { ssr: false });
-const SearchPanel = dynamic(() => import('@/components/flicknest/SearchPanel'), { ssr: false });
-const ProfilePage = dynamic(() => import('@/components/flicknest/ProfilePage'), { ssr: false });
-const Footer = dynamic(() => import('@/components/flicknest/Footer'), { ssr: false });
+const Navbar = nextDynamic(() => import('@/components/flicknest/Navbar'), { ssr: false });
+const HeroSection = nextDynamic(() => import('@/components/flicknest/HeroSection'), { ssr: false });
+const SearchPanel = nextDynamic(() => import('@/components/flicknest/SearchPanel'), { ssr: false });
+const ProfilePage = nextDynamic(() => import('@/components/flicknest/ProfilePage'), { ssr: false });
+const Footer = nextDynamic(() => import('@/components/flicknest/Footer'), { ssr: false });
 
 /* Lazy load with named export handling */
-const MovieCarousel = dynamic(
+const MovieCarousel = nextDynamic(
   () => import('@/components/flicknest/MovieCarousel').then((mod) => {
     const Comp = mod.MovieCarousel;
     Comp.displayName = 'MovieCarousel';
@@ -34,7 +36,7 @@ const MovieCarousel = dynamic(
   { ssr: false }
 );
 
-const MovieDetails = dynamic(
+const MovieDetails = nextDynamic(
   () => import('@/components/flicknest/MovieDetails').then((mod) => {
     const Comp = mod.MovieDetails;
     Comp.displayName = 'MovieDetails';
@@ -43,7 +45,8 @@ const MovieDetails = dynamic(
   { ssr: false }
 );
 
-const VideoPlayer = dynamic(() => import('@/components/flicknest/VideoPlayer'), { ssr: false });
+const VideoPlayer = nextDynamic(() => import('@/components/flicknest/VideoPlayer'), { ssr: false });
+
 
 /* ── Derived helper functions that operate on a movies array ── */
 function byGenre(movies: Movie[], genre: string) {
@@ -154,6 +157,7 @@ export default function FlickNestApp() {
 
   /* Supabase auth session listener */
   useEffect(() => {
+    if (!supabase) return;
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
     });
