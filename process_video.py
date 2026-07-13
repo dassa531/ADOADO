@@ -239,16 +239,18 @@ async def translate_srt_to_sinhala(input_srt, output_srt, primary_api_key, clien
     """Translate English SRT to Sinhala concurrently with round-robin API key rotation and rate limit safety."""
     print("🧠 Gemini: Translating English SRT to Sinhala concurrently...")
     
-    # ── API Keys — Round-Robin rotation (cycling) ──
-    # Additional keys stored in GitHub Secrets as GEMINI_API_KEY_2 through GEMINI_API_KEY_7
+    # ── 6 API Keys — Round-Robin rotation (cycling) ──
+    # Keys 2-7 are loaded from environment variables to avoid exposing secrets in source code.
+    # Add GEMINI_API_KEY_2 through GEMINI_API_KEY_7 to your .env file.
+    import os as _os
     api_keys = [
-        primary_api_key,                                      # Key 1 (from GitHub Secrets: GEMINI_API_KEY)
-        os.getenv("GEMINI_API_KEY_2", ""),                    # Key 2
-        os.getenv("GEMINI_API_KEY_3", ""),                    # Key 3
-        os.getenv("GEMINI_API_KEY_4", ""),                    # Key 4
-        os.getenv("GEMINI_API_KEY_5", ""),                    # Key 5
-        os.getenv("GEMINI_API_KEY_6", ""),                    # Key 6
-        os.getenv("GEMINI_API_KEY_7", ""),                    # Key 7
+        primary_api_key,                                      # Key 1 (from GitHub Secrets)
+        _os.getenv("GEMINI_API_KEY_2", ""),  # Key 2
+        _os.getenv("GEMINI_API_KEY_3", ""),  # Key 3
+        _os.getenv("GEMINI_API_KEY_4", ""),  # Key 4
+        _os.getenv("GEMINI_API_KEY_5", ""),  # Key 5
+        _os.getenv("GEMINI_API_KEY_6", ""),  # Key 6
+        _os.getenv("GEMINI_API_KEY_7", ""),  # Key 7
     ]
     # Remove any None/empty keys
     api_keys = [k for k in api_keys if k]

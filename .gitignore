@@ -10,5 +10,3 @@ flicknest_*
 *.mp4
 *.mkv
 scratch/
-*.db
-*.db-journal
