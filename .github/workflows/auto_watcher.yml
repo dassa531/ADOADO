@@ -1,0 +1,116 @@
+name: Auto Movie Watcher (YTS + EZTV)
+
+on:
+  schedule:
+    # Every 30 minutes
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    # Also allow manual trigger from GitHub Actions tab
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install aria2c (torrent downloader)
+        run: sudo apt-get update -qq && sudo apt-get install -y aria2
+
+      - name: Install FFmpeg (johnvansickle static — Sinhala HarfBuzz support)
+        run: |
+          echo "📥 Downloading johnvansickle static FFmpeg..."
+          JVS_URL="https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz"
+          curl -fsSL --retry 3 --retry-delay 5 "$JVS_URL" -o /tmp/ffmpeg-jvs.tar.xz 2>/dev/null
+          JVS_OK=$?
+
+          if [ $JVS_OK -eq 0 ]; then
+            mkdir -p /tmp/ffmpeg-jvs
+            tar -xJf /tmp/ffmpeg-jvs.tar.xz -C /tmp/ffmpeg-jvs --strip-components=1 2>/dev/null || \
+            tar -xJf /tmp/ffmpeg-jvs.tar.xz -C /tmp/ffmpeg-jvs
+            JVS_BIN=$(find /tmp/ffmpeg-jvs -name 'ffmpeg' -type f | head -1)
+            if [ -n "$JVS_BIN" ]; then
+              sudo cp "$JVS_BIN" /usr/local/bin/ffmpeg
+              JVSP_BIN=$(find /tmp/ffmpeg-jvs -name 'ffprobe' -type f | head -1)
+              [ -n "$JVSP_BIN" ] && sudo cp "$JVSP_BIN" /usr/local/bin/ffprobe
+              sudo chmod +x /usr/local/bin/ffmpeg /usr/local/bin/ffprobe 2>/dev/null || true
+              sudo apt-get install -y fontconfig
+              echo "✅ Using johnvansickle FFmpeg (Sinhala HarfBuzz support)"
+            else
+              echo "⚠️ Falling back to apt FFmpeg"
+              sudo apt-get update -qq && sudo apt-get install -y ffmpeg fontconfig
+            fi
+          else
+            echo "⚠️ JVS failed, falling back to apt FFmpeg"
+            sudo apt-get update -qq && sudo apt-get install -y ffmpeg fontconfig
+          fi
+          echo "✅ FFmpeg: $(ffmpeg -version | head -1)"
+
+      - name: Install Sinhala Font
+        run: |
+          sudo mkdir -p /usr/share/fonts/truetype/noto-sinhala
+          sudo curl -fsSL -o /usr/share/fonts/truetype/noto-sinhala/NotoSansSinhala-Regular.ttf \
+            "https://github.com/googlefonts/noto-fonts/raw/main/hinted/ttf/NotoSansSinhala/NotoSansSinhala-Regular.ttf"
+          sudo curl -fsSL -o /usr/share/fonts/truetype/noto-sinhala/NotoSansSinhala-Bold.ttf \
+            "https://github.com/googlefonts/noto-fonts/raw/main/hinted/ttf/NotoSansSinhala/NotoSansSinhala-Bold.ttf"
+          sudo fc-cache -f
+          echo "✅ Sinhala fonts installed"
+
+      - name: Cache pip dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Cache Whisper AI Model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: whisper-base-model-v1
+          restore-keys: |
+            whisper-base-model-
+
+      - name: Install Python Dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Restore processed.txt from cache
+        uses: actions/cache@v4
+        with:
+          path: processed.txt
+          key: processed-movies-${{ github.run_id }}
+          restore-keys: |
+            processed-movies-
+
+      - name: Run Auto Watcher (YTS + EZTV RSS)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          WEBSITE_API_URL: ${{ secrets.WEBSITE_API_URL }}
+          ADMIN_API_KEY: ${{ secrets.ADMIN_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HOME: /home/runner/.cache/huggingface
+        run: |
+          echo "🔎 Starting YTS + EZTV Auto Watcher..."
+          python torrent_watcher.py
+
+      - name: Save updated processed.txt to cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: processed.txt
+          key: processed-movies-${{ github.run_id }}

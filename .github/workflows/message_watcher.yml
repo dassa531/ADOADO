@@ -1,0 +1,47 @@
+name: Telegram Message Watcher
+
+on:
+  schedule:
+    # Every 10 minutes
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  watch-messages:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install Dependencies
+        run: |
+          pip install requests python-dotenv
+
+      - name: Restore update_id cache
+        uses: actions/cache@v4
+        with:
+          path: update_id.txt
+          key: telegram-update-id-${{ github.run_id }}
+          restore-keys: |
+            telegram-update-id-
+
+      - name: Check for new Telegram Messages
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GH_OWNER: ${{ github.repository_owner }}
+          GH_REPO: ${{ github.event.repository.name }}
+        run: |
+          python message_watcher.py
+
+      - name: Save updated update_id to cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: update_id.txt
+          key: telegram-update-id-${{ github.run_id }}
