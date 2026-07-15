@@ -8,9 +8,10 @@ interface MovieCardProps {
   movie: Movie;
   index?: number;
   rank?: number;
+  variant?: string;
 }
 
-export function MovieCard({ movie, index = 0, rank }: MovieCardProps) {
+export function MovieCard({ movie, index = 0, rank, variant }: MovieCardProps) {
   const { selectMovie, toggleFavorite } = useAppStore();
   const isFav = useAppStore((s) => s.favorites.includes(movie.id));
   const matchPct = Math.floor(Math.random() * 15) + 85;

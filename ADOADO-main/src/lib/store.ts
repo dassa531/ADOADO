@@ -43,6 +43,7 @@ export interface Movie {
   views: number;
   trending?: boolean;
   newRelease?: boolean;
+  createdAt?: string;
   seasons?: Season[];
   totalEpisodes?: number;
   totalSeasons?: number;
@@ -62,7 +63,10 @@ export interface AppState {
   // DB movies
   movies: Movie[];
   moviesLoaded: boolean;
+  knownMovieCount: number;
   setMovies: (movies: Movie[]) => void;
+  addMovies: (newMovies: Movie[]) => void;
+  setKnownMovieCount: (count: number) => void;
   setCurrentView: (view: MovieView) => void;
   selectMovie: (movie: Movie | null) => void;
   setSelectedSeason: (season: number) => void;
@@ -113,7 +117,16 @@ export const useAppStore = create<AppState>((set, get) => ({
   user: null,
   movies: [],
   moviesLoaded: false,
-  setMovies: (movies) => set({ movies, moviesLoaded: true }),
+  knownMovieCount: 0,
+  setMovies: (movies) => set({ movies, moviesLoaded: true, knownMovieCount: movies.length }),
+  addMovies: (newMovies) => set((s) => ({
+    movies: [
+      ...newMovies.filter((nm) => !s.movies.find((m) => m.id === nm.id)),
+      ...s.movies,
+    ],
+    knownMovieCount: s.knownMovieCount + newMovies.filter((nm) => !s.movies.find((m) => m.id === nm.id)).length,
+  })),
+  setKnownMovieCount: (count) => set({ knownMovieCount: count }),
   setCurrentView: (view) => {
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'instant' });
     set({ currentView: view });

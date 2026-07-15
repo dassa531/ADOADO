@@ -27,6 +27,7 @@ const MOVIE_SECONDS = 2 * 3600 + 28 * 60; // 2:28:00
 const EPISODE_SECONDS_BASE = 52 * 60; // 52 min default
 
 function formatTime(seconds: number): string {
+  if (Number.isNaN(seconds) || !Number.isFinite(seconds)) return "0:00";
   const h = Math.floor(seconds / 3600);
   const m = Math.floor((seconds % 3600) / 60);
   const s = Math.floor(seconds % 60);
@@ -137,11 +138,14 @@ export default function VideoPlayer() {
   /* Time update callback from video element */
   const handleTimeUpdate = () => {
     if (!videoRef.current) return;
-    const current = videoRef.current.currentTime;
-    const duration = videoRef.current.duration || totalSeconds;
+    const current = videoRef.current.currentTime || 0;
+    const duration = videoRef.current.duration || totalSeconds || 1;
     setCurrentTimeSec(current);
     setDurationSec(duration);
-    setProgress((current / duration) * 100);
+    
+    let pct = (current / duration) * 100;
+    if (Number.isNaN(pct) || !Number.isFinite(pct)) pct = 0;
+    setProgress(pct);
   };
 
   const handleVideoEnded = () => {
