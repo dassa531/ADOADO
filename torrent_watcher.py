@@ -35,8 +35,9 @@ TITLE_BLACKLIST_KEYWORDS = [
     "conan", "kimmel", "treehouse masters", "property brothers",
     # Documentary/non-fiction usually unwanted
     "60 minutes", "dateline", "20/20", "20 20",
-    # Anime
-    "anime",
+    # Anime — blocked
+    "anime", "[judas]", "[subsplease]", "[erai-raws]", "[horriblesubs]",
+    "[commie]", "[ember]", "[yameii]", "[crunchyroll]",
 ]
 
 # ─── Whitelist: TVmaze genres that ARE allowed ───
