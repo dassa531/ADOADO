@@ -125,13 +125,15 @@ def parse_movies_from_yts(xml_data):
             enclosure = item.find('enclosure')
             torrent_url = enclosure.get('url') if enclosure is not None else None
             
-            # Keep both 720p and other formats temporarily; we will refine via API if selected
-            if ("720p" in title.lower() or "1080p" in title.lower()) and torrent_url:
+            # Only accept 720p — skip 1080p to save processing time & storage
+            if "720p" in title.lower() and "1080p" not in title.lower() and torrent_url:
                 movies.append({
                     "title": title,
                     "download_url": torrent_url,
                     "type": "Movie"
                 })
+            elif "1080p" in title.lower():
+                print(f"⏭️ Skipping 1080p: {title}")
     except Exception as e:
         print(f"❌ Error parsing YTS XML: {e}")
     return movies
