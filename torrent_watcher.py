@@ -18,49 +18,7 @@ YTS_RSS_URL = "https://yts.mx/rss"
 EZTV_RSS_URL = "https://eztv.re/ezrss.xml"
 PROCESSED_FILE = "processed.txt"
 
-# ─── Gemini Popularity Check ─────────────────────────────────────────────────
-_gemini_popularity_cache: dict = {}
-
-def is_series_popular_gemini(show_name: str) -> bool:
-    """Ask Gemini if this TV series is currently popular/trending.
-    Returns True if popular, False if obscure/unknown.
-    Caches results to avoid repeated API calls for the same show."""
-    if show_name in _gemini_popularity_cache:
-        return _gemini_popularity_cache[show_name]
-    
-    if not GEMINI_API_KEY:
-        print("⚠️ GEMINI_API_KEY not set — skipping popularity check, allowing series.")
-        return True
-    
-    try:
-        import json as _json
-        import urllib.request as _req
-        
-        prompt = (
-            f'Is "{show_name}" a currently popular or well-known TV series '
-            f'that many people watch worldwide? Reply with ONLY "YES" or "NO". '
-            f'Say YES for mainstream hits (Breaking Bad, Game of Thrones, Stranger Things, etc). '
-            f'Say NO for obscure, low-budget, local, or very niche shows.'
-        )
-        
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={GEMINI_API_KEY}"
-        payload = _json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode('utf-8')
-        request = _req.Request(url, data=payload, headers={'Content-Type': 'application/json'}, method='POST')
-        
-        with _req.urlopen(request, timeout=15) as resp:
-            data = _json.loads(resp.read().decode('utf-8'))
-            answer = data['candidates'][0]['content']['parts'][0]['text'].strip().upper()
-            is_popular = answer.startswith('YES')
-            print(f"🤖 Gemini popularity check: '{show_name}' → {answer} ({'✅ Allow' if is_popular else '🚫 Skip'})")
-            _gemini_popularity_cache[show_name] = is_popular
-            return is_popular
-    except Exception as e:
-        print(f"⚠️ Gemini popularity check failed for '{show_name}': {e} — allowing by default")
-        _gemini_popularity_cache[show_name] = True
-        return True
-
-
-# ─── Blacklist: Title keywords to REJECT from both YTS and EZTV ───
+# ─── Blacklist: Title keywords to REJECT from EZTV (cooking/reality/talk shows) ───
 TITLE_BLACKLIST_KEYWORDS = [
     # Cooking / Food
     "cook", "cooking", "kitchen", "chef", "bake", "baking", "bbq", "grill",
@@ -77,9 +35,8 @@ TITLE_BLACKLIST_KEYWORDS = [
     "conan", "kimmel", "treehouse masters", "property brothers",
     # Documentary/non-fiction usually unwanted
     "60 minutes", "dateline", "20/20", "20 20",
-    # Anime — blocked
-    "anime", "[judas]", "[subsplease]", "[erai-raws]", "[horriblesubs]",
-    "[commie]", "[ember]", "[yameii]", "[crunchyroll]",
+    # Anime
+    "anime",
 ]
 
 # ─── Whitelist: TVmaze genres that ARE allowed ───
@@ -88,7 +45,6 @@ ALLOWED_GENRES = {
     "fantasy", "thriller", "crime", "mystery", "horror",
     "supernatural", "espionage", "western", "historical", "war",
     "comedy",  # keep comedy series (sitcoms etc) but not reality
-    # Note: "anime" removed — anime is blocked
 }
 
 # Import process_video elements dynamically
@@ -170,24 +126,17 @@ def parse_movies_from_yts(xml_data):
             title = item.find('title').text or ""
             enclosure = item.find('enclosure')
             torrent_url = enclosure.get('url') if enclosure is not None else None
-
-            # Reject blacklisted titles (anime, cooking, reality shows etc.)
-            if is_title_blacklisted(title):
-                continue
-
-            # Only accept 720p — skip 1080p to save processing time & storage
-            if "720p" in title.lower() and "1080p" not in title.lower() and torrent_url:
+            
+            # Keep both 720p and other formats temporarily; we will refine via API if selected
+            if ("720p" in title.lower() or "1080p" in title.lower()) and torrent_url:
                 movies.append({
                     "title": title,
                     "download_url": torrent_url,
                     "type": "Movie"
                 })
-            elif "1080p" in title.lower():
-                print(f"⏭️ Skipping 1080p: {title}")
     except Exception as e:
         print(f"❌ Error parsing YTS XML: {e}")
     return movies
-
 
 def is_title_blacklisted(title):
     """Return True if the title contains any blacklisted keyword (cooking/reality/talk shows)."""
@@ -615,11 +564,6 @@ async def main():
         
         if not genre_checked_cache[show_name]:
             print(f"🚫 Skipping series (blocked by genre filter): {items[0]['title']}")
-            continue
-
-        # ── Layer 3: Gemini AI popularity check — only process famous/trending series ──
-        if not is_series_popular_gemini(show_name):
-            print(f"🚫 Skipping series (not popular enough per Gemini): {items[0]['title']}")
             continue
 
         # Find 720p item
