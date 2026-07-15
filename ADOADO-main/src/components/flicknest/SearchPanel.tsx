@@ -118,7 +118,7 @@ export default function SearchPanel() {
   const hasActiveFilters = selectedGenre !== 'All' || selectedYear !== 'All' || selectedRating !== 'All';
 
   return (
-    <div className="min-h-screen bg-[#0D0D0D] px-4 pb-12 pt-6 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#0D0D0D] px-4 pb-12 pt-20 md:pt-24 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="mb-8 flex items-center justify-between animate-fade-in-up">
         <button

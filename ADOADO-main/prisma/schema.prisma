@@ -9,7 +9,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -66,8 +66,10 @@ model Comment {
   userName  String
   avatar    String
   text      String
+  rating    Int?
   createdAt DateTime @default(now())
 }
+
 
 model Watchlist {
   id        String   @id @default(cuid())

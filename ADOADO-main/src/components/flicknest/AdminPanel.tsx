@@ -53,7 +53,7 @@ export default function AdminPanel() {
     'rounded-xl border border-white/[0.06] bg-white/[0.03] backdrop-blur-md transition-all duration-300 hover:border-[#E11D48]/30 hover:shadow-[0_0_30px_rgba(225,29,72,0.1)]';
 
   return (
-    <div className="min-h-screen bg-[#080808] px-4 pb-16 pt-6 sm:px-6 lg:px-8 stagger-children">
+    <div className="min-h-screen bg-[#080808] px-4 pb-16 pt-20 md:pt-24 sm:px-6 lg:px-8 stagger-children">
       {/* ── Header ── */}
       <div className="mb-8 flex items-center justify-between">
         <div className="flex items-center gap-3">

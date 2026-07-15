@@ -7,36 +7,7 @@ import { useAppStore } from '@/lib/store';
 import { MovieCarousel } from './MovieCarousel';
 import type { Episode, Season } from '@/lib/store';
 
-const mockComments = [
-  {
-    id: 1,
-    name: 'Alex Rivera',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Alex',
-    time: '2 hours ago',
-    text: 'Absolutely incredible visuals and a storyline that keeps you on the edge of your seat. The director really outdid themselves this time.',
-  },
-  {
-    id: 2,
-    name: 'Jordan Chen',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Jordan',
-    time: '5 hours ago',
-    text: 'The cast delivered phenomenal performances. Every scene felt authentic and emotionally charged. Definitely worth the watch.',
-  },
-  {
-    id: 3,
-    name: 'Sam Okafor',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Sam',
-    time: '1 day ago',
-    text: "A masterpiece of modern cinema. The cinematography alone is worth it. I've already watched it three times.",
-  },
-  {
-    id: 4,
-    name: 'Mia Larsson',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Mia',
-    time: '2 days ago',
-    text: 'Great pacing and the soundtrack was perfectly curated. The twist at the end completely caught me off guard!',
-  },
-];
+// Mock comments removed as per request
 
 export function MovieDetails() {
   const {
@@ -47,13 +18,16 @@ export function MovieDetails() {
     user,
   } = useAppStore();
 
-  const [comments, setComments] = useState<typeof mockComments>(mockComments);
+  const [comments, setComments] = useState<any[]>([]);
   const [newCommentText, setNewCommentText] = useState('');
+  const [newRating, setNewRating] = useState(0);
+  const [hoverRating, setHoverRating] = useState(0);
+  const [showAllReviews, setShowAllReviews] = useState(false);
 
   // Load comments from DB on mount or movie change
   useEffect(() => {
     if (!selectedMovie) return;
-    setComments(mockComments); // show mock instantly
+    setComments([]); 
     fetch(`/api/user/comments?movieId=${encodeURIComponent(selectedMovie.id)}`)
       .then((r) => r.json())
       .then((json) => {
@@ -61,15 +35,23 @@ export function MovieDetails() {
           const dbComments = json.data.map((c: any) => ({
             id: c.id,
             name: c.userName,
+            userEmail: c.userEmail,
             avatar: c.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(c.userEmail)}`,
             time: new Date(c.createdAt).toLocaleString(),
             text: c.text,
+            rating: c.rating,
           }));
-          setComments([...mockComments, ...dbComments]);
+          // Sort so that the current user's comments are always at the top
+          dbComments.sort((a: any, b: any) => {
+             if (a.userEmail === user?.email) return -1;
+             if (b.userEmail === user?.email) return 1;
+             return 0;
+          });
+          setComments(dbComments);
         }
       })
-      .catch(() => {}); // fallback to mockComments already set
-  }, [selectedMovie]);
+      .catch(() => {});
+  }, [selectedMovie, user?.email]);
 
   if (!selectedMovie) return null;
 
@@ -163,7 +145,7 @@ export function MovieDetails() {
         <div className="gradient-horizontal absolute inset-0 z-10" />
 
         {/* Back Button */}
-        <div className="absolute left-3 top-3 z-30 sm:left-4 sm:top-4 md:left-8 md:top-6">
+        <div className="absolute left-3 top-16 z-30 sm:left-4 sm:top-20 md:left-8 md:top-24">
           <Button
             onClick={() => setCurrentView('home')}
             className="glass group flex h-9 w-9 items-center justify-center rounded-full p-0 text-white hover:bg-white/10 sm:h-10 sm:w-10"
@@ -401,99 +383,170 @@ export function MovieDetails() {
           </div>
         )}
 
-        {/* ======================== COMMENTS SECTION ======================== */}
+        {/* ======================== REVIEWS & COMMENTS SECTION ======================== */}
         <div className="animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
           <div className="mb-4 flex items-center gap-2 sm:mb-5">
             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FFA500]/15 sm:h-8 sm:w-8">
               <MessageSquare className="size-3.5 text-[#FFA500] sm:size-4" />
             </div>
-            <h2 className="text-lg font-bold text-white sm:text-xl md:text-2xl">Comments</h2>
+            <h2 className="text-lg font-bold text-white sm:text-xl md:text-2xl">Reviews</h2>
             <Badge className="ml-1 border-white/10 bg-white/5 text-[10px] text-gray-400 sm:text-xs">
               {comments.length}
             </Badge>
           </div>
 
           <div className="space-y-3 sm:space-y-4">
-            {comments.map((comment, index) => (
+            {comments.slice(0, 3).map((comment, index) => (
               <div
                 key={index}
-                className="glass rounded-xl p-3 sm:p-4 transition-colors hover:bg-white/[0.07]"
+                className={`glass rounded-xl p-3 sm:p-4 transition-colors hover:bg-white/[0.07] ${
+                  comment.userEmail === user?.email ? 'border border-[#A855F7]/40 bg-[#A855F7]/5' : ''
+                }`}
               >
-                <div className="mb-2 flex items-center gap-2.5 sm:gap-3">
-                  <img
-                    src={comment.avatar}
-                    alt={comment.name}
-                    className="h-7 w-7 rounded-full border border-white/10 sm:h-8 sm:w-8"
-                    loading="lazy"
-                  />
-                  <div className="flex flex-col">
-                    <span className="text-xs font-semibold text-white sm:text-sm">{comment.name}</span>
-                    <span className="text-[10px] text-muted-foreground sm:text-xs">{comment.time}</span>
+                <div className="mb-2 flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2.5 sm:gap-3">
+                    <img
+                      src={comment.avatar}
+                      alt={comment.name}
+                      className="h-7 w-7 rounded-full border border-white/10 sm:h-8 sm:w-8"
+                      loading="lazy"
+                    />
+                    <div className="flex flex-col">
+                      <span className="text-xs font-semibold text-white sm:text-sm">{comment.name}</span>
+                      <span className="text-[10px] text-muted-foreground sm:text-xs">{comment.time}</span>
+                    </div>
                   </div>
+                  {/* Star Rating Display */}
+                  {(comment as any).rating && (
+                    <div className="flex items-center gap-0.5 shrink-0">
+                      {Array.from({ length: 8 }).map((_, i) => (
+                        <Star
+                          key={i}
+                          className={`size-3 sm:size-3.5 ${
+                            i < (comment as any).rating
+                              ? 'text-[#FFA500] fill-[#FFA500]'
+                              : 'text-white/20 fill-transparent'
+                          }`}
+                        />
+                      ))}
+                      <span className="ml-1 text-[10px] font-bold text-[#FFA500]">{(comment as any).rating}/8</span>
+                    </div>
+                  )}
                 </div>
                 <p className="pl-9 text-xs leading-relaxed text-gray-300 sm:pl-11 sm:text-sm">{comment.text}</p>
               </div>
             ))}
           </div>
 
-          {/* Add Comment Input */}
-          {user ? (
-            <div className="glass mt-3 flex items-center gap-2.5 rounded-xl p-2.5 sm:mt-4 sm:gap-3 sm:p-3">
-              <img
-                src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(user.email || 'You')}`}
-                alt="You"
-                className="h-7 w-7 shrink-0 rounded-full border border-white/10 sm:h-8 sm:w-8"
-                loading="lazy"
-              />
-              <input
-                type="text"
-                value={newCommentText}
-                onChange={(e) => setNewCommentText(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    // Call post handler
-                    const btn = e.currentTarget.nextSibling as HTMLButtonElement;
-                    btn?.click();
-                  }
-                }}
-                placeholder="Add a comment..."
-                className="flex-1 bg-transparent text-xs text-white placeholder:text-gray-500 outline-none sm:text-sm"
-              />
+          {/* See All Button */}
+          {comments.length > 3 && (
+            <div className="mt-4 flex justify-center">
               <Button
-                size="sm"
-                onClick={async () => {
-                  if (!newCommentText.trim()) return;
-                  const text = newCommentText.trim();
-                  const optimisticComment = {
-                    id: Date.now(),
-                    name: user.email.split('@')[0],
-                    avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(user.email)}`,
-                    time: 'Just now',
-                    text,
-                  };
-                  setComments((prev) => [...prev, optimisticComment]);
-                  setNewCommentText('');
-                  // Save to DB
-                  await fetch('/api/user/comments', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                      movieId: selectedMovie.id,
-                      userEmail: user.email,
-                      userName: user.email.split('@')[0],
-                      avatar: optimisticComment.avatar,
-                      text,
-                    }),
-                  });
-                }}
-                className="shrink-0 rounded-full bg-gradient-to-r from-[#A855F7] to-[#FF1493] px-3 text-[10px] font-semibold text-white sm:px-4 sm:text-xs"
+                variant="outline"
+                className="rounded-full border-white/10 bg-white/5 px-6 text-xs text-white hover:bg-white/10"
+                onClick={() => setShowAllReviews(true)}
               >
-                Post
+                See All Reviews ({comments.length})
               </Button>
+            </div>
+          )}
+
+          {/* Add Review Input */}
+          {user ? (
+            <div className="glass mt-4 rounded-2xl p-4 sm:p-5 space-y-3">
+              {/* Rating Stars Picker */}
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-white/50 shrink-0">Your Rating:</span>
+                <div className="flex items-center gap-1">
+                  {Array.from({ length: 8 }).map((_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => setNewRating(i + 1)}
+                      onMouseEnter={() => setHoverRating(i + 1)}
+                      onMouseLeave={() => setHoverRating(0)}
+                      className="transition-transform hover:scale-110"
+                    >
+                      <Star
+                        className={`size-5 transition-colors ${
+                          i < (hoverRating || newRating)
+                            ? 'text-[#FFA500] fill-[#FFA500]'
+                            : 'text-white/20 fill-transparent'
+                        }`}
+                      />
+                    </button>
+                  ))}
+                </div>
+                {newRating > 0 && (
+                  <span className="text-xs font-bold text-[#FFA500]">{newRating}/8</span>
+                )}
+              </div>
+
+              {/* Comment Input Row */}
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                <img
+                  src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(user.email || 'You')}`}
+                  alt="You"
+                  className="h-7 w-7 shrink-0 rounded-full border border-white/10 sm:h-8 sm:w-8"
+                  loading="lazy"
+                />
+                <input
+                  type="text"
+                  value={newCommentText}
+                  onChange={(e) => setNewCommentText(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && newCommentText.trim()) {
+                      const btn = document.getElementById('post-review-btn') as HTMLButtonElement;
+                      btn?.click();
+                    }
+                  }}
+                  placeholder="Write your review..."
+                  className="flex-1 bg-transparent text-xs text-white placeholder:text-gray-500 outline-none sm:text-sm"
+                />
+                <Button
+                  id="post-review-btn"
+                  size="sm"
+                  onClick={async () => {
+                    if (!newCommentText.trim()) return;
+                    const text = newCommentText.trim();
+                    const rating = newRating > 0 ? newRating : null;
+                    const avatarUrl = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(user.email)}`;
+                    const optimisticComment = {
+                      id: Date.now(),
+                      name: user.email.split('@')[0],
+                      userEmail: user.email,
+                      avatar: avatarUrl,
+                      time: 'Just now',
+                      text,
+                      rating,
+                    };
+                    // Put current user comment at the top
+                    setComments((prev) => [optimisticComment, ...prev]);
+                    setNewCommentText('');
+                    setNewRating(0);
+                    // Save to DB
+                    await fetch('/api/user/comments', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({
+                        movieId: selectedMovie.id,
+                        userEmail: user.email,
+                        userName: user.email.split('@')[0],
+                        avatar: avatarUrl,
+                        text,
+                        rating,
+                      }),
+                    });
+                  }}
+                  className="shrink-0 rounded-full bg-gradient-to-r from-[#A855F7] to-[#FF1493] px-3 text-[10px] font-semibold text-white sm:px-4 sm:text-xs"
+                >
+                  Post
+                </Button>
+              </div>
             </div>
           ) : (
             <div className="glass mt-3 flex flex-col items-center gap-2 rounded-xl p-4 sm:mt-4 text-center">
-              <p className="text-xs text-white/50 sm:text-sm">Please log in to share your thoughts and comment on this movie.</p>
+              <p className="text-xs text-white/50 sm:text-sm">Please log in to share your review and rating.</p>
               <Button
                 size="sm"
                 onClick={() => setCurrentView('profile')}
@@ -504,6 +557,62 @@ export function MovieDetails() {
             </div>
           )}
         </div>
+
+        {/* All Reviews Full-Screen Overlay Modal */}
+        {showAllReviews && (
+          <div className="fixed inset-0 z-[99999] flex flex-col bg-[#050505]/95 backdrop-blur-xl animate-fade-in">
+            <div className="flex items-center justify-between border-b border-white/10 p-4">
+              <h2 className="text-xl font-bold text-white">All Reviews</h2>
+              <button
+                onClick={() => setShowAllReviews(false)}
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+              >
+                <X className="size-5" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:px-8 space-y-4">
+              {comments.map((comment, index) => (
+                <div
+                  key={index}
+                  className={`glass rounded-xl p-4 transition-colors ${
+                    comment.userEmail === user?.email ? 'border border-[#A855F7]/40 bg-[#A855F7]/5' : ''
+                  }`}
+                >
+                  <div className="mb-2 flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-3">
+                      <img
+                        src={comment.avatar}
+                        alt={comment.name}
+                        className="h-10 w-10 rounded-full border border-white/10"
+                        loading="lazy"
+                      />
+                      <div className="flex flex-col">
+                        <span className="text-sm font-semibold text-white">{comment.name}</span>
+                        <span className="text-xs text-muted-foreground">{comment.time}</span>
+                      </div>
+                    </div>
+                    {(comment as any).rating && (
+                      <div className="flex items-center gap-1 shrink-0">
+                        {Array.from({ length: 8 }).map((_, i) => (
+                          <Star
+                            key={i}
+                            className={`size-4 ${
+                              i < (comment as any).rating
+                                ? 'text-[#FFA500] fill-[#FFA500]'
+                                : 'text-white/20 fill-transparent'
+                            }`}
+                          />
+                        ))}
+                        <span className="ml-1 text-xs font-bold text-[#FFA500]">{(comment as any).rating}/8</span>
+                      </div>
+                    )}
+                  </div>
+                  <p className="pl-13 text-sm leading-relaxed text-gray-300">{comment.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* ======================== RECOMMENDED MOVIES ======================== */}
         {recommendedMovies.length > 0 && (

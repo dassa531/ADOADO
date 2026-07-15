@@ -21,7 +21,7 @@ import { Button } from '@/components/ui/button';
 import { useAppStore } from '@/lib/store';
 import type { Movie } from '@/lib/store';
 
-type Tab = 'favorites' | 'watchlist' | 'history' | 'stats';
+type Tab = 'favorites' | 'watchlist' | 'history' | 'stats' | 'reviews';
 
 
 function formatViews(n: number): string {
@@ -181,6 +181,7 @@ export default function ProfilePage() {
   const [activeTab, setActiveTab] = useState<Tab>('favorites');
   const [editingName, setEditingName] = useState(false);
   const [userName, setUserName] = useState(user?.email?.split('@')[0] || 'Cinema Lover');
+  const [userReviews, setUserReviews] = useState<any[]>([]);
 
   // Auth States
   const [email, setEmail] = useState('');
@@ -194,6 +195,14 @@ export default function ProfilePage() {
   useEffect(() => {
     if (user) {
       setUserName(user?.email?.split('@')[0] || 'Cinema Lover');
+      // Fetch user's reviews
+      fetch(`/api/user/comments?userEmail=${encodeURIComponent(user.email || '')}`)
+        .then(r => r.json())
+        .then(data => {
+           if(data.success) {
+             setUserReviews(data.data);
+           }
+        }).catch(() => {});
     }
   }, [user]);
 
@@ -235,6 +244,7 @@ export default function ProfilePage() {
     { key: 'favorites', label: 'Favorites', icon: <Heart size={14} />, count: favorites.length },
     { key: 'watchlist', label: 'Watchlist', icon: <BookmarkPlus size={14} />, count: watchlist.length },
     { key: 'history', label: 'History', icon: <Clock size={14} />, count: recentlyWatched.length },
+    { key: 'reviews', label: 'Reviews', icon: <Star size={14} />, count: userReviews.length },
     { key: 'stats', label: 'Stats', icon: <TrendingUp size={14} />, count: 0 },
   ];
 
@@ -360,7 +370,7 @@ export default function ProfilePage() {
 
   // --- RENDERING PROFILE DASHBOARD (FOR AUTHENTICATED USER) ---
   return (
-    <div className="min-h-screen bg-[#0D0D0D] px-4 pb-20 pt-6 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#0D0D0D] px-4 pb-20 pt-20 md:pt-24 sm:px-6 lg:px-8">
       {/* ── Header ── */}
       <div className="mb-8 flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -561,6 +571,60 @@ export default function ProfilePage() {
                   <MovieRow movie={getMovieById(id)} />
                 </div>
               ))
+            )}
+          </div>
+        )}
+
+        {/* REVIEWS */}
+        {activeTab === 'reviews' && (
+          <div className="space-y-3">
+            {userReviews.length === 0 ? (
+              <EmptyState
+                icon={<Star size={32} />}
+                title="No reviews yet"
+                desc="Share your thoughts on movies you've watched"
+              />
+            ) : (
+              userReviews.map((review, i) => {
+                const movie = getMovieById(review.movieId);
+                return (
+                  <div
+                    key={review.id}
+                    className="glass rounded-xl p-4 animate-fade-in-up"
+                    style={{ animationDelay: `${i * 0.03}s` }}
+                  >
+                    <div className="mb-2 flex items-center justify-between">
+                      <div
+                        className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity"
+                        onClick={() => movie && selectMovie(movie)}
+                      >
+                        {movie && (
+                          <img
+                            src={movie.poster}
+                            alt={movie.title}
+                            className="h-8 w-6 rounded object-cover"
+                          />
+                        )}
+                        <h4 className="text-sm font-semibold text-white">
+                          {movie?.title || 'Unknown Movie'}
+                        </h4>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <span className="text-xs text-white/40">
+                          {new Date(review.createdAt).toLocaleDateString()}
+                        </span>
+                        {review.rating && (
+                          <div className="ml-2 flex items-center gap-0.5 rounded bg-[#FFA500]/10 px-1.5 py-0.5">
+                            <Star size={10} className="fill-[#FFA500] text-[#FFA500]" />
+                            <span className="text-[10px] font-bold text-[#FFA500]">{review.rating}</span>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                    <p className="text-xs text-gray-300">{review.text}</p>
+                  </div>
+                );
+              })
             )}
           </div>
         )}

@@ -156,7 +156,7 @@ def format_timestamp(seconds):
 async def transcribe_video(video_path, srt_path, client, chat_id, status_msg):
     """Transcribe video audio to English SRT, with realtime segment progress."""
     print("🎙️ Whisper: Transcribing video to English SRT...")
-    model = WhisperModel("base", device="cpu", compute_type="int8", num_workers=4)
+    model = WhisperModel("small", device="cpu", compute_type="int8", num_workers=4)
 
     # Get video duration for progress calculation
     probe = subprocess.run(
@@ -169,11 +169,11 @@ async def transcribe_video(video_path, srt_path, client, chat_id, status_msg):
     except Exception:
         total_duration = 0
 
-    # beam_size=1 is 3-4x faster than beam_size=5 with minimal quality difference for subtitles
+    # beam_size=5 gives significantly better transcription accuracy (default whisper setting)
     # vad_filter=True prevents subtitles from appearing too early during silences
     segments_iter, info = model.transcribe(
         video_path, 
-        beam_size=1, 
+        beam_size=5, 
         vad_filter=True, 
         word_timestamps=True
     )
