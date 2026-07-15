@@ -18,7 +18,7 @@ YTS_RSS_URL = "https://yts.mx/rss"
 EZTV_RSS_URL = "https://eztv.re/ezrss.xml"
 PROCESSED_FILE = "processed.txt"
 
-# ─── Blacklist: Title keywords to REJECT from EZTV (cooking/reality/talk shows) ───
+# ─── Blacklist: Title keywords to REJECT from both YTS and EZTV ───
 TITLE_BLACKLIST_KEYWORDS = [
     # Cooking / Food
     "cook", "cooking", "kitchen", "chef", "bake", "baking", "bbq", "grill",
@@ -35,14 +35,18 @@ TITLE_BLACKLIST_KEYWORDS = [
     "conan", "kimmel", "treehouse masters", "property brothers",
     # Documentary/non-fiction usually unwanted
     "60 minutes", "dateline", "20/20", "20 20",
+    # Anime — blocked
+    "anime", "[judas]", "[subsplease]", "[erai-raws]", "[horriblesubs]",
+    "[commie]", "[ember]", "[yameii]", "[crunchyroll]",
 ]
 
 # ─── Whitelist: TVmaze genres that ARE allowed ───
 ALLOWED_GENRES = {
     "drama", "action", "adventure", "science-fiction", "science fiction",
-    "fantasy", "thriller", "crime", "mystery", "horror", "anime",
+    "fantasy", "thriller", "crime", "mystery", "horror",
     "supernatural", "espionage", "western", "historical", "war",
     "comedy",  # keep comedy series (sitcoms etc) but not reality
+    # Note: "anime" removed — anime is blocked
 }
 
 # Import process_video elements dynamically
@@ -124,7 +128,11 @@ def parse_movies_from_yts(xml_data):
             title = item.find('title').text or ""
             enclosure = item.find('enclosure')
             torrent_url = enclosure.get('url') if enclosure is not None else None
-            
+
+            # Reject blacklisted titles (anime, cooking, reality shows etc.)
+            if is_title_blacklisted(title):
+                continue
+
             # Only accept 720p — skip 1080p to save processing time & storage
             if "720p" in title.lower() and "1080p" not in title.lower() and torrent_url:
                 movies.append({
@@ -137,6 +145,7 @@ def parse_movies_from_yts(xml_data):
     except Exception as e:
         print(f"❌ Error parsing YTS XML: {e}")
     return movies
+
 
 def is_title_blacklisted(title):
     """Return True if the title contains any blacklisted keyword (cooking/reality/talk shows)."""
