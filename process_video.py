@@ -810,8 +810,18 @@ def post_to_website(metadata):
 # ─── Main Orchestrator ─────────────────────────────────────────────────────────
 
 async def main():
-    if not all([BOT_TOKEN, API_ID, API_HASH, CHAT_ID, MESSAGE_ID]):
-        print("❌ Error: Missing required environment variables.")
+    required_vars = {
+        "BOT_TOKEN": BOT_TOKEN,
+        "API_ID": API_ID,
+        "API_HASH": API_HASH,
+        "CHAT_ID": CHAT_ID,
+        "MESSAGE_ID": MESSAGE_ID
+    }
+    missing = [k for k, v in required_vars.items() if not v]
+    
+    if missing:
+        print(f"❌ Error: Missing required environment variables: {', '.join(missing)}")
+        print("Please check your GitHub Actions Secrets or the workflow payload.")
         sys.exit(1)
 
     print(f"🔖 GitHub Run ID: {GITHUB_RUN_ID}")
