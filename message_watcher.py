@@ -22,60 +22,102 @@ def is_user_allowed(user_id):
         return False
     return True
 
+def pick_torrent(torrents, req_quality):
+    """Pick the best torrent from a list based on requested quality."""
+    t_720  = next((t for t in torrents if t.get("quality") == "720p"),  None)
+    t_480  = next((t for t in torrents if t.get("quality") == "480p"),  None)
+    t_1080 = next((t for t in torrents if t.get("quality") == "1080p"), None)
+    t_2160 = next((t for t in torrents if t.get("quality") == "2160p"), None)
+    t_3d   = next((t for t in torrents if t.get("quality") == "3D"),    None)
+
+    chosen = None
+    quality = req_quality or "720p"
+
+    if req_quality == "1080p" and t_1080: chosen = t_1080
+    elif req_quality == "720p"  and t_720:  chosen = t_720
+    elif req_quality == "480p"  and t_480:  chosen = t_480
+    elif req_quality == "2160p" and t_2160: chosen = t_2160
+    elif req_quality == "3d"    and t_3d:   chosen = t_3d
+
+    if not chosen:
+        if t_720:  chosen = t_720;  quality = "720p"
+        elif t_480:  chosen = t_480;  quality = "480p"
+        elif t_1080: chosen = t_1080; quality = "1080p"
+        elif t_2160: chosen = t_2160; quality = "2160p"
+        elif torrents: chosen = torrents[0]; quality = torrents[0].get("quality", "?")
+
+    return chosen, quality
+
+
 def search_yts_movie(title, year=None, req_quality=None):
-    try:
-        query = f"{title} {year}" if year else title
-        url = f"https://yts.mx/api/v2/list_movies.json?query_term={urllib.parse.quote(query)}&limit=5"
-        resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
-        data = resp.json()
-        movies = data.get("data", {}).get("movies", [])
+    """Search YTS for a movie. Tries multiple strategies if the first fails."""
+
+    YTS_MIRRORS = [
+        "https://yts.mx/api/v2/list_movies.json",
+        "https://yts.torrentbay.to/api/v2/list_movies.json",
+        "https://yts.unblockit.ink/api/v2/list_movies.json",
+    ]
+    HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+
+    def try_query(query, base_url):
+        encoded = urllib.parse.quote(query)
+        url = f"{base_url}?query_term={encoded}&limit=10"
+        print(f"  🌐 YTS query: {url}")
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=15)
+            print(f"  📡 YTS response status: {resp.status_code}")
+            data = resp.json()
+            print(f"  📦 YTS response movie_count: {data.get('data', {}).get('movie_count', 0)}")
+            return data.get("data", {}).get("movies", [])
+        except Exception as e:
+            print(f"  ⚠️ YTS request failed for {base_url}: {e}")
+            return []
+
+    def find_movie(movies, title, year):
+        """From a list of movies, find the best match."""
         if not movies:
             return None
+        # If year given, prefer exact year match
+        if year:
+            for m in movies:
+                if str(m.get("year", "")) == str(year):
+                    return m
+        # Otherwise return first
+        return movies[0]
 
-        movie = movies[0]
-        torrents = movie.get("torrents", [])
+    title_clean = title.strip()
+    print(f"🎬 YTS Search — title: '{title_clean}', year: {year}, quality: {req_quality}")
 
-        t_720 = next((t for t in torrents if t.get("quality") == "720p"), None)
-        t_480 = next((t for t in torrents if t.get("quality") == "480p"), None)
-        t_1080 = next((t for t in torrents if t.get("quality") == "1080p"), None)
-        t_2160 = next((t for t in torrents if t.get("quality") == "2160p"), None)
-        t_3d = next((t for t in torrents if t.get("quality") == "3D"), None)
+    # Strategy 1: title + year with each mirror
+    # Strategy 2: title only with each mirror  
+    queries = []
+    if year:
+        queries.append(f"{title_clean} {year}")
+    queries.append(title_clean)
 
-        chosen = None
-        quality = req_quality or "720p"
+    for base_url in YTS_MIRRORS:
+        for query in queries:
+            movies = try_query(query, base_url)
+            movie = find_movie(movies, title_clean, year)
+            if movie:
+                torrents = movie.get("torrents", [])
+                chosen, quality = pick_torrent(torrents, req_quality)
+                if not chosen:
+                    print(f"  ⚠️ Movie found but no suitable torrent.")
+                    continue
+                print(f"  ✅ Found: {movie.get('title')} ({movie.get('year')}) — {quality}")
+                return {
+                    "title": movie.get("title", title_clean),
+                    "year": str(movie.get("year", year or "")),
+                    "torrent_url": chosen.get("url"),
+                    "quality": quality,
+                    "size": chosen.get("size", "?"),
+                }
+        # Small delay before trying next mirror
+        import time; time.sleep(1)
 
-        # If user requested a specific quality, try to get it
-        if req_quality == "1080p" and t_1080: chosen = t_1080
-        elif req_quality == "720p" and t_720: chosen = t_720
-        elif req_quality == "480p" and t_480: chosen = t_480
-        elif req_quality == "2160p" and t_2160: chosen = t_2160
-        elif req_quality == "3d" and t_3d: chosen = t_3d
-        
-        # Fallbacks if requested quality is not found or not specified
-        if not chosen:
-            if t_720:
-                chosen = t_720
-                quality = "720p"
-            elif t_480:
-                chosen = t_480
-                quality = "480p"
-            elif t_1080:
-                chosen = t_1080
-                quality = "1080p"
-
-        if not chosen:
-            return None
-
-        return {
-            "title": movie.get("title", title),
-            "year": str(movie.get("year", year or "")),
-            "torrent_url": chosen.get("url"),
-            "quality": quality,
-            "size": chosen.get("size", "?"),
-        }
-    except Exception as e:
-        print(f"❌ YTS search error: {e}")
-        return None
+    print(f"❌ YTS: No results found for '{title_clean}'")
+    return None
 
 def search_eztv_series(title, season, episode, req_quality=None):
     try:
@@ -314,7 +356,9 @@ def main():
             text_clean = re.sub(r'\b(720p|1080p|480p|2160p|3d|movie)\b', '', text, flags=re.IGNORECASE)
             year_match = re.search(r'\b(19\d{2}|20\d{2})\b', text_clean)
             year = year_match.group(1) if year_match else None
-            title = re.sub(r'[\(\)]*\b(19\d{2}|20\d{2})\b[\(\)]*', '', text_clean).strip(" -")
+            title = re.sub(r'[\(\)]*\b(19\d{2}|20\d{2})\b[\(\)]*', '', text_clean)
+            # Strip extra punctuation/spaces cleanly
+            title = re.sub(r'[\s\-_]+$', '', title.strip()).strip()
 
             if len(title) < 2:
                 continue
